@@ -19,6 +19,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QDebug>
+#include <QRegularExpression>
 
 /**
  * @brief ExportNoteWorker::ExportNoteWorker
@@ -157,8 +158,14 @@ ExportNoteWorker::ExportError ExportNoteWorker::exportText()
                 out.write(TiptapDocumentExporter::toPlainText(meta).toUtf8());
             } else if (!noteData->htmlCode.isEmpty()) {
                 qCDebug(voiceNoteLog) << "Converting HTML content to plain text";
+                // QTextDocument::toPlainText() ignores CSS display:none, so
+                // remove the editor-only voice-to-text placeholder before export.
+                QString html = noteData->htmlCode;
+                html.remove(QRegularExpression(
+                    R"(<div\s+class=["']voiceToTextLabel["']>.*?<div\s+class=["']translatingLabel["']>.*?</div>\s*</div>)",
+                    QRegularExpression::DotMatchesEverythingOption));
                 QTextDocument doc;
-                doc.setHtml(noteData->htmlCode);
+                doc.setHtml(html);
                 out.write(doc.toPlainText().toUtf8());
             } else {
                 qCDebug(voiceNoteLog) << "Writing plain text content";

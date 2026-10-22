@@ -10,6 +10,8 @@
 #include <QApplication>
 #include <QDir>
 #include <QList>
+#include <QTemporaryDir>
+#include <QFile>
 
 void UT_ExportNoteWorker::SetUp()
 {
@@ -93,4 +95,32 @@ TEST_F(UT_ExportNoteWorker, UT_ExportNoteWorker_getExportFileName_001)
 {
     ExportNoteWorker work("/test", ExportNoteWorker::ExportHtml, m_noteList);
     EXPECT_EQ("123.txt", work.getExportFileName("123", ".txt"));
+}
+
+
+TEST_F(UT_ExportNoteWorker, BUG378849_exportTextOmitsVoiceToTextPlaceholder)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    VNoteItem legacyNote;
+    legacyNote.noteTitle = QStringLiteral("legacy-voice-note");
+    legacyNote.htmlCode = QStringLiteral(
+        "<div class=\"voiceBox\">"
+        "<div class=\"title\">20261008 16.49.10</div>"
+        "<div class=\"voiceToTextLabel\">"
+        "<div class=\"voiceToTextIcon\"></div>"
+        "<div class=\"translatingLabel\">正在转为文字</div>"
+        "</div>"
+        "<div class=\"translateText\">1234567</div>"
+        "</div>");
+
+    ExportNoteWorker worker(dir.path(), ExportNoteWorker::ExportText, {&legacyNote});
+    ASSERT_EQ(ExportNoteWorker::ExportOK, worker.exportText());
+
+    QFile exported(dir.filePath(QStringLiteral("legacy-voice-note.txt")));
+    ASSERT_TRUE(exported.open(QIODevice::ReadOnly | QIODevice::Text));
+    const QString text = QString::fromUtf8(exported.readAll());
+    EXPECT_FALSE(text.contains(QStringLiteral("正在转为文字")));
+    EXPECT_TRUE(text.contains(QStringLiteral("1234567")));
 }
