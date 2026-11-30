@@ -145,6 +145,11 @@ ExportNoteWorker::ExportError ExportNoteWorker::exportText()
                 qCWarning(voiceNoteLog) << "Failed to open file for writing:" << filePath;
                 return Savefailed; //保存失败
             }
+            static const QByteArray utf8Bom = QByteArray::fromHex("EFBBBF");
+            if (out.write(utf8Bom) != utf8Bom.size()) {
+                qCWarning(voiceNoteLog) << "Failed to write UTF-8 BOM:" << filePath;
+                return Savefailed;
+            }
             //富文本数据需要转换为纯文本
             const QString meta = noteData->metaDataConstRef().toString();
             if (TiptapDocumentExporter::isTiptapEnvelope(meta)) {

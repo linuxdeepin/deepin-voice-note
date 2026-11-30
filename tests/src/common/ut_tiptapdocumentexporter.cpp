@@ -333,6 +333,37 @@ TEST(UT_TiptapDocumentExporter, exportWorkerWritesTiptapPlainText)
     EXPECT_FALSE(text.contains(QStringLiteral("playing")));
 }
 
+TEST(UT_TiptapDocumentExporter, exportWorkerWritesUtf8BomForShortChineseText)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+
+    QJsonObject doc;
+    doc.insert(QStringLiteral("type"), QStringLiteral("doc"));
+    doc.insert(QStringLiteral("content"), QJsonArray {
+                   paragraph(QJsonArray { textNode(QStringLiteral("你好")) }),
+               });
+
+    QJsonObject envelope;
+    envelope.insert(QStringLiteral("format"), QStringLiteral("tiptap"));
+    envelope.insert(QStringLiteral("schemaVersion"), 1);
+    envelope.insert(QStringLiteral("content"), doc);
+
+    VNoteItem note;
+    note.noteTitle = QStringLiteral("short-note");
+    note.metaDataRef() = QString::fromUtf8(QJsonDocument(envelope).toJson(QJsonDocument::Compact));
+    ASSERT_TRUE(note.haveText());
+
+    ExportNoteWorker worker(dir.path(), ExportNoteWorker::ExportText, QList<VNoteItem *> { &note });
+    EXPECT_EQ(worker.exportText(), ExportNoteWorker::ExportOK);
+
+    QFile file(dir.filePath(QStringLiteral("short-note.txt")));
+    ASSERT_TRUE(file.open(QIODevice::ReadOnly));
+    const QByteArray bytes = file.readAll();
+    ASSERT_TRUE(bytes.startsWith(QByteArray::fromHex("EFBBBF")));
+    EXPECT_EQ(QString::fromUtf8(bytes.mid(3)), QStringLiteral("你好"));
+}
+
 TEST(UT_TiptapDocumentExporter, exportWorkerWritesVoiceBlockTranscriptInPlace)
 {
     QTemporaryDir dir;
