@@ -4,6 +4,7 @@
 import ListItem from '@tiptap/extension-list-item'
 import TaskItem from '@tiptap/extension-task-item'
 import { taskCheckboxIntentKey } from './task-checkbox-intent.js'
+import { clearTaskItemSplitPending, markTaskItemSplitPending } from '../runtime/task-list-cascade.js'
 
 // 列表项的块级样式与普通文本块保持一致。标准 ListItem/TaskItem 只允许
 // paragraph 作为首块；用户在列表项上选择标题时，setHeading 无法在原位置
@@ -16,6 +17,23 @@ export const ListItemWithHeading = ListItem.extend({
 
 export const TaskItemWithHeading = TaskItem.extend({
   content: '(paragraph|heading) block*',
+
+  addKeyboardShortcuts() {
+    const parentShortcuts = this.parent?.() || {}
+    return {
+      ...parentShortcuts,
+      Enter: () => {
+        const { selection } = this.editor.state
+        const marksSplitItem = selection.empty
+          && selection.$from.parent.type.name === 'paragraph'
+          && selection.$from.parent.content.size > 0
+        if (marksSplitItem) markTaskItemSplitPending()
+        const handled = this.editor.commands.splitListItem(this.name)
+        if (!handled) clearTaskItemSplitPending()
+        return handled
+      },
+    }
+  },
 
   addCommands() {
     return {

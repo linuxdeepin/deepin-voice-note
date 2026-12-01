@@ -17869,11 +17869,214 @@ const VoiceBlock = Node3.create({
 var index_default$1 = ListItem;
 var index_default = TaskItem;
 const taskCheckboxIntentKey = "dvnTaskCheckboxIntent";
+const taskListCascadePluginKey = new PluginKey("taskListCascade");
+let pendingTaskItemSplit = false;
+function markTaskItemSplitPending() {
+  pendingTaskItemSplit = true;
+}
+function clearTaskItemSplitPending() {
+  pendingTaskItemSplit = false;
+}
+function consumeTaskItemSplitPending() {
+  const pending = pendingTaskItemSplit;
+  pendingTaskItemSplit = false;
+  return pending;
+}
+const taskListNormalizationDoneKey = new PluginKey("taskListNormalizationDone");
+const LIST_TYPES = /* @__PURE__ */ new Set(["bulletList", "orderedList", "taskList"]);
+const LIST_ITEM_TYPES = /* @__PURE__ */ new Set(["listItem", "taskItem"]);
+function isTaskItem(node) {
+  return node?.type?.name === "taskItem";
+}
+function isListItem(node) {
+  return LIST_ITEM_TYPES.has(node?.type?.name);
+}
+function checkedOf(node) {
+  return Boolean(node?.attrs?.checked);
+}
+function normalizedIndentLevel(node, structuralDepth) {
+  const level = Number(node?.attrs?.dvnIndentLevel);
+  const maxExtraIndent = Math.max(0, 3 - structuralDepth);
+  if (!Number.isFinite(level) || level <= 0 || maxExtraIndent <= 0) return 0;
+  return Math.min(maxExtraIndent, Math.floor(level));
+}
+function taskItemStructuralDepthAt(doc2, pos) {
+  const $pos = doc2.resolve(Math.min(pos + 1, doc2.content.size));
+  let depth = 0;
+  for (let index = 1; index <= $pos.depth; index += 1) {
+    if (isListItem($pos.node(index))) depth += 1;
+  }
+  return depth;
+}
+function buildVisualTaskGraph(doc2) {
+  const byPos2 = /* @__PURE__ */ new Map();
+  const stack = [];
+  doc2.forEach((scope, scopePos) => {
+    if (!LIST_TYPES.has(scope.type?.name)) {
+      stack.length = 0;
+      return;
+    }
+    const entries = [];
+    scope.descendants((node, relativePos) => {
+      if (!isListItem(node)) return true;
+      const pos = scopePos + 1 + relativePos;
+      const structuralDepth = taskItemStructuralDepthAt(doc2, pos);
+      const visualDepth = Math.min(3, structuralDepth + normalizedIndentLevel(node, structuralDepth));
+      entries.push({
+        node,
+        pos,
+        visualDepth,
+        children: []
+      });
+      return true;
+    });
+    if (stack.length && (!entries.length || stack[stack.length - 1].visualDepth < 2 || entries[0].visualDepth < 2)) stack.length = 0;
+    for (const entry of entries) {
+      while (stack.length && stack[stack.length - 1].visualDepth >= entry.visualDepth) {
+        stack.pop();
+      }
+      const parent = stack[stack.length - 1];
+      if (parent) parent.children.push(entry);
+      stack.push(entry);
+      byPos2.set(entry.pos, entry);
+    }
+  });
+  return byPos2;
+}
+function taskChildren(entry) {
+  return entry?.children?.filter((child) => isTaskItem(child.node)) || [];
+}
+function taskItemDescendants(doc2, node, basePos) {
+  const graph = buildVisualTaskGraph(doc2);
+  const descendants = [];
+  const seen = /* @__PURE__ */ new Set();
+  const visit = (pos) => {
+    const entry = graph.get(pos);
+    for (const child of taskChildren(entry)) {
+      if (seen.has(child.pos)) continue;
+      seen.add(child.pos);
+      descendants.push({ node: child.node, pos: child.pos });
+      visit(child.pos);
+    }
+  };
+  visit(basePos);
+  return descendants;
+}
+function setTaskItemChecked(tr, pos, node, checked) {
+  if (!isTaskItem(node) || checkedOf(node) === checked) return false;
+  tr.setNodeMarkup(pos, void 0, {
+    ...node.attrs,
+    checked
+  });
+  return true;
+}
+function safeNodeAt(doc2, pos) {
+  if (!doc2 || pos < 0 || pos > doc2.content.size) return null;
+  try {
+    return doc2.nodeAt(pos);
+  } catch {
+    return null;
+  }
+}
+function cascadeExplicitCheckboxChanges(tr, transactions) {
+  let changed = false;
+  transactions.forEach((transaction, index) => {
+    for (const intent of transaction.getMeta(taskCheckboxIntentKey) || []) {
+      let mapped = transaction.mapping.slice(intent.mappingIndex).mapResult(intent.pos);
+      if (mapped.deleted) continue;
+      let pos = mapped.pos;
+      let deleted = false;
+      for (const later of transactions.slice(index + 1)) {
+        mapped = later.mapping.mapResult(pos);
+        if (mapped.deleted) {
+          deleted = true;
+          break;
+        }
+        pos = mapped.pos;
+      }
+      const currentNode = safeNodeAt(tr.doc, pos);
+      if (deleted || !isTaskItem(currentNode) || checkedOf(currentNode) !== intent.checked) continue;
+      for (const descendant of taskItemDescendants(tr.doc, currentNode, pos)) {
+        changed = setTaskItemChecked(tr, descendant.pos, safeNodeAt(tr.doc, descendant.pos), intent.checked) || changed;
+      }
+    }
+  });
+  return changed;
+}
+function normalizeTaskParentCheckedStates(tr, skipPositions = /* @__PURE__ */ new Set()) {
+  let changed = false;
+  const graph = buildVisualTaskGraph(tr.doc);
+  const taskEntries = [...graph.values()].filter((entry) => isTaskItem(entry.node)).sort((left, right) => right.pos - left.pos);
+  for (const entry of taskEntries) {
+    if (skipPositions.has(entry.pos)) continue;
+    const children = taskChildren(entry);
+    if (!children.length) continue;
+    const allChildrenChecked = children.every((child) => checkedOf(safeNodeAt(tr.doc, child.pos)));
+    changed = setTaskItemChecked(tr, entry.pos, safeNodeAt(tr.doc, entry.pos), allChildrenChecked) || changed;
+  }
+  return changed;
+}
+Extension.create({
+  name: "taskListCascade",
+  addProseMirrorPlugins() {
+    return [
+      new Plugin({
+        key: taskListCascadePluginKey,
+        appendTransaction: (transactions, _oldState, newState) => {
+          const splitPending = consumeTaskItemSplitPending();
+          if (transactions.some((transaction) => transaction.getMeta("history$") != null)) return null;
+          if (transactions.some((transaction) => transaction.getMeta(taskListNormalizationDoneKey))) return null;
+          if (!transactions.some((transaction) => transaction.docChanged)) return null;
+          const manualCascadeDisabled = transactions.some(
+            (transaction) => transaction.getMeta(taskListCascadePluginKey)
+          );
+          const tr = newState.tr;
+          let changed = false;
+          if (!manualCascadeDisabled) {
+            changed = cascadeExplicitCheckboxChanges(tr, transactions);
+          }
+          const skipPositions = /* @__PURE__ */ new Set();
+          if (splitPending) {
+            const $from = newState.selection.$from;
+            for (let depth = $from.depth; depth > 0; depth -= 1) {
+              if ($from.node(depth).type.name === "taskItem") {
+                skipPositions.add($from.before(depth));
+                break;
+              }
+            }
+          }
+          changed = normalizeTaskParentCheckedStates(tr, skipPositions) || changed;
+          if (!changed) return null;
+          if (newState.selection.empty && newState.storedMarks !== null) {
+            tr.setStoredMarks(newState.storedMarks);
+          }
+          tr.setMeta(taskListCascadePluginKey, true);
+          tr.setMeta(taskListNormalizationDoneKey, true);
+          return tr;
+        }
+      })
+    ];
+  }
+});
 const ListItemWithHeading = index_default$1.extend({
   content: "(paragraph|heading) block*"
 });
 const TaskItemWithHeading = index_default.extend({
   content: "(paragraph|heading) block*",
+  addKeyboardShortcuts() {
+    const parentShortcuts = this.parent?.() || {};
+    return {
+      ...parentShortcuts,
+      Enter: () => {
+        const { selection } = this.editor.state;
+        const marksSplitItem = selection.empty && selection.$from.parent.type.name === "paragraph" && selection.$from.parent.content.size > 0;
+        if (marksSplitItem) markTaskItemSplitPending();
+        const handled = this.editor.commands.splitListItem(this.name);
+        if (!handled) clearTaskItemSplitPending();
+        return handled;
+      }
+    };
+  },
   addCommands() {
     return {
       ...this.parent?.(),
