@@ -13,8 +13,8 @@ rm -r ../$reportdir
 mkdir ../$builddir
 mkdir ../$reportdir
 cd ../$builddir
-#编译
-cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_SAFETYTEST_ARG="CMAKE_SAFETYTEST_ARG_ON" ..
+#编译（项目源码使用 C++17 特性，CI 的 gcc 默认标准不足，显式指定避免 #error "Qt requires a C++17 compiler"）
+cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_STANDARD=17 -DCMAKE_SAFETYTEST_ARG="CMAKE_SAFETYTEST_ARG_ON" ..
 make -j8
 #生成asan日志和ut测试xml结果
 ./tests/deepin-voice-note-test --gtest_output=xml:./report/report_deepin-voice-note.xml
@@ -30,7 +30,7 @@ mkdir -p report
 LCOV_MAJOR=$(lcov --version 2>/dev/null | grep -oE '[0-9]+(\.[0-9]+)+' | head -1 | cut -d. -f1)
 LCOV_IGN=""
 if [ "${LCOV_MAJOR:-0}" -ge 2 ]; then
-    LCOV_IGN="--ignore-errors inconsistent,mismatch"
+    LCOV_IGN="--ignore-errors inconsistent,mismatch,unused"
 fi
 
 lcov $LCOV_IGN -d $workdir -c -o ./coverage.info
