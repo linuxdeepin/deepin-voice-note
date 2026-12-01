@@ -1,3 +1,12 @@
+deepin-voice-note (6.6.10) unstable; urgency=medium
+
+  * chore: Update version to 6.6.10
+  * fix: refresh notebook title after focus-out rename
+  * fix: give move dialog list keyboard focus on open and click
+  * chore: add libgmock-dev to build-depends
+  * fix: add UTF-8 BOM to TXT exports
+
+ -- dengzhongyuan <dengzhongyuan@uniontech.com>  Tue, 01 Dec 2026 22:01:25 +0800
 deepin-voice-note (6.6.9) unstable; urgency=medium
 
   * fix: adapt Qt5 build for QStringList and QFontDatabase
