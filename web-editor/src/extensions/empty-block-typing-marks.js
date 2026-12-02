@@ -3,7 +3,7 @@
 
 import { Extension } from '@tiptap/core'
 import { Mark } from '@tiptap/pm/model'
-import { Plugin, PluginKey } from '@tiptap/pm/state'
+import { AllSelection, Plugin, PluginKey, Selection } from '@tiptap/pm/state'
 
 export const emptyBlockTypingMarksPluginKey = new PluginKey('emptyBlockTypingMarks')
 const emptyBlockTypingMarksUpdateKey = new PluginKey('emptyBlockTypingMarksUpdate')
@@ -57,6 +57,12 @@ function marksFromSnapshot(state, snapshot) {
 function sameSnapshot(left, right) {
   return JSON.stringify(normalizeTypingMarksSnapshot(left))
     === JSON.stringify(normalizeTypingMarksSnapshot(right))
+}
+
+function isSingleEmptyTextblockDocument(doc) {
+  return doc.childCount === 1
+    && TEXTBLOCK_TYPES.has(doc.firstChild?.type?.name)
+    && doc.firstChild.content.size === 0
 }
 
 function selectedEmptyTextblock(state) {
@@ -157,10 +163,21 @@ export const EmptyBlockTypingMarks = Extension.create({
         if (transactions.some((transaction) => transaction.getMeta('history$') != null)) return null
         if (transactions.some((transaction) => transaction.getMeta('preventUpdate'))) return null
 
-        const current = selectedEmptyTextblock(newState)
-        if (!current) return null
-
         const docChanged = transactions.some((transaction) => transaction.docChanged)
+        const current = selectedEmptyTextblock(newState)
+
+        // 全选后删除会把文档删成单个空文本块，但 ProseMirror 会保留
+        // AllSelection。该选区没有可写入文本的位置，focus/setMark 都不会建立
+        // 待输入格式。空文档必须恢复成文首折叠光标，后续输入和格式按钮才有
+        // 有效的编辑上下文。
+        if (docChanged && newState.selection instanceof AllSelection && isSingleEmptyTextblockDocument(newState.doc)) {
+          return newState.tr
+            .setSelection(Selection.atStart(newState.doc))
+            .setMeta(emptyBlockTypingMarksUpdateKey, true)
+            .setMeta('preventClearDocument', true)
+        }
+
+        if (!current) return null
         const explicitMarksSet = transactions.some((transaction) => transaction.storedMarksSet && !transaction.docChanged)
         const currentSnapshot = blockSnapshot(current)
 

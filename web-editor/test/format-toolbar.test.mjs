@@ -569,6 +569,26 @@ test('blockquote activation requires the whole selection to be quoted', () => {
 })
 
 for (const format of ['bold', 'italic', 'underline', 'strike']) {
+  test(`${format}: select-all delete leaves an editable empty paragraph`, () => {
+    const { editor, host } = createEditorWithToolbar()
+    insertText(editor, 'formatted text')
+    markEditorFocused(editor)
+    editor.chain().focus().selectAll().run()
+    assert.equal(editor.state.selection.constructor.name, 'AllSelection')
+
+    editor.commands.deleteSelection()
+
+    assert.equal(editor.state.selection.empty, true, 'empty document must have a collapsed caret')
+    assert.equal(editor.state.selection.constructor.name, 'TextSelection')
+
+    const btn = host.querySelector(`button[data-format="${format}"]`)
+    btn.click()
+    assert.equal(btn.getAttribute('aria-pressed'), 'true')
+    insertText(editor, 'typed')
+    assert.ok(textHasMark(editor, 'typed', format), `${format} should apply after select-all delete`)
+    editor.destroy()
+  })
+
   test(`${format}: collapsed cursor can pre-activate formatting for new input`, () => {
     const { editor, host } = createEditorWithToolbar()
     markEditorFocused(editor)
