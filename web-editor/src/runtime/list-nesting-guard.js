@@ -18,6 +18,7 @@ import {
 
 const LIST_ITEM_TYPES = new Set(['listItem', 'taskItem'])
 const TEXTBLOCK_TYPES = new Set(['paragraph', 'heading'])
+const LIST_TYPES = new Set(['bulletList', 'orderedList', 'taskList'])
 const MAX_LIST_NESTING_DEPTH = 3
 const PLAIN_TEXT_TAB = '\u00a0'.repeat(4)
 
@@ -39,6 +40,15 @@ function insertParagraphIndent(editor) {
   if ($from.parent.type.name !== 'paragraph') return false
   if (isInListItem(editor)) return false
   return insertPlainText(editor, selection.from)
+}
+
+
+function hasDirectChildList(node) {
+  if (!node || !Number.isFinite(node.childCount)) return false
+  for (let index = 0; index < node.childCount; index += 1) {
+    if (LIST_TYPES.has(node.child(index)?.type?.name)) return true
+  }
+  return false
 }
 
 function listItemDepthAt(doc, pos) {
@@ -82,7 +92,9 @@ function emptyListItemInfo(editor) {
   if (!itemDepth) return null
 
   const item = $from.node(itemDepth)
-  if (item.childCount !== 1) return null
+  // 光标所在空段落必须是列表项的第一个子节点。空项含下级列表时
+  // childCount > 1，但仍应判定为空项——改为检查 firstChild 而非 childCount。
+  if (item.firstChild !== $from.parent) return null
   const itemPos = $from.before(itemDepth)
   const structuralDepth = listItemDepthAt(editor.state.doc, itemPos)
   const indentLevel = normalizedIndentLevel(item.attrs?.dvnIndentLevel, structuralDepth)
@@ -98,7 +110,24 @@ function emptyListItemInfo(editor) {
 // 会把视觉三级项直接提升成一级；这里优先消减 dvnIndentLevel，再走结构反缩进。
 function descendEmptyListItem(editor) {
   const info = emptyListItemInfo(editor)
-  if (!info || info.visualDepth <= 1) return false
+  if (!info) return false
+
+  // 空项在最高视觉层级（visualDepth <= 1）时，若该空项带下级列表，
+  // Enter 应退出当前空项成为普通段落（保留下级列表），而不是新增同级项
+  // （Tiptap 默认 splitListItem）。无下级列表时维持原有行为（返回 false
+  // 交回 Tiptap 默认 splitListItem 新建同级空项）。
+  if (info.visualDepth <= 1) {
+    if (!hasDirectChildList(info.item)) return false
+    const typingMarks = editor.state.storedMarks
+    const descended = liftActiveListItem(editor)
+    if (descended && typingMarks !== null && editor.state.selection.empty
+        && editor.state.storedMarks !== typingMarks) {
+      const tr = editor.state.tr.setStoredMarks(typingMarks)
+      tr.setMeta('addToHistory', false)
+      editor.view.dispatch(tr)
+    }
+    return descended
+  }
 
   // splitListItem 为下一项设置的 storedMarks 代表用户仍在使用的文字格式。
   // 空项继续回车反缩进时，无论只改视觉层级还是通过 liftListItem 改结构，
