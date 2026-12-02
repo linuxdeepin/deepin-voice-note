@@ -234,6 +234,11 @@ TEST(UT_TiptapDocumentExporter, htmlExportsImagesTranscriptAndMarks)
     EXPECT_TRUE(html.contains(QStringLiteral("style=\"font-weight:normal\"")));
     EXPECT_TRUE(html.contains(QStringLiteral("<ul><li><p>父项</p><ul><li><p>子项</p></li></ul></li></ul>")));
     EXPECT_TRUE(html.contains(QStringLiteral("data-type=\"taskItem\" data-checked=\"true\"")));
+    EXPECT_TRUE(html.contains(QStringLiteral("<label><input type=\"checkbox\" tabindex=\"-1\" checked><span></span></label><div><p>任务完成</p></div>")));
+    EXPECT_TRUE(html.contains(QStringLiteral(">li>label>input[type='checkbox']")));
+    EXPECT_TRUE(html.contains(QStringLiteral("accent-color:#007AFF;pointer-events:none")));
+    EXPECT_TRUE(html.contains(QStringLiteral("content:'•'")));
+    EXPECT_TRUE(html.contains(QStringLiteral("opacity:.55")));
     EXPECT_TRUE(html.contains(QStringLiteral("<img")));
     EXPECT_TRUE(html.contains(QStringLiteral("src=\"data:image/png;base64,")));
     EXPECT_TRUE(html.contains(QStringLiteral("alt=\"截图Alt\"")));
