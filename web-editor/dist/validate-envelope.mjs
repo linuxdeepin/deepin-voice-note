@@ -15446,6 +15446,9 @@ function marksFromSnapshot(state, snapshot) {
 function sameSnapshot(left, right) {
   return JSON.stringify(normalizeTypingMarksSnapshot(left)) === JSON.stringify(normalizeTypingMarksSnapshot(right));
 }
+function isSingleEmptyTextblockDocument(doc2) {
+  return doc2.childCount === 1 && TEXTBLOCK_TYPES.has(doc2.firstChild?.type?.name) && doc2.firstChild.content.size === 0;
+}
 function selectedEmptyTextblock(state) {
   const { selection } = state;
   if (!selection.empty) return null;
@@ -15531,9 +15534,12 @@ const EmptyBlockTypingMarks = Extension.create({
         if (transactions.some((transaction) => transaction.getMeta(emptyBlockTypingMarksUpdateKey))) return null;
         if (transactions.some((transaction) => transaction.getMeta("history$") != null)) return null;
         if (transactions.some((transaction) => transaction.getMeta("preventUpdate"))) return null;
-        const current = selectedEmptyTextblock(newState);
-        if (!current) return null;
         const docChanged = transactions.some((transaction) => transaction.docChanged);
+        const current = selectedEmptyTextblock(newState);
+        if (docChanged && newState.selection instanceof AllSelection && isSingleEmptyTextblockDocument(newState.doc)) {
+          return newState.tr.setSelection(Selection.atStart(newState.doc)).setMeta(emptyBlockTypingMarksUpdateKey, true).setMeta("preventClearDocument", true);
+        }
+        if (!current) return null;
         const explicitMarksSet = transactions.some((transaction) => transaction.storedMarksSet && !transaction.docChanged);
         const currentSnapshot = blockSnapshot(current);
         if (!explicitMarksSet && !docChanged) {
