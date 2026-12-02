@@ -34,7 +34,10 @@ if ! [ -x /usr/lib/qt6/libexec/QtWebEngineProcess ]; then
     apt-get update -qq && apt-get install -y -qq libqt6webenginecore6-bin \
         || { echo "ERROR: failed to install libqt6webenginecore6-bin" >&2; exit 1; }
 fi
-./tests/deepin-voice-note-test --gtest_output="xml:$GTEST_XML_DIR/report_deepin-voice-note.xml"
+# UT 容器以 root 运行，Chromium 沙箱检查（Running as root without
+# --no-sandbox）会 exit(1) 直接终止测试进程（#605：733 用例只跑 72 个），
+# 禁用 WebEngine 沙箱保证全部用例可执行。
+QTWEBENGINE_DISABLE_SANDBOX=1 ./tests/deepin-voice-note-test --gtest_output="xml:$GTEST_XML_DIR/report_deepin-voice-note.xml"
 test_exit_code=$?
 set -e
 
