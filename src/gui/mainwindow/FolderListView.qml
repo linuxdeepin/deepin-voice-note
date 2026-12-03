@@ -591,6 +591,7 @@ Item {
 
                 LineEdit {
                     id: renameLine
+                    Accessible.name: "RenameLine"
 
                     Layout.fillWidth: true
                     Layout.rightMargin: 5
