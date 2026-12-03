@@ -11,6 +11,8 @@ Window {
     id: root
 
     property string filePath: ""
+    property Window ownerWindow: null
+    readonly property var targetScreen: ownerWindow && ownerWindow.screen ? ownerWindow.screen : Screen
     readonly property string imageSource: {
         if (filePath.length === 0) {
             return "";
@@ -22,9 +24,14 @@ Window {
     }
 
     color: "transparent"
-    flags: Qt.FramelessWindowHint
-    height: Screen.height
-    width: Screen.width
+    flags: Qt.FramelessWindowHint | Qt.BypassWindowManagerHint | Qt.Dialog | Qt.WindowStaysOnTopHint
+    modality: Qt.ApplicationModal
+    transientParent: ownerWindow
+    visibility: Window.FullScreen
+    x: targetScreen ? targetScreen.virtualX : 0
+    y: targetScreen ? targetScreen.virtualY : 0
+    height: targetScreen ? targetScreen.height : Screen.height
+    width: targetScreen ? targetScreen.width : Screen.width
 
     MouseArea {
         anchors.fill: parent
@@ -49,24 +56,15 @@ Window {
         source: root.imageSource
         z: 100
 
-        onStatusChanged: {
-            if (status === Image.Ready) {
-                if (img.sourceSize.width > (root.width * 0.8)) {
-                    img.width = root.width * 0.8;
-                } else {
-                    img.width = img.sourceSize.width;
-                }
-                if (img.sourceSize.width > (root.width * 0.8)) {
-                    img.height = root.height * 0.8;
-                } else {
-                    img.height = img.sourceSize.height;
-                }
-                // sourceSize.width = img.width;
-                // sourceSize.height = img.height;
-                closeBtn.x = (root.width + img.width - closeBtn.width) / 2;
-                closeBtn.y = (root.height - img.height) / 2 - closeBtn.height;
-            }
+        property real displayScale: {
+            if (sourceSize.width <= 0 || sourceSize.height <= 0)
+                return 0;
+            return Math.min(1, root.width * 0.8 / sourceSize.width,
+                            root.height * 0.8 / sourceSize.height);
         }
+
+        width: sourceSize.width * displayScale
+        height: sourceSize.height * displayScale
     }
 
     Rectangle {
@@ -80,6 +78,9 @@ Window {
     FloatingButton {
         id: closeBtn
 
+        x: img.x + img.width - width / 2
+        y: img.y - height / 2
+
         Accessible.name: "ClosePictureView"
         checked: false
         z: 100
@@ -90,7 +91,7 @@ Window {
 
         icon {
             height: 24
-            name: "view-close"
+            source: "qrc:/icons/view-close.svg"
             width: 24
         }
     }

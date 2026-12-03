@@ -27,6 +27,15 @@ Item {
     property bool webVisible: false
     property bool summernoteVisible: true
     property alias titleBar: title
+
+    function openPicturePreview(filePath) {
+        viewPictureLoader.path = filePath;
+        if (!viewPictureLoader.active) {
+            viewPictureLoader.active = true;
+        } else if (viewPictureLoader.item) {
+            viewPictureLoader.item.showFullScreen();
+        }
+    }
     // 所有录音入口共用这一组条件，避免工具栏、标题栏和 Ctrl+R
     // 在搜索、播放、转写、录音或没有可用音源时出现不一致。
     readonly property bool recordingAvailable:
@@ -767,11 +776,7 @@ Item {
                         }
                     }
                     onViewPicture: filePath => {
-                        viewPictureLoader.path = filePath;
-                        if (!viewPictureLoader.active)
-                            viewPictureLoader.active = true;
-                        else
-                            viewPictureLoader.item.show();
+                        rootItem.openPicturePreview(filePath);
                     }
                     onSaveAudio: {
                         rootItem.saveAudio();
@@ -1024,21 +1029,22 @@ Item {
         id: viewPictureLoader
 
         property string path: ""
+        readonly property var ownerWindow: Window.window
 
+        active: false
         asynchronous: true
 
         sourceComponent: ViewPictureDialog {
             Accessible.name: "ViewPictureDialog"
             Accessible.role: Accessible.Dialog
 
-            id: viewPictureWindow
-
             filePath: path
+            ownerWindow: viewPictureLoader.ownerWindow
         }
 
-        onActiveChanged: {
-            if (active)
-                viewPictureWindow.show();
+        onLoaded: {
+            if (active && item)
+                item.showFullScreen();
         }
     }
 
@@ -1258,11 +1264,7 @@ Item {
             }
         }
         onViewPictureRequested: path => {
-            viewPictureLoader.path = path;
-            if (!viewPictureLoader.active)
-                viewPictureLoader.active = true;
-            else
-                viewPictureLoader.item.show();
+            rootItem.openPicturePreview(path);
         }
     }
 
