@@ -23,6 +23,15 @@ make -j$(nproc)
 export ASAN_OPTIONS=${ASAN_OPTIONS:-abort_on_error=0:detect_leaks=0}
 
 # 运行测试并生成 gtest XML 报告
+# libvlc 运行期插件缺失时 libvlc_new() 返回 NULL，后续
+# libvlc_set_user_agent(NULL) SEGV 终止整个测试进程（#608：
+# 149 用例后 VlcPlayerUT 崩溃，gcda 不落盘，覆盖率归零）。
+# UT 容器为 root，缺则自动补装（已装则跳过）。
+if ! dpkg -s vlc-plugin-base >/dev/null 2>&1; then
+    echo ">>> installing vlc-plugin-base"
+    apt-get update -qq && apt-get install -y -qq vlc-plugin-base \
+        || { echo "ERROR: failed to install vlc-plugin-base" >&2; exit 1; }
+fi
 GTEST_XML_DIR="$projectdir/$builddir/report"
 mkdir -p "$GTEST_XML_DIR"
 set +e
