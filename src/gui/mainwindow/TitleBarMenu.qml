@@ -65,6 +65,7 @@ Menu {
 
             header: DialogTitleBar {
                 enableInWindowBlendBlur: false
+                Accessible.name: "DialogTitleBar_2"
             }
         }
     }
