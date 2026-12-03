@@ -15,7 +15,7 @@ import tiptapEditorHtml from '../src/runtime/tiptap-editor.html?raw'
 import { syncEmptyPlaceholderState } from '../src/runtime/empty-placeholder-state.js'
 import { createEmptyDoc, createEnvelope, validateEnvelope } from '../src/schema/document-envelope.js'
 import { listItemMarkerFontSize } from '../src/runtime/normal-list-markers.js'
-import { replaceEditorContentWithoutHistory } from '../src/runtime/undo-redo.js'
+import { clearUndoRedoHistory, replaceEditorContentWithoutHistory } from '../src/runtime/undo-redo.js'
 
 function defineGlobal(name, value) {
   Object.defineProperty(globalThis, name, {
@@ -578,6 +578,9 @@ for (const format of ['bold', 'italic', 'underline', 'strike']) {
 
     editor.commands.deleteSelection()
 
+    assert.equal(editor.state.doc.textContent, '', 'select-all delete must remove the original text')
+    assert.equal(editor.state.doc.childCount, 1, 'empty document must contain one text block')
+    assert.equal(editor.state.doc.firstChild.content.size, 0, 'remaining text block must be empty')
     assert.equal(editor.state.selection.empty, true, 'empty document must have a collapsed caret')
     assert.equal(editor.state.selection.constructor.name, 'TextSelection')
 
@@ -586,6 +589,22 @@ for (const format of ['bold', 'italic', 'underline', 'strike']) {
     assert.equal(btn.getAttribute('aria-pressed'), 'true')
     insertText(editor, 'typed')
     assert.ok(textHasMark(editor, 'typed', format), `${format} should apply after select-all delete`)
+    editor.destroy()
+  })
+
+  test(`${format}: select-all delete preserves typing marks for new input`, () => {
+    const { editor, host } = createEditorWithToolbar()
+    insertText(editor, 'formatted text')
+    markEditorFocused(editor)
+    editor.chain().focus().selectAll().setMark(format).run()
+    editor.commands.deleteSelection()
+
+    assert.equal(editor.state.doc.textContent, '')
+    assert.ok(editor.state.storedMarks?.some((mark) => mark.type.name === format), `${format} should remain pending after deletion`)
+
+    insertText(editor, 'typed')
+    assert.ok(textHasMark(editor, 'typed', format), `${format} should apply to text typed after deletion`)
+    assert.equal(host.querySelector(`button[data-format="${format}"]`).getAttribute('aria-pressed'), 'true')
     editor.destroy()
   })
 
@@ -991,6 +1010,32 @@ test('applying a heading clears a uniform paragraph font size so the heading sca
   assert.ok(editor.isActive('heading', { level: 1 }))
   assert.ok(!textHasMark(editor, 'title', 'fontSize'), 'heading should not keep the paragraph-wide inline font size')
   assert.equal(editor.view.dom.innerHTML, '<h1>title</h1>')
+  editor.destroy()
+})
+
+test('select-all delete normalizes an empty heading and keeps redo editable', () => {
+  const { editor, host } = createEditorWithToolbar()
+  editor.commands.setContent({
+    type: 'doc',
+    content: [{ type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: 'heading' }] }],
+  })
+  markEditorFocused(editor)
+  clearUndoRedoHistory(editor)
+  editor.chain().focus().selectAll().run()
+  editor.commands.deleteSelection()
+
+  assert.equal(editor.state.doc.textContent, '')
+  assert.equal(editor.state.doc.firstChild.type.name, 'paragraph', 'empty heading must return to a paragraph')
+
+  assert.equal(editor.commands.undo(), true)
+  assert.equal(editor.state.doc.firstChild.type.name, 'heading')
+  assert.equal(editor.commands.redo(), true)
+  assert.equal(editor.state.doc.firstChild.type.name, 'paragraph')
+  assert.equal(editor.state.selection.empty, true, 'redo must leave an editable collapsed selection')
+
+  host.querySelector('button[data-format="bold"]').click()
+  insertText(editor, 'typed')
+  assert.ok(textHasMark(editor, 'typed', 'bold'), 'formatting should work after redo')
   editor.destroy()
 })
 

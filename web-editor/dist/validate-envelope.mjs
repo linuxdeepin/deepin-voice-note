@@ -15446,8 +15446,11 @@ function marksFromSnapshot(state, snapshot) {
 function sameSnapshot(left, right) {
   return JSON.stringify(normalizeTypingMarksSnapshot(left)) === JSON.stringify(normalizeTypingMarksSnapshot(right));
 }
-function isSingleEmptyTextblockDocument(doc2) {
-  return doc2.childCount === 1 && TEXTBLOCK_TYPES.has(doc2.firstChild?.type?.name) && doc2.firstChild.content.size === 0;
+function singleEmptyTextblock(doc2) {
+  if (doc2.childCount !== 1) return null;
+  const node = doc2.firstChild;
+  if (!TEXTBLOCK_TYPES.has(node?.type?.name) || node.content.size !== 0) return null;
+  return { node, pos: 0 };
 }
 function selectedEmptyTextblock(state) {
   const { selection } = state;
@@ -15536,8 +15539,14 @@ const EmptyBlockTypingMarks = Extension.create({
         if (transactions.some((transaction) => transaction.getMeta("preventUpdate"))) return null;
         const docChanged = transactions.some((transaction) => transaction.docChanged);
         const current = selectedEmptyTextblock(newState);
-        if (docChanged && newState.selection instanceof AllSelection && isSingleEmptyTextblockDocument(newState.doc)) {
-          return newState.tr.setSelection(Selection.atStart(newState.doc)).setMeta(emptyBlockTypingMarksUpdateKey, true).setMeta("preventClearDocument", true);
+        const emptiedTextblock = singleEmptyTextblock(newState.doc);
+        if (docChanged && newState.selection instanceof AllSelection && emptiedTextblock) {
+          const inheritedMarks = marksAtOldSelection(oldState);
+          const nextSnapshot2 = snapshotFromMarks(inheritedMarks);
+          return newState.tr.setSelection(Selection.atStart(newState.doc)).setNodeMarkup(emptiedTextblock.pos, void 0, {
+            ...emptiedTextblock.node.attrs,
+            dvnTypingMarks: nextSnapshot2 ?? void 0
+          }).setStoredMarks(inheritedMarks).setMeta(emptyBlockTypingMarksUpdateKey, true);
         }
         if (!current) return null;
         const explicitMarksSet = transactions.some((transaction) => transaction.storedMarksSet && !transaction.docChanged);
