@@ -59,10 +59,11 @@ function sameSnapshot(left, right) {
     === JSON.stringify(normalizeTypingMarksSnapshot(right))
 }
 
-function isSingleEmptyTextblockDocument(doc) {
-  return doc.childCount === 1
-    && TEXTBLOCK_TYPES.has(doc.firstChild?.type?.name)
-    && doc.firstChild.content.size === 0
+function singleEmptyTextblock(doc) {
+  if (doc.childCount !== 1) return null
+  const node = doc.firstChild
+  if (!TEXTBLOCK_TYPES.has(node?.type?.name) || node.content.size !== 0) return null
+  return { node, pos: 0 }
 }
 
 function selectedEmptyTextblock(state) {
@@ -170,11 +171,18 @@ export const EmptyBlockTypingMarks = Extension.create({
         // AllSelection。该选区没有可写入文本的位置，focus/setMark 都不会建立
         // 待输入格式。空文档必须恢复成文首折叠光标，后续输入和格式按钮才有
         // 有效的编辑上下文。
-        if (docChanged && newState.selection instanceof AllSelection && isSingleEmptyTextblockDocument(newState.doc)) {
+        const emptiedTextblock = singleEmptyTextblock(newState.doc)
+        if (docChanged && newState.selection instanceof AllSelection && emptiedTextblock) {
+          const inheritedMarks = marksAtOldSelection(oldState)
+          const nextSnapshot = snapshotFromMarks(inheritedMarks)
           return newState.tr
             .setSelection(Selection.atStart(newState.doc))
+            .setNodeMarkup(emptiedTextblock.pos, undefined, {
+              ...emptiedTextblock.node.attrs,
+              dvnTypingMarks: nextSnapshot ?? undefined,
+            })
+            .setStoredMarks(inheritedMarks)
             .setMeta(emptyBlockTypingMarksUpdateKey, true)
-            .setMeta('preventClearDocument', true)
         }
 
         if (!current) return null
