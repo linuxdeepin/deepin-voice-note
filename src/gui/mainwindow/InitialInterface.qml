@@ -24,6 +24,7 @@ Item {
 
     TitleBar {
         id: title
+        Accessible.name: "Title"
 
         Layout.fillWidth: true
         anchors.top: rootWindow.top

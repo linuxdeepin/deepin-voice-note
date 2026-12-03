@@ -964,6 +964,7 @@ Item {
 
                 LineEdit {
                     id: renameLine
+                    Accessible.name: "RenameLine_2"
 
                     Layout.fillHeight: false
                     Layout.fillWidth: true

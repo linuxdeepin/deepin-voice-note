@@ -732,6 +732,7 @@ Item {
 
         Rectangle {
             id: leftDragHandle
+            Accessible.name: "LeftDragHandle"
 
             x: leftBgArea.width
             height: parent.height
@@ -836,6 +837,7 @@ Item {
 
                 SearchEdit {
                     id: search
+                    Accessible.name: "Search"
 
                     property int offect: 0
 
@@ -1015,6 +1017,7 @@ Item {
 
         Rectangle {
             id: rightDragHandle
+            Accessible.name: "RightDragHandle"
 
             x: middleBgArea.x + middleBgArea.width
             height: parent.height
