@@ -26,6 +26,7 @@ Item {
     property bool noSearchResult: false
     property bool webVisible: false
     property bool summernoteVisible: true
+
     property alias titleBar: title
     // 所有录音入口共用这一组条件，避免工具栏、标题栏和 Ctrl+R
     // 在搜索、播放、转写、录音或没有可用音源时出现不一致。
@@ -109,6 +110,10 @@ Item {
     }
 
     property bool tiptapSurfaceHadFocus: false
+    // Each right-click starts a new asynchronous WebEngine probe. Ignore
+    // callbacks from older probes so a stale menu cannot popup after a newer
+    // title/body request.
+    property int tiptapContextMenuRequestId: 0
 
     function scheduleTiptapSurfaceRefresh() {
         if (!TiptapChannel.tiptapEnabled || !tiptapLoader.item || !rootItem.webVisible) {
@@ -821,7 +826,6 @@ Item {
                     anchors.fill: parent
                     backgroundColor: DTK.themeType === ApplicationHelper.LightType ? "white" : "black"
                     visible: rootItem.webVisible
-
                     settings.localContentCanAccessFileUrls: true
 
                     Component.onCompleted: {
@@ -866,6 +870,8 @@ Item {
 
                     onContextMenuRequested: req => {
                         req.accepted = true;
+                        rootItem.tiptapContextMenuRequestId += 1
+                        var requestId = rootItem.tiptapContextMenuRequestId
                         var rawX = Number(req.position.x);
                         var rawY = Number(req.position.y);
                         if (isNaN(rawX) || isNaN(rawY)) return;
@@ -874,8 +880,10 @@ Item {
                         // QtWebEngine 在 Tiptap 空白正文处给出的 editFlags 不稳定；
                         // 粘贴可用性最终还会结合宿主查询到的系统剪贴板状态。
                         var nativeEditFlags = Number(req.editFlags);
+                        tiptapWebView.runJavaScript("window.__dvnTiptapContextMenuRequestId=" + requestId + ";");
                         tiptapWebView.runJavaScript(
                             "(function(){"
+                            + "if(window.__dvnTiptapContextMenuRequestId!==" + requestId + ")return JSON.stringify({suppress:true});"
                             + "function flags(canSelectAll,canCopy,canCut,canPaste,canDelete){return {canSelectAll:!!canSelectAll,canCopy:!!canCopy,canCut:!!canCut,canPaste:!!canPaste,canDelete:!!canDelete,canSpeech:!!canCopy};}"
                             + "function selectionInside(target){var sel=window.getSelection();if(!target||!sel||sel.rangeCount===0)return false;for(var i=0;i<sel.rangeCount;i++){var r=sel.getRangeAt(i);var a=r.startContainer;var b=r.endContainer;if(target===a||target.contains(a)||target===b||target.contains(b))return true;}return false;}"
                             + "function selectionTouches(target){var sel=window.getSelection();if(!sel||sel.rangeCount===0||sel.isCollapsed||!sel.toString())return false;for(var i=0;i<sel.rangeCount;i++){var r=sel.getRangeAt(i);if(r.intersectsNode){try{if(r.intersectsNode(target))return true;}catch(e){}}else{var cr=document.createRange();cr.selectNodeContents(target);if(r.compareBoundaryPoints(Range.END_TO_START,cr)>0&&r.compareBoundaryPoints(Range.START_TO_END,cr)<0)return true;}}return false;}"
@@ -894,24 +902,25 @@ Item {
                             + "var transcriptInSelectedVoice=!!(selectedVoiceBox&&transcript&&selectedVoiceBox.contains(transcript));"
                             + "if(clickedSelectedVoice&&transcriptInSelectedVoice&&!transcriptSelectionActive){var selectedInfo=selectedVoiceBox.querySelector('.voiceInfoBox')||selectedVoiceBox;window.__dvnTiptapContextTranscript=null;return JSON.stringify({type:1,json:selectedInfo.getAttribute('data-voice-meta')||''});}"
                             + "if(!el&&transcript){var copyText0=window.__dvnTiptapGetContextTranscriptCopyText?window.__dvnTiptapGetContextTranscriptCopyText():'';var menuCopy0=window.__dvnTiptapGetContextTranscriptMenuCopyText?window.__dvnTiptapGetContextTranscriptMenuCopyText():(selectionTouches(transcript)?copyText0:'');return JSON.stringify({type:2,json:'__tiptap_transcript_text:'+copyText0,flags:flags(true,!!menuCopy0,false,false,false),transcript:true});}"
-                            + "if(!el){window.__dvnTiptapContextTranscript=null;return JSON.stringify({type:2,json:'',flags:flags(true,false,false,true,false)});}"
+                            + "if(!el){window.__dvnTiptapContextTranscript=null;return JSON.stringify({type:2,json:'',transcript:false,allowPopup:true,flags:flags(true,false,false,true,false)});}"
                             + "var contextProgressBar=el.closest?el.closest('.progressBar'):null;var contextPlayback=contextProgressBar&&contextProgressBar.closest('.voicePlayback');if(contextPlayback&&(contextPlayback.classList.contains('play')||contextPlayback.classList.contains('pause')))return JSON.stringify({type:3,suppress:true});"
                             + "if(transcript){window.__dvnTiptapContextTranscript=transcript;var copyText=window.__dvnTiptapGetContextTranscriptCopyText?window.__dvnTiptapGetContextTranscriptCopyText():'';var menuCopy=window.__dvnTiptapGetContextTranscriptMenuCopyText?window.__dvnTiptapGetContextTranscriptMenuCopyText():(selectionTouches(transcript)?copyText:'');return JSON.stringify({type:2,json:'__tiptap_transcript_text:'+copyText,flags:flags(true,!!menuCopy,false,false,false),transcript:true});}"
                             + "window.__dvnTiptapContextTranscript=null;"
                             + "var vb=el.closest?el.closest('.voiceInfoBox'):null;"
-                            + "if(vb&&vb.getAttribute('data-type')==='voice-block'){if(window.__dvnTiptapSelectVoiceBlockFromElement)window.__dvnTiptapSelectVoiceBlockFromElement(vb);return JSON.stringify({type:1,json:vb.getAttribute('data-voice-meta')||''});}"
+                            + "if(vb&&vb.getAttribute('data-type')==='voice-block'){if(window.__dvnTiptapContextMenuRequestId===" + requestId + "&&window.__dvnTiptapSelectVoiceBlockFromElement)window.__dvnTiptapSelectVoiceBlockFromElement(vb);return JSON.stringify({type:1,json:vb.getAttribute('data-voice-meta')||''});}"
                             + "var img=el.closest?el.closest('img[data-rel-path]'):null;"
-                            + "if(img){if(window.__dvnTiptapSelectImageFromElement)window.__dvnTiptapSelectImageFromElement(img);return JSON.stringify({type:0,json:img.getAttribute('src')||img.getAttribute('data-rel-path')||''});}"
+                            + "if(img){if(window.__dvnTiptapContextMenuRequestId===" + requestId + "&&window.__dvnTiptapSelectImageFromElement)window.__dvnTiptapSelectImageFromElement(img);return JSON.stringify({type:0,json:img.getAttribute('src')||img.getAttribute('data-rel-path')||''});}"
                             // The body canvas can be taller than ProseMirror (short notes / zoom).
                             // Only its blank containers belong to the editor, not title/toolbar children.
                             + "var editor=window.__dvnTiptapEditor;var blankBody=el===document.getElementById('app')||el===document.getElementById('content-scroll');"
                             + "var inEditor=!!(editor&&editor.isEditable&&(blankBody||(el.closest&&el.closest('.ProseMirror'))));"
                             // Restore the saved selection synchronously, without moving it to the end.
-                            + "if(blankBody&&inEditor)editor.view.focus();"
+                            + "if(blankBody&&inEditor&&window.__dvnTiptapContextMenuRequestId===" + requestId + ")editor.view.focus();"
                             + "var sel=window.getSelection();var hasSelection=!!(sel&&sel.rangeCount>0&&!sel.isCollapsed&&sel.toString());"
                             + "return JSON.stringify({type:2,json:'',transcript:false,inEditor:inEditor,flags:flags(inEditor,hasSelection,hasSelection&&inEditor,inEditor,hasSelection&&inEditor)});"
                             + "})()",
                             function(result) {
+                                if (requestId !== rootItem.tiptapContextMenuRequestId) return;
                                 var info = null;
                                 try { info = JSON.parse(result); } catch(e) {}
                                 if (!info) return;
@@ -942,6 +951,7 @@ Item {
                                     ActionManager.enableAction(ActionManager.TxtSpeech, !!flags.canSpeech);
                                     ActionManager.enableAction(ActionManager.TxtDictation,
                                             !!info.inEditor && !rootItem.isVoiceToText);
+                                    if (!info.inEditor && !info.transcript && !info.allowPopup) return;
                                     txtCtxMenu.popup(Qt.point(rawX, rawY));
                                     return;
                                 }
