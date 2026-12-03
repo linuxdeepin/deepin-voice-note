@@ -48,6 +48,7 @@
         <file>dsg/icons/save_note.dci</file>
         <file>dsg/icons/search_no_results.dci</file>
         <file>gui/dialog/ViewPictureDialog.qml</file>
+        <file alias="icons/view-close.svg">../assets/deepin-voice-note/voice-notes/common/close.svg</file>
         <file>gui/mainwindow/TitleBarMenu.qml</file>
     </qresource>
 </RCC>
