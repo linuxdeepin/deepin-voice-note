@@ -18,7 +18,7 @@ DialogWindow {
     signal moveToFolder(int index)
 
     height: 365
-    width: 370
+    minimumWidth: 360
 
     // 打开时把键盘焦点交给列表，使上/下方向键可直接切换记事本，
     // 无需先 Tab 或点击（列表仅设置 activeFocusOnTab 不会自动获得焦点）
@@ -158,7 +158,8 @@ DialogWindow {
             VNoteComponents.VNoteButton {
                 Accessible.name: "CancelButton"
                 Accessible.role: Accessible.Button
-                Layout.preferredWidth: 171
+                Layout.fillWidth: true
+                Layout.minimumWidth: 120
                 text: qsTr("Cancel")
 
                 onClicked: {
@@ -176,7 +177,8 @@ DialogWindow {
                 Accessible.name: "MoveDialogOk"
                 Accessible.role: Accessible.Button
                 Layout.alignment: Qt.AlignRight
-                Layout.preferredWidth: 171
+                Layout.fillWidth: true
+                Layout.minimumWidth: 120
                 enabled: index !== -1
                 text: qsTr("Ok")
 
