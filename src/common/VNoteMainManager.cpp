@@ -2090,7 +2090,7 @@ void VNoteMainManager::insertVoiceTextToTiptapNote(int noteId, const QString &vo
         return;
     }
 
-    QString envelopeJson = note->htmlCode;
+    QString envelopeJson = note->metaDataConstRef().toString();
     if (envelopeJson.isEmpty()) {
         qCWarning(voiceNoteLog) << "Note content is empty:" << noteId;
         return;
@@ -2116,11 +2116,10 @@ void VNoteMainManager::insertVoiceTextToTiptapNote(int noteId, const QString &vo
     }
 
     envelope["content"] = content;
-    note->htmlCode = QString::fromUtf8(QJsonDocument(envelope).toJson(QJsonDocument::Compact));
-    note->modifyTime = QDateTime::currentDateTime();
+    envelopeJson = QString::fromUtf8(QJsonDocument(envelope).toJson(QJsonDocument::Compact));
 
     VNoteItemOper noteOper(note);
-    if (noteOper.updateNote()) {
+    if (noteOper.updateNoteTiptapEnvelope(envelopeJson)) {
         qCInfo(voiceNoteLog) << "Voice text saved to Tiptap note:" << noteId;
         emit noteDataUpdated(noteId);
     } else {

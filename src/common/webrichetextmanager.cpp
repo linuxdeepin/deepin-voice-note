@@ -183,6 +183,27 @@ void WebRichTextManager::setData(VNoteItem *data, const QString reg)
         TiptapChannelBridge::instance()->loadEnvelope(envelopeForNote(*data));
         m_updateTimer->start();
         emit updateSearch();
+
+        // 检查该笔记是否有转换任务，恢复相应状态（Tiptap 路径）
+        int noteId = data->noteId;
+        QTimer::singleShot(500, this, [noteId]() {
+            auto tasks = VoiceToTextTaskManager::instance()->getTasksForNote(noteId);
+            for (const auto &task : tasks) {
+                if (task.status == VoiceToTextTask::Converting) {
+                    qCInfo(voiceNoteLog) << "Restoring voice-to-text converting status for voiceId:" << task.voiceId;
+                    TiptapChannelBridge::instance()->emitVoiceToTextStarted(task.voiceId);
+                } else if (task.status == VoiceToTextTask::Completed && !task.resultText.isEmpty()) {
+                    qCInfo(voiceNoteLog) << "Task completed, ensuring result is displayed for voiceId:" << task.voiceId;
+                    TiptapChannelBridge::instance()->emitVoiceToTextCompleted(task.voiceId, task.resultText);
+                    VoiceToTextTaskManager::instance()->removeTask(task.voiceId);
+                } else if (task.status == VoiceToTextTask::Failed) {
+                    qCInfo(voiceNoteLog) << "Task failed, removing converting status for voiceId:" << task.voiceId;
+                    TiptapChannelBridge::instance()->emitVoiceToTextFailed(task.voiceId);
+                    VoiceToTextTaskManager::instance()->removeTask(task.voiceId);
+                }
+            }
+        });
+
         return;
     }
 
