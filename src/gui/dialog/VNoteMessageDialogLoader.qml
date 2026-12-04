@@ -199,6 +199,7 @@ Loader {
                         anchors.fill: parent
                         font: DTK.fontManager.t6
                         text: handler.warnConfirm
+                        Accessible.name: "WarningButton"
 
                         onClicked: {
                             result = true;

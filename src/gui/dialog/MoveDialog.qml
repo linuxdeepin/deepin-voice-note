@@ -30,6 +30,7 @@ DialogWindow {
     header: DialogTitleBar {
         enableInWindowBlendBlur: true
         title: qsTr("Move Note")
+        Accessible.name: "DialogTitleBar"
     }
 
     ColumnLayout {
@@ -62,6 +63,7 @@ DialogWindow {
             }
             delegate: Rectangle {
                 id: folderItem
+                Accessible.name: "FolderItem"
 
                 property bool isHovered: false
 
