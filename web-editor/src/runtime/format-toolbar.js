@@ -1359,7 +1359,7 @@ export function createFormatToolbar(editor, host, uiStrings = DEFAULT_TIPTAP_UI_
 
     for (const format of ['bold', 'italic', 'underline', 'strike']) {
       const btn = buttons[format]
-      setPressed(btn, hasEditorContext && isInlineFormatActive(format))
+      setPressed(btn, isInlineFormatActive(format))
     }
     setPressed(buttons.blockquote, hasEditorContext && editor.isActive('blockquote'))
 
