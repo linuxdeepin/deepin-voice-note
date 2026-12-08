@@ -31,6 +31,31 @@ TEST(WebRichTextManagerUT, lifecycle)
     SUCCEED();
 }
 
+TEST(WebRichTextManagerUT, requestUpdateNoteNowForcesTiptapContentRequest)
+{
+    const QByteArray oldDebug = qgetenv("DVN_TIPTAP_DEBUG");
+    qputenv("DVN_TIPTAP_DEBUG", "1");
+
+    VNoteItem note;
+    note.noteId = 71;
+    WebRichTextManager w;
+    QSignalSpy spy(&w, &WebRichTextManager::needUpdateNote);
+
+    w.setData(&note, QString());
+    ASSERT_FALSE(w.hasPendingTextChange());
+    w.requestUpdateNoteNow();
+
+    EXPECT_TRUE(w.hasPendingTextChange());
+    EXPECT_EQ(71, w.pendingTextChangeNoteId());
+    ASSERT_EQ(1, spy.count());
+    EXPECT_EQ(71, spy.takeFirst().at(0).toInt());
+
+    if (oldDebug.isEmpty())
+        qunsetenv("DVN_TIPTAP_DEBUG");
+    else
+        qputenv("DVN_TIPTAP_DEBUG", oldDebug);
+}
+
 TEST(WebRichTextManagerUT, initDataNull)
 {
     WebRichTextManager w;

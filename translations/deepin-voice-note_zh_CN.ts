@@ -822,7 +822,7 @@
     <message>
         <location filename="../src/common/tiptapchannelbridge.cpp" line="181"/>
         <source>Record voice</source>
-        <translation>录音</translation>
+        <translation>开始录音</translation>
     </message>
     <message>
         <location filename="../src/common/tiptapchannelbridge.cpp" line="182"/>

@@ -487,6 +487,17 @@ function liftSelectedListItems(editor) {
     return true
   }
 
+  // 范围反缩进会同时修改视觉缩进属性和列表结构，并可能拆成多次 dispatch。
+  // 这些内部事务不能各自进入 Undo 历史，否则一次 Shift+Tab 需要多次 Ctrl+Z。
+  // 先在禁写历史模式下完成计算，再把最终文档作为一个原子 Replace 事务提交。
+  const rangeLiftOriginalDoc = editor.state.doc
+  const rangeLiftOriginalDispatch = editor.view.dispatch
+  const dispatchRangeLiftWithoutHistory = (tr) => rangeLiftOriginalDispatch.call(
+    editor.view,
+    tr.setMeta('addToHistory', false),
+  )
+  editor.view.dispatch = dispatchRangeLiftWithoutHistory
+  try {
   // 只处理"最外层的选中项"：提升一个祖先会把整棵子树一起带上去一级。
   //
   // 若继续对它的子孙项各做一次提升：① 同类型嵌套是重复降级；② 跨类型嵌套
@@ -638,7 +649,41 @@ function liftSelectedListItems(editor) {
   //    用 outerBlocks（含已被踢出列表的段落），而不是只用列表项，避免全选后
   //    每按一次选区就缩一圈。
   restoreSelectionOverBlocks(editor, outerBlocks[0] ?? items[0], outerBlocks[outerBlocks.length - 1] ?? items[items.length - 1])
+
+  const rangeLiftFinalDoc = editor.state.doc
+  const rangeLiftFinalSelection = editor.state.selection
+
+  // 先无历史地回到操作前文档，再从该状态一次性提交最终文档。这样历史插件
+  // 只看到一个 docChanged 事务；Undo/Redo 都能精确恢复整次范围反缩进。
+  const resetTr = editor.state.tr.replaceWith(
+    0,
+    editor.state.doc.content.size,
+    rangeLiftOriginalDoc.content,
+  )
+  resetTr.setSelection(Selection.atStart(resetTr.doc))
+  rangeLiftOriginalDispatch.call(
+    editor.view,
+    resetTr.setMeta('addToHistory', false),
+  )
+
+  const finalTr = editor.state.tr.replaceWith(
+    0,
+    editor.state.doc.content.size,
+    rangeLiftFinalDoc.content,
+  )
+  const maxPos = finalTr.doc.content.size
+  const from = Math.max(0, Math.min(rangeLiftFinalSelection.from, maxPos))
+  const to = Math.max(0, Math.min(rangeLiftFinalSelection.to, maxPos))
+  try {
+    finalTr.setSelection(TextSelection.create(finalTr.doc, Math.min(from, to), Math.max(from, to)))
+  } catch (_error) {
+    finalTr.setSelection(Selection.atStart(finalTr.doc))
+  }
+  rangeLiftOriginalDispatch.call(editor.view, closeHistory(finalTr.scrollIntoView()))
   return true
+  } finally {
+    editor.view.dispatch = rangeLiftOriginalDispatch
+  }
 }
 
 // 范围选区下 Tab：选区覆盖的每一项各升一级。

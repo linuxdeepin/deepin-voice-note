@@ -742,12 +742,18 @@ void VNoteMainManager::createNoteInFolderId(const int &folderId)
         return;
     }
 
-    if (m_richTextManager && m_richTextManager->hasPendingTextChange()) {
-        const int pendingNoteId = m_richTextManager->pendingTextChangeNoteId();
-        const int richTextNoteId = m_richTextManager->currentNoteId();
-        if (pendingNoteId < 0 || pendingNoteId != richTextNoteId) {
-            qCWarning(voiceNoteLog) << "Cannot create note: pending rich text change is not ready to save";
-            return;
+    const bool tiptapNeedsFlush = m_richTextManager
+            && TiptapChannelBridge::instance()->tiptapEnabled()
+            && m_richTextManager->currentNoteId() >= 0;
+    if (m_richTextManager
+        && (m_richTextManager->hasPendingTextChange() || tiptapNeedsFlush)) {
+        if (m_richTextManager->hasPendingTextChange()) {
+            const int pendingNoteId = m_richTextManager->pendingTextChangeNoteId();
+            const int richTextNoteId = m_richTextManager->currentNoteId();
+            if (pendingNoteId < 0 || pendingNoteId != richTextNoteId) {
+                qCWarning(voiceNoteLog) << "Cannot create note: pending rich text change is not ready to save";
+                return;
+            }
         }
 
         if (m_pendingAction == PendingAction::None) {
@@ -1324,14 +1330,22 @@ void VNoteMainManager::onRichTextSaveFinished()
 
 bool VNoteMainManager::saveCurrentNoteBeforeAction(PendingAction action, int noteId)
 {
-    if (!m_richTextManager || !m_richTextManager->hasPendingTextChange()) {
+    if (!m_richTextManager) {
         return true;
     }
 
-    const int pendingNoteId = m_richTextManager->pendingTextChangeNoteId();
-    const int richTextNoteId = m_richTextManager->currentNoteId();
-    if (pendingNoteId < 0 || pendingNoteId != richTextNoteId) {
-        return false;
+    const bool tiptapNeedsFlush = TiptapChannelBridge::instance()->tiptapEnabled()
+            && m_richTextManager->currentNoteId() >= 0;
+    if (!m_richTextManager->hasPendingTextChange() && !tiptapNeedsFlush) {
+        return true;
+    }
+
+    if (m_richTextManager->hasPendingTextChange()) {
+        const int pendingNoteId = m_richTextManager->pendingTextChangeNoteId();
+        const int richTextNoteId = m_richTextManager->currentNoteId();
+        if (pendingNoteId < 0 || pendingNoteId != richTextNoteId) {
+            return false;
+        }
     }
 
     if (m_pendingAction != PendingAction::None) {

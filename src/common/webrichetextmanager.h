@@ -56,6 +56,7 @@ private:
     bool m_textChange {false};
     int m_textChangeNoteId {-1};
     bool m_updateInProgress {false};
+    bool m_updateQueued {false};
     int m_updateRequestNoteId {-1};
     quint64 m_textChangeSerial {0};
     quint64 m_updateRequestSerial {0};
