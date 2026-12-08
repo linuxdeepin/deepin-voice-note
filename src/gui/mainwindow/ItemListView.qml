@@ -1015,8 +1015,11 @@ Item {
                         } else {
                             var originalTitle = isSearch ? VNoteMainManager.getNotePlainTitle(model.noteId) : model.name;
                             if (text.length !== 0 && text !== originalTitle) {
-                                if (model.noteId !== undefined && Number(model.noteId) > 0)
-                                    VNoteMainManager.renameNote(Number(model.noteId), text);
+                                var noteId = Number(model.noteId);
+                                if (model.noteId !== undefined && model.noteId !== null
+                                        && String(model.noteId).trim() !== ""
+                                        && !isNaN(noteId) && noteId >= 0)
+                                    VNoteMainManager.renameNote(noteId, text);
                             } else {
                                 renameLine.text = originalTitle;
                             }
@@ -1206,6 +1209,7 @@ Item {
                     }
                     var validIndexes = validSelectedNoteIndexes();
                     if (validIndexes.length > 0 && itemModel.get(validIndexes[0])) {
+                        dragControl.isFolder = false;
                         var globPos = mapToGlobal(mouse.x, mouse.y);
                         dragControl.itemNumber = validIndexes.length;
                         dragControl.itemText = itemModel.get(validIndexes[0]).name;
