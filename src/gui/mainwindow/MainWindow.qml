@@ -10,6 +10,7 @@ import QtQuick.Controls 2.15
 import VNote 1.0
 import "../" as VNoteComponents
 import "../dialog"
+import "../drag/"
 import org.deepin.dtk 1.0
 
 Item {
@@ -251,6 +252,14 @@ Item {
         }
     }
 
+    DragControl {
+        Accessible.name: "DragControl"
+        Accessible.role: Accessible.Pane
+
+        id: globalDragControl
+
+    }
+
     VNoteMessageDialogLoader {
         Accessible.name: "MainMessageDialog"
         Accessible.role: Accessible.Dialog
@@ -306,14 +315,21 @@ Item {
                     topNote = (note.isTop === "top");
                 }
             }
+
+            // The note may have been removed or reloaded between the edit
+            // notification and this handler. Never pass -1 to ListModel.move.
+            if (currentIndex < 0 || currentIndex >= itemListView.model.count)
+                return -1;
+
             if (topNote) {
                 if (currentIndex !== 0)
                     itemListView.model.move(currentIndex, 0, 1);
                 return 0;
             } else {
-                if (currentIndex !== topSize)
-                    itemListView.model.move(currentIndex, topSize, 1);
-                return topSize;
+                var targetIndex = Math.min(Math.max(topSize, 0), itemListView.model.count - 1);
+                if (currentIndex !== targetIndex)
+                    itemListView.model.move(currentIndex, targetIndex, 1);
+                return targetIndex;
             }
         }
 
@@ -500,14 +516,16 @@ Item {
             webEngineView.titleBar.isSearching = true;
             itemListView.isSearching = true;
         }
-        onUpdateEditNote: {
+        onUpdateEditNote: function(noteId, time) {
             var currentIndex = handleUpdateNote(noteId, time);
+            if (currentIndex < 0 || currentIndex >= itemListView.model.count)
+                return;
             itemListView.selectedNoteItem = [currentIndex];
             itemListView.selectSize = 1;
         }
         onUpdateNotes: {
             handleUpdateNoteList(notesData);
-            if (notesData.length === 0 || selectIndex < 0) {
+            if (notesData.length === 0 || selectIndex < 0 || selectIndex >= itemListView.model.count) {
                 itemListView.selectedNoteItem = [];
                 itemListView.selectSize = 0;
                 itemListView.changeCurrentIndex(-1);
@@ -618,6 +636,7 @@ Item {
                     Accessible.role: Accessible.List
 
                     id: folderListView
+                    dragControl: globalDragControl
 
                     Layout.fillHeight: true
                     Layout.fillWidth: true
@@ -986,6 +1005,7 @@ Item {
                     Accessible.role: Accessible.List
 
                     id: itemListView
+                    dragControl: globalDragControl
 
                     Layout.fillHeight: true
                     Layout.fillWidth: true

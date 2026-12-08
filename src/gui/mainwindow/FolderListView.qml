@@ -29,6 +29,7 @@ Item {
     property Item scrollBarParent: null
     property int scrollBarRightAnchor: 0
     property bool webVisible: true
+    property Item dragControl: null
 
     signal emptyItemList(bool isEmpty)
     signal folderEmpty
@@ -283,13 +284,6 @@ Item {
 
     ListModel {
         id: folderModel
-
-    }
-
-    DragControl {
-        Accessible.name: "FolderDragControl"
-        Accessible.role: Accessible.Pane
-        id: dragControl
 
     }
 
@@ -672,7 +666,6 @@ Item {
 
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 anchors.fill: parent
-                drag.target: this
                 enabled: parent.enabled
                 hoverEnabled: true
 
@@ -743,8 +736,9 @@ Item {
                         var globPos = mapToGlobal(mouse.x, mouse.y);
                         dragControl.itemNumber = 1;
                         dragControl.visible = true;
-                        dragControl.x = globPos.x;
-                        dragControl.y = globPos.y;
+                        var localPos = mapToItem(dragControl.parent, mouse.x, mouse.y);
+                        dragControl.x = localPos.x;
+                        dragControl.y = localPos.y;
                         folderListView.indexAt(globPos.x, globPos.y);
                         mouseChanged(globPos.x, globPos.y);
                     } else {
