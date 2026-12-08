@@ -36,6 +36,7 @@ Item {
     property bool webVisible: true
     property Item scrollBarParent: null
     property int scrollBarRightAnchor: 0
+    property Item dragControl: null
 
     signal deleteFinished
     signal deleteNotes(int number)
@@ -382,14 +383,6 @@ Item {
         Accessible.role: Accessible.Dialog
 
         id: messageDialogLoader
-
-    }
-
-    DragControl {
-        Accessible.name: "ItemListDragControl"
-        Accessible.role: Accessible.Pane
-
-        id: dragControl
 
     }
 
@@ -1022,7 +1015,8 @@ Item {
                         } else {
                             var originalTitle = isSearch ? VNoteMainManager.getNotePlainTitle(model.noteId) : model.name;
                             if (text.length !== 0 && text !== originalTitle) {
-                                VNoteMainManager.renameNote(model.noteId, text);
+                                if (model.noteId !== undefined && Number(model.noteId) > 0)
+                                    VNoteMainManager.renameNote(Number(model.noteId), text);
                             } else {
                                 renameLine.text = originalTitle;
                             }
@@ -1102,7 +1096,6 @@ Item {
 
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 anchors.fill: parent
-                drag.target: this
                 hoverEnabled: true
 
                 onClicked: {
@@ -1217,8 +1210,9 @@ Item {
                         dragControl.itemNumber = validIndexes.length;
                         dragControl.itemText = itemModel.get(validIndexes[0]).name;
                         dragControl.visible = true;
-                        dragControl.x = globPos.x;
-                        dragControl.y = globPos.y;
+                        var localPos = mapToItem(dragControl.parent, mouse.x, mouse.y);
+                        dragControl.x = localPos.x;
+                        dragControl.y = localPos.y;
                         mouseChanged(globPos.x, globPos.y);
                     } else {
                         dragControl.visible = false;
@@ -1239,6 +1233,11 @@ Item {
                     if (held && dragControl.visible && mouse.button === Qt.LeftButton) {
                         dropRelease();
                     }
+                    held = false;
+                    dragControl.visible = false;
+                }
+                onCanceled: {
+                    startMove = [-1, -1];
                     held = false;
                     dragControl.visible = false;
                 }
