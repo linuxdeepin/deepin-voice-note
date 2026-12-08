@@ -6,21 +6,6 @@ import { Plugin, PluginKey } from '@tiptap/pm/state'
 import { taskCheckboxIntentKey } from '../extensions/task-checkbox-intent.js'
 
 export const taskListCascadePluginKey = new PluginKey('taskListCascade')
-let pendingTaskItemSplit = false
-
-export function markTaskItemSplitPending() {
-  pendingTaskItemSplit = true
-}
-
-export function clearTaskItemSplitPending() {
-  pendingTaskItemSplit = false
-}
-
-function consumeTaskItemSplitPending() {
-  const pending = pendingTaskItemSplit
-  pendingTaskItemSplit = false
-  return pending
-}
 export const taskListNormalizationDoneKey = new PluginKey('taskListNormalizationDone')
 
 const LIST_TYPES = new Set(['bulletList', 'orderedList', 'taskList'])
@@ -188,7 +173,7 @@ function cascadeExplicitCheckboxChanges(tr, transactions) {
   return changed
 }
 
-export function normalizeTaskParentCheckedStates(tr, skipPositions = new Set()) {
+export function normalizeTaskParentCheckedStates(tr) {
   let changed = false
 
   // 子节点 position 总是大于父节点，倒序可保证先归一化子树，再回推父级。
@@ -199,10 +184,6 @@ export function normalizeTaskParentCheckedStates(tr, skipPositions = new Set()) 
     .filter((entry) => isTaskItem(entry.node))
     .sort((left, right) => right.pos - left.pos)
   for (const entry of taskEntries) {
-    // splitListItem 新建的项通过事务映射标记，只在该次事务里跳过级联归一化。
-    // 后续事务（如勾选子项）仍按正常规则归一化，不再依赖 textContent 启发式。
-    if (skipPositions.has(entry.pos)) continue
-
     const children = taskChildren(entry)
     if (!children.length) continue
 
@@ -222,7 +203,6 @@ export const TaskListCascade = Extension.create({
         key: taskListCascadePluginKey,
 
         appendTransaction: (transactions, _oldState, newState) => {
-          const splitPending = consumeTaskItemSplitPending()
           // Undo/Redo 必须原样恢复历史中的 checked 状态。历史事务里的
           // true -> false 不是用户手动取消父项，若再跑一次级联会把子项
           // 一并取消，导致一次 Undo 连上一次子项勾选也回退。
@@ -238,17 +218,7 @@ export const TaskListCascade = Extension.create({
           if (!manualCascadeDisabled) {
             changed = cascadeExplicitCheckboxChanges(tr, transactions)
           }
-          const skipPositions = new Set()
-          if (splitPending) {
-            const $from = newState.selection.$from
-            for (let depth = $from.depth; depth > 0; depth -= 1) {
-              if ($from.node(depth).type.name === 'taskItem') {
-                skipPositions.add($from.before(depth))
-                break
-              }
-            }
-          }
-          changed = normalizeTaskParentCheckedStates(tr, skipPositions) || changed
+          changed = normalizeTaskParentCheckedStates(tr) || changed
           if (!changed) return null
 
           // splitListItem 会通过 ensureMarks 记录下一次输入的文字格式。

@@ -93,7 +93,7 @@ function findTaskItemPositions(editor, predicate) {
 
 // ── 测试 1：Enter 新建待办项不继承 checked 状态 ──
 
-test('PMS385071 Enter on task item with all children checked creates new unchecked item', () => {
+test('PMS385071 rollback: Enter on task item with all children checked creates checked item', () => {
   const { editor, window } = createEditor()
   // 结构：
   // taskList
@@ -125,10 +125,19 @@ test('PMS385071 Enter on task item with all children checked creates new uncheck
 
   pressEnter(editor, window)
 
-  // 新建项 checked 必须为 false
+  // 回滚 e714348d 后：新项接管全部 checked 子项，必须在 Enter 事务内立即 checked。
   const items = findTaskItemPositions(editor)
-  const uncheckedNew = items.filter((item) => !item.node.attrs.checked)
-  assert.ok(uncheckedNew.length >= 1, 'new task item should be unchecked')
+  const newItem = items.find((item) => {
+    if (item.node.textContent === 'parent') return false
+    let hasSubList = false
+    item.node.forEach((child) => {
+      if (child.type.name === 'taskList') hasSubList = true
+    })
+    return hasSubList
+  })
+  assert.ok(newItem, 'new split item with inherited child list should exist')
+  assert.equal(newItem.node.attrs.checked, true,
+    'new split item must immediately normalize to checked from inherited checked children')
   editor.destroy()
 })
 
@@ -193,7 +202,7 @@ test('PMS385071 subsequent child checkbox toggle cascades to parent after initia
   markEditorFocused(editor)
 
   // 步骤 1：在 parent 末尾按 Enter 创建新项（splitListItem 会将子列表移到新项）
-  // 新项通过事务映射被跳过级联，不因子项全 checked 而被设为 checked=true
+  // 回滚 e714348d 后，新项会在同一个事务内按继承子项立即归一化为 checked=true
   editor.chain().focus().setTextSelection(findTextEndPosition(editor, 'parent')).run()
   pressEnter(editor, window)
 
@@ -223,10 +232,10 @@ test('PMS385071 subsequent child checkbox toggle cascades to parent after initia
     return hasSubList
   })
   assert.ok(newItem, 'new task item (with child sub-list) should exist')
-  assert.equal(newItem.node.attrs.checked, false,
-    'new item must not inherit checked state from cascade in the split transaction')
+  assert.equal(newItem.node.attrs.checked, true,
+    'new item must immediately inherit checked state from all checked children')
 
-  // 步骤 2：后续事务中取消勾选子项，验证级联归一化恢复正常工作
+  // 步骤 2：后续事务中取消勾选子项，验证父项继续按子项状态归一化
   editor.chain().focus().setTaskChecked(false, leafChild.pos).run()
 
   // 新项（子项的父）的 checked 应变为 false（唯一子项已取消勾选）

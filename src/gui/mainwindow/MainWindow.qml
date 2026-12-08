@@ -753,6 +753,11 @@ Item {
             id: leftDragHandle
             Accessible.name: "LeftDragHandle"
 
+            Accessible.name: "NoteColumnResizeHandle"
+            Accessible.role: Accessible.Slider
+            Accessible.ignored: false
+            Accessible.description: qsTr("Resize note column")
+
             x: leftBgArea.width
             height: parent.height
             width: 5
@@ -948,15 +953,15 @@ Item {
                     Layout.topMargin: 5
                     spacing: 0
                     visible: !initRect.visible
-                             && !webEngineView.noSearchResult
-                             && !itemListView.isSearch
-                             && !itemListView.isSearching
-                             && !webEngineView.titleBar.isSearching
 
                     Label {
                         id: label
 
                         Layout.fillWidth: true
+                        opacity: !webEngineView.noSearchResult
+                                 && !itemListView.isSearch
+                                 && !itemListView.isSearching
+                                 && !webEngineView.titleBar.isSearching ? 1 : 0
                         Layout.preferredHeight: 18
                         color: DTK.themeType === ApplicationHelper.LightType ? "#BB000000" : "#BBFFFFFF"
                         elide: Text.ElideRight
@@ -978,7 +983,6 @@ Item {
                         enabled: !rootWindow.isRecordingAudio
                                   && !folderListView.isPlay
                                   && !webEngineView.titleBar.isPlaying
-                                  && !webEngineView.titleBar.isSearching
                                   && !rootWindow.isVoiceToText
                         icon.height: 16
                         icon.name: "new_note"

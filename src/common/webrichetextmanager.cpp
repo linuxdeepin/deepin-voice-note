@@ -122,6 +122,7 @@ void WebRichTextManager::initData(VNoteItem *data, const QString reg, bool focus
         m_textChange = false;
         m_textChangeNoteId = -1;
         m_updateInProgress = false;
+        m_updateQueued = false;
         m_updateRequestNoteId = -1;
         m_updateRequestSerial = 0;
         if (m_updateTimer) m_updateTimer->stop();
@@ -242,6 +243,9 @@ void WebRichTextManager::updateNote()
     // qCInfo(voiceNoteLog) << "Updating note, text change flag:" << m_textChange;
     if (m_textChange) {
         if (m_updateInProgress) {
+            // A newer edit arrived while the previous save is still in flight.
+            // Start one more request as soon as the current save finishes.
+            m_updateQueued = true;
             return;
         }
         m_updateInProgress = true;
@@ -269,6 +273,19 @@ int WebRichTextManager::currentNoteId() const
 
 void WebRichTextManager::requestUpdateNoteNow()
 {
+    if (!m_noteData) {
+        emit finishedUpdateNote();
+        return;
+    }
+
+    // Tiptap reports contentChanged through a JS debounce. Before a note switch
+    // or note creation we cannot rely on that flag having arrived yet, so force
+    // one content request and wait for contentSaved before switching.
+    if (TiptapChannelBridge::instance()->tiptapEnabled()) {
+        m_textChange = true;
+        m_textChangeNoteId = m_noteData->noteId;
+        ++m_textChangeSerial;
+    }
     updateNote();
 }
 
@@ -313,19 +330,30 @@ void WebRichTextManager::onTiptapContentSaved(const QString &envelopeJson)
         emit finishedUpdateNote();
         return;
     }
+    const quint64 savedSerial = m_updateRequestSerial;
+    const bool savedLatestChange = savedSerial == m_textChangeSerial;
     bool updateOk = VNoteItemOper(m_noteData).updateNoteTiptapEnvelope(envelopeJson);
     if (!updateOk) {
         qCWarning(voiceNoteLog) << "Failed to save Tiptap note";
     } else {
         qCDebug(voiceNoteLog) << "Tiptap note saved successfully";
     }
-    if (updateOk && m_noteData->noteId == m_textChangeNoteId && m_updateRequestSerial == m_textChangeSerial) {
+    if (updateOk && savedLatestChange
+        && m_noteData->noteId == m_textChangeNoteId) {
         m_textChange = false;
         m_textChangeNoteId = -1;
     }
     m_updateInProgress = false;
     m_updateRequestNoteId = -1;
     m_updateRequestSerial = 0;
+
+    if (m_updateQueued || (m_textChange && !savedLatestChange)) {
+        m_updateQueued = false;
+        qCDebug(voiceNoteLog) << "Starting queued Tiptap save before pending note action";
+        updateNote();
+        return;
+    }
+
     emit finishedUpdateNote();
     qCInfo(voiceNoteLog) << "Tiptap content saved finished";
 }
