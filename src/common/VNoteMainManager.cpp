@@ -57,6 +57,9 @@
 #include <QSqlError>
 
 #include <DSysInfo>
+#include <DFileDialog>
+#include <QApplication>
+#include <QDialog>
 
 
 namespace {
@@ -110,6 +113,16 @@ QHash<int, VNoteItem *> buildAllNotesLookup(VNOTE_ALL_NOTES_MAP *noteAll)
     return lookup;
 }
 
+}
+
+QString VNoteMainManager::noteSaveNameFilters()
+{
+    return QStringLiteral("TXT(*.txt);;HTML(*.html)");
+}
+
+VNoteMainManager::SaveAsType VNoteMainManager::saveAsTypeFromNameFilter(const QString &filter)
+{
+    return filter == QStringLiteral("HTML(*.html)") ? Html : Text;
 }
 
 VNoteMainManager::VNoteMainManager()
@@ -835,6 +848,40 @@ void VNoteMainManager::doCreateNote(int folderId)
     if (isCurrentFolder && m_richTextManager)
         m_richTextManager->initData(newNote, "", true);
     qCInfo(voiceNoteLog) << "Note creation finished";
+}
+
+void VNoteMainManager::saveNotesWithFormatDialog(const QVariantList &noteIds)
+{
+    DFileDialog dialog(QApplication::activeWindow());
+    dialog.setFileMode(DFileDialog::Directory);
+    dialog.setOption(QFileDialog::ShowDirsOnly, true);
+    dialog.setLabelText(DFileDialog::Accept, tr("Save"));
+    dialog.setNameFilter(noteSaveNameFilters());
+
+    QString historyDir = getSavedTextPath();
+    if (historyDir.isEmpty() || !QFileInfo(historyDir).isDir()) {
+        historyDir = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
+    }
+    dialog.setDirectory(historyDir);
+
+    if (dialog.exec() != QDialog::Accepted) {
+        qCDebug(voiceNoteLog) << "Save note dialog was canceled";
+        return;
+    }
+
+    const QString exportDir = dialog.directoryUrl().toLocalFile();
+    if (exportDir.isEmpty()) {
+        qCWarning(voiceNoteLog) << "Save note dialog returned an empty directory";
+        return;
+    }
+
+    const QString selectedFilter = dialog.selectedNameFilter();
+    const SaveAsType saveType = saveAsTypeFromNameFilter(selectedFilter);
+    qCInfo(voiceNoteLog) << "Saving notes with dialog-selected format:" << selectedFilter
+                         << "directory:" << exportDir;
+
+    saveUserSelectedPath(exportDir, saveType);
+    saveAs(noteIds, QUrl::fromLocalFile(exportDir).toString(), saveType);
 }
 
 void VNoteMainManager::saveAs(const QVariantList &index, const QString &path, SaveAsType type)

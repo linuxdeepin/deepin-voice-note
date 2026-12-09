@@ -1150,7 +1150,7 @@ Item {
                         itemListView.onSaveAudio();
                     }
                     onSaveNote: {
-                        itemListView.onSaveNote();
+                        itemListView.onSaveNoteWithFormatDialog();
                     }
                 }
             }
