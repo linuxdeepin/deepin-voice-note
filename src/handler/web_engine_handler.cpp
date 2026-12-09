@@ -40,10 +40,6 @@
 #include <QUuid>
 #include <QUrl>
 #include <QRegularExpression>
-// 条件编译：QWebEngineContextMenuRequest 只在 Qt6 中存在
-#ifndef USE_QT5
-#include <QWebEngineContextMenuRequest>
-#endif
 #include <QFileDialog>
 #include <QStandardPaths>
 #include <cstring>
@@ -644,53 +640,24 @@ void WebEngineHandler::connectWebContent()
 /*!
  * \brief 处理右键菜单请求 \a request , 完成后抛出 requestShowMenu() 信号
  */
-#ifdef USE_QT5
-void WebEngineHandler::onContextMenuRequested(QObject *request)
+void WebEngineHandler::onContextMenuRequested(const QVariantMap &request)
 {
     qCInfo(voiceNoteLog) << "Context menu requested";
-    // 从 QObject* 中安全地获取属性
-    const QPoint pos = request->property("position").toPoint();
-
     switch (menuType) {
-    case VoiceMenu: {
+    case VoiceMenu:
         processVoiceMenuRequest(request);
         break;
-    }
-    case PictureMenu: {
-        // 图片菜单的逻辑很简单，直接弹出
-        Q_EMIT requestShowMenu(menuType, pos);
+    case PictureMenu:
+        processPictureMenuRequest(request);
         break;
-    }
-    case TxtMenu: {
-        // 文本菜单的状态已由QML处理，这里调用C++是为了处理未来可能的特殊逻辑
+    case TxtMenu:
         processTextMenuRequest(request);
         break;
-    }
     default:
         break;
     }
     qCInfo(voiceNoteLog) << "Context menu request handling finished";
 }
-#else
-void WebEngineHandler::onContextMenuRequested(QWebEngineContextMenuRequest *request)
-{
-    qCInfo(voiceNoteLog) << "Context menu requested";
-    switch (menuType) {
-    case VoiceMenu: {
-        processVoiceMenuRequest(request);
-    } break;
-    case PictureMenu: {
-        Q_EMIT requestShowMenu(menuType, request->position());
-    } break;
-    case TxtMenu: {
-        processTextMenuRequest(request);
-    } break;
-    default:
-        break;
-    }
-    qCInfo(voiceNoteLog) << "Context menu request handling finished";
-}
-#endif
 
 /**
    @brief 插入音频文件， \a voicePath 为音频文件路径， \a voiceSize 为音频的长度，单位 ms
@@ -797,11 +764,7 @@ void WebEngineHandler::onMenuClicked(ActionManager::ActionKind kind)
                 break;
             }
             // 非 Tiptap 模式或复制失败时继续调用 web 端原生复制事件
-#ifdef USE_QT5
-            Q_EMIT triggerWebAction((int)QWebEnginePage::Copy);
-#else
-            Q_EMIT triggerWebAction(QWebEnginePage::Copy);
-#endif
+            Q_EMIT triggerWebAction(WpeWebAction::Copy);
             break;
         case ActionManager::PictureCopy:
         case ActionManager::TxtCopy:
@@ -811,21 +774,13 @@ void WebEngineHandler::onMenuClicked(ActionManager::ActionKind kind)
                 break;
             }
             // 直接调用web端的复制事件
-#ifdef USE_QT5
-            Q_EMIT triggerWebAction((int)QWebEnginePage::Copy);
-#else
-            Q_EMIT triggerWebAction(QWebEnginePage::Copy);
-#endif
+            Q_EMIT triggerWebAction(WpeWebAction::Copy);
             break;
         case ActionManager::VoiceCut:
         case ActionManager::PictureCut:
         case ActionManager::TxtCut:
             // 直接调用web端的剪切事件
-#ifdef USE_QT5
-            Q_EMIT triggerWebAction((int)QWebEnginePage::Cut);
-#else
-            Q_EMIT triggerWebAction(QWebEnginePage::Cut);
-#endif
+            Q_EMIT triggerWebAction(WpeWebAction::Cut);
             break;
         case ActionManager::VoicePaste:
         case ActionManager::PicturePaste:
@@ -926,11 +881,7 @@ void WebEngineHandler::onPaste(bool isVoice)
 
     if (isVoice) {
         qCInfo(voiceNoteLog) << "Paste operation requested, isVoice is true";
-#ifdef USE_QT5
-        Q_EMIT triggerWebAction((int)QWebEnginePage::Paste);
-#else
-        Q_EMIT triggerWebAction(QWebEnginePage::Paste);
-#endif
+        Q_EMIT triggerWebAction(WpeWebAction::Paste);
         return;
     }
 
@@ -988,11 +939,7 @@ void WebEngineHandler::onPaste(bool isVoice)
     } else {
         // 无图片文件，直接调用web端的粘贴事件
         qCDebug(voiceNoteLog) << "Pasting text content";
-#ifdef USE_QT5
-        Q_EMIT triggerWebAction((int)QWebEnginePage::Paste);
-#else
-        Q_EMIT triggerWebAction(QWebEnginePage::Paste);
-#endif
+        Q_EMIT triggerWebAction(WpeWebAction::Paste);
     }
     qCInfo(voiceNoteLog) << "Paste operation finished";
 }
@@ -1000,44 +947,7 @@ void WebEngineHandler::onPaste(bool isVoice)
 /*!
  * \brief 处理语音菜单请求 \a request
  */
-#ifdef USE_QT5
-void WebEngineHandler::processVoiceMenuRequest(QObject *request)
-{
-    qCInfo(voiceNoteLog) << "Processing voice menu request";
-    m_voiceBlock.reset(new VNVoiceBlock);
-    MetaDataParser dataParser;
-    // 解析json数据
-    if (!dataParser.parse(menuJson, m_voiceBlock.get())) {
-        return;
-    }
-
-    // 展开相对路径为绝对路径，避免误判
-    if (m_voiceBlock && !m_voiceBlock->voicePath.isEmpty()) {
-        m_voiceBlock->voicePath = Utils::makeVoiceAbsolute(m_voiceBlock->voicePath);
-    }
-
-    // 语音文件不存在使用弹出提示
-    if (!QFile::exists(m_voiceBlock->voicePath)) {
-        // 异步操作，防止阻塞前端事件
-        QTimer::singleShot(0, this, [this] {
-            Q_EMIT requestMessageDialog(VNoteMessageDialogHandler::VoicePathNoAvail);
-            // Tiptap 模式下不走 Summernote JS 删除路径
-            if (!TiptapChannelBridge::instance()->tiptapEnabled()) {
-                Q_EMIT JsContent::instance()->callJsDeleteSelection();
-            }
-        });
-        return;
-    }
-
-    // 如果当前有语音处于转换状态就将语音转文字选项置灰 (此逻辑已移至QML onAboutToShow，此处为兜底)
-    ActionManager::instance()->enableAction(ActionManager::VoiceToText, !OpsStateInterface::instance()->isVoice2Text());
-    // 请求界面弹出右键菜单
-    const QPoint pos = request->property("position").toPoint();
-    Q_EMIT requestShowMenu(VoiceMenu, pos);
-    qCInfo(voiceNoteLog) << "Voice menu request processing finished";
-}
-#else
-void WebEngineHandler::processVoiceMenuRequest(QWebEngineContextMenuRequest *request)
+void WebEngineHandler::processVoiceMenuRequest(const QVariantMap &request)
 {
     qCInfo(voiceNoteLog) << "Processing voice menu request";
     m_voiceBlock.reset(new VNVoiceBlock);
@@ -1070,58 +980,15 @@ void WebEngineHandler::processVoiceMenuRequest(QWebEngineContextMenuRequest *req
     // 如果当前有语音处于转换状态就将语音转文字选项置灰
     ActionManager::instance()->enableAction(ActionManager::VoiceToText, !OpsStateInterface::instance()->isVoice2Text());
     // 请求界面弹出右键菜单
-    Q_EMIT requestShowMenu(VoiceMenu, request->position());
+    Q_EMIT requestShowMenu(VoiceMenu, request.value("position").toPoint());
     qCInfo(voiceNoteLog) << "Voice menu request processing finished";
 }
-#endif
+
 
 /*!
  * \brief 处理文本菜单请求 \a request
  */
-#ifdef USE_QT5
-void WebEngineHandler::processTextMenuRequest(QObject *request)
-{
-    qCInfo(voiceNoteLog) << "Processing text menu request";
-    // 此处的逻辑是"兜底"，主要逻辑已由QML实现，以确保在所有情况下状态正确
-    const int intFlags = request->property("editFlags").toInt();
-    auto flags = static_cast<QWebEngineContextMenuData::EditFlags>(intFlags);
-
-    ActionManager::instance()->resetCtxMenu(ActionManager::MenuType::TxtCtxMenu, false); // 重置菜单选项
-
-    ActionManager::instance()->visibleAction(ActionManager::TxtStopreading, false);
-
-    // 设置普通菜单项状态
-    if (flags.testFlag(QWebEngineContextMenuData::CanSelectAll)) {
-        qCInfo(voiceNoteLog) << "flags has CanSelectAll";
-        ActionManager::instance()->enableAction(ActionManager::TxtSelectAll, true);
-    }
-    if (flags.testFlag(QWebEngineContextMenuData::CanCopy)) {
-        qCInfo(voiceNoteLog) << "flags has CanCopy";
-        ActionManager::instance()->enableAction(ActionManager::TxtCopy, true);
-        ActionManager::instance()->enableAction(ActionManager::TxtSpeech, true);
-    }
-    if (flags.testFlag(QWebEngineContextMenuData::CanCut)) {
-        qCInfo(voiceNoteLog) << "flags has CanCut";
-        ActionManager::instance()->enableAction(ActionManager::TxtCut, true);
-    }
-    if (flags.testFlag(QWebEngineContextMenuData::CanDelete)) {
-        qCInfo(voiceNoteLog) << "flags has CanDelete";
-        ActionManager::instance()->enableAction(ActionManager::TxtDelete, true);
-    }
-    if (flags.testFlag(QWebEngineContextMenuData::CanPaste)) {
-        qCInfo(voiceNoteLog) << "flags has CanPaste";
-        ActionManager::instance()->enableAction(ActionManager::TxtPaste, true);
-    }
-    const bool textEditable = request->property("isContentEditable").toBool();
-    ActionManager::instance()->enableAction(ActionManager::TxtDictation,
-            textEditable && !OpsStateInterface::instance()->isVoice2Text());
-
-    const QPoint pos = request->property("position").toPoint();
-    Q_EMIT requestShowMenu(TxtMenu, pos);
-    qCInfo(voiceNoteLog) << "Text menu request processing finished";
-}
-#else
-void WebEngineHandler::processTextMenuRequest(QWebEngineContextMenuRequest *request)
+void WebEngineHandler::processTextMenuRequest(const QVariantMap &request)
 {
     qCInfo(voiceNoteLog) << "Processing text menu request";
     ActionManager::instance()->resetCtxMenu(ActionManager::MenuType::TxtCtxMenu, false); // 重置菜单选项
@@ -1129,88 +996,77 @@ void WebEngineHandler::processTextMenuRequest(QWebEngineContextMenuRequest *requ
     // TASK-37707: Disable now
     ActionManager::instance()->visibleAction(ActionManager::TxtStopreading, false);
 
-    auto flags = request->editFlags();
+    const WpeContextMenu::EditFlags flags =
+            WpeContextMenu::EditFlags::fromInt(request.value("editFlags").toInt());
 
     // 设置普通菜单项状态
-    // 可全选
-    if (flags.testFlag(QWebEngineContextMenuRequest::CanSelectAll)) {
+    if (flags.testFlag(WpeContextMenu::CanSelectAll)) {
         qCInfo(voiceNoteLog) << "flags has CanSelectAll";
         ActionManager::instance()->enableAction(ActionManager::TxtSelectAll, true);
     }
-    // 可复制
-    if (flags.testFlag(QWebEngineContextMenuRequest::CanCopy)) {
+    if (flags.testFlag(WpeContextMenu::CanCopy)) {
         qCInfo(voiceNoteLog) << "flags has CanCopy";
         ActionManager::instance()->enableAction(ActionManager::TxtCopy, true);
         ActionManager::instance()->enableAction(ActionManager::TxtSpeech, true);
     }
-    // 可剪切
-    if (flags.testFlag(QWebEngineContextMenuRequest::CanCut)) {
+    if (flags.testFlag(WpeContextMenu::CanCut)) {
         qCInfo(voiceNoteLog) << "flags has CanCut";
         ActionManager::instance()->enableAction(ActionManager::TxtCut, true);
     }
-    // 可删除
-    if (flags.testFlag(QWebEngineContextMenuRequest::CanDelete)) {
+    if (flags.testFlag(WpeContextMenu::CanDelete)) {
         qCInfo(voiceNoteLog) << "flags has CanDelete";
         ActionManager::instance()->enableAction(ActionManager::TxtDelete, true);
     }
-    // 可粘贴
-    if (flags.testFlag(QWebEngineContextMenuRequest::CanPaste)) {
+    if (flags.testFlag(WpeContextMenu::CanPaste)) {
         qCInfo(voiceNoteLog) << "flags has CanPaste";
         ActionManager::instance()->enableAction(ActionManager::TxtPaste, true);
     }
     ActionManager::instance()->enableAction(ActionManager::TxtDictation,
-            request->isContentEditable() && !OpsStateInterface::instance()->isVoice2Text());
+            request.value("isContentEditable").toBool()
+                    && !OpsStateInterface::instance()->isVoice2Text());
 
     // 请求界面弹出右键菜单
-    Q_EMIT requestShowMenu(TxtMenu, request->position());
+    Q_EMIT requestShowMenu(TxtMenu, request.value("position").toPoint());
     qCInfo(voiceNoteLog) << "Text menu request processing finished";
 }
-#endif
+
 
 /*!
  * \brief 处理图片菜单请求
  */
-#ifdef USE_QT5
-// Qt5 下图片菜单直接由 onContextMenuRequested 发出信号，无需单独的 process 函数
-#else
-void WebEngineHandler::processPictureMenuRequest(QWebEngineContextMenuRequest *request)
+void WebEngineHandler::processPictureMenuRequest(const QVariantMap &request)
 {
     qCInfo(voiceNoteLog) << "Processing picture menu request";
     ActionManager::instance()->resetCtxMenu(ActionManager::MenuType::PictureCtxMenu, true);
 
-    auto flags = request->editFlags();
+    const WpeContextMenu::EditFlags flags =
+            WpeContextMenu::EditFlags::fromInt(request.value("editFlags").toInt());
 
-    // 设置普通菜单项状态
-    // 可全选
-    if (flags.testFlag(QWebEngineContextMenuRequest::CanSelectAll)) {
+    if (flags.testFlag(WpeContextMenu::CanSelectAll)) {
         qCInfo(voiceNoteLog) << "flags has CanSelectAll";
         ActionManager::instance()->enableAction(ActionManager::PictureSelectAll, true);
     }
-    // 可复制
-    if (flags.testFlag(QWebEngineContextMenuRequest::CanCopy)) {
+    if (flags.testFlag(WpeContextMenu::CanCopy)) {
         qCInfo(voiceNoteLog) << "flags has CanCopy";
         ActionManager::instance()->enableAction(ActionManager::PictureCopy, true);
     }
-    // 可剪切
-    if (flags.testFlag(QWebEngineContextMenuRequest::CanCut)) {
+    if (flags.testFlag(WpeContextMenu::CanCut)) {
         qCInfo(voiceNoteLog) << "flags has CanCut";
         ActionManager::instance()->enableAction(ActionManager::PictureCut, true);
     }
-    // 可删除
-    if (flags.testFlag(QWebEngineContextMenuRequest::CanDelete)) {
+    if (flags.testFlag(WpeContextMenu::CanDelete)) {
         qCInfo(voiceNoteLog) << "flags has CanDelete";
         ActionManager::instance()->enableAction(ActionManager::PictureDelete, true);
     }
-    // 可粘贴
-    if (flags.testFlag(QWebEngineContextMenuRequest::CanPaste)) {
+    if (flags.testFlag(WpeContextMenu::CanPaste)) {
         qCInfo(voiceNoteLog) << "flags has CanPaste";
         ActionManager::instance()->enableAction(ActionManager::PicturePaste, true);
     }
 
-    Q_EMIT requestShowMenu(PictureMenu, request->position());
+    Q_EMIT requestShowMenu(PictureMenu, request.value("position").toPoint());
     qCInfo(voiceNoteLog) << "Picture menu request processing finished";
 }
-#endif
+
 
 /**
    @return 返回当前拷贝数据是否包含录音

@@ -4,12 +4,12 @@
 
 import QtQuick 2.15
 import QtQuick.Window 2.15
+import org.wpewebkit.qtwpe 1.0
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 import QtWebChannel 1.15
 // Use Qt5 version 1.10 for compatibility with both Qt5 and Qt6
 // Qt6 is backward compatible with Qt5 import syntax
-import QtWebEngine 1.10
 import Qt.labs.platform 1.1
 import VNote 1.0
 import "../dialog"
@@ -315,7 +315,8 @@ Item {
     // 需要接管：Web 侧有焦点时按键由 Web 自己处理，宿主不能抢。
     readonly property bool editorOwnsKeyboardFocus: {
         if (TiptapChannel.tiptapEnabled) {
-            return tiptapLoader.item ? tiptapLoader.item.editor.activeFocus : false;
+            return (tiptapLoader.item && tiptapLoader.item.editor)
+                    ? tiptapLoader.item.editor.activeFocus : false;
         }
         return webView.activeFocus;
     }
@@ -657,7 +658,7 @@ Item {
             visible: summernoteVisible && !TiptapChannel.tiptapEnabled
             color: DTK.themeType === ApplicationHelper.LightType ? "#FFFFFF" : "#242424"
 
-            WebEngineView {
+            WpeWebEngineView {
                 Accessible.ignored: true
 
                 id: webView
@@ -708,10 +709,8 @@ Item {
                     // 阻止默认菜单弹出
                     req.accepted = true;
                 }
-                onJavaScriptConsoleMessage: {
-                    // 调试使用，打印控制台输出
-                    console.debug("--- from web: ", message, sourceID, lineNumber);
-                }
+                // 说明：WPE 视图暂未暴露 JavaScriptConsoleMessage 信号，
+                // 页面控制台输出可经 WpeBridge 后续接入。
 
                 DropArea {
                     anchors.fill: parent
@@ -818,10 +817,10 @@ Item {
             sourceComponent: Item {
                 Accessible.name: "TiptapWebView"
                 Accessible.role: Accessible.Pane
-                property WebEngineView editor: tiptapWebView
+                property var editor: tiptapWebView
                 anchors.fill: parent
 
-                WebEngineView {
+                WpeWebEngineView {
                     Accessible.ignored: true
 
                     id: tiptapWebView
@@ -831,7 +830,7 @@ Item {
                     anchors.fill: parent
                     backgroundColor: DTK.themeType === ApplicationHelper.LightType ? "white" : "black"
                     visible: rootItem.webVisible
-                    settings.localContentCanAccessFileUrls: true
+                    localContentCanAccessFileUrls: true
 
                     Component.onCompleted: {
                         tiptapWebChannel.registerObject("tiptapChannel", TiptapChannel);
@@ -853,7 +852,7 @@ Item {
                     }
 
                     onLoadingChanged: function(loadRequest) {
-                        if (loadRequest.status === WebEngineView.LoadSucceededStatus) {
+                        if (loadRequest.status === WPEView.LoadSucceededStatus) {
                             if (Math.abs(tiptapWebView.zoomFactor - 1.0) >= 0.001) {
                                 tiptapWebView.dvnResettingNativeZoom = true;
                                 tiptapWebView.zoomFactor = 1.0;

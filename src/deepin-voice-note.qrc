@@ -27,6 +27,7 @@
         <file>gui/mainwindow/SelectView.qml</file>
         <file>gui/mainwindow/VNoteRightMenu.qml</file>
         <file>gui/mainwindow/WebEngineView.qml</file>
+        <file>gui/mainwindow/WpeWebEngineView.qml</file>
         <file>gui/mainwindow/WindowTitleBar.qml</file>
         <file>gui/mainwindow/MultipleChoices.qml</file>
         <file>dsg/icons/pin_top.dci</file>

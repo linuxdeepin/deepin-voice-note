@@ -82,9 +82,13 @@ int main(int argc, char *argv[])
     qCDebug(voiceNoteLog) << "MIPS64: Applied DTK configuration workarounds";
 #endif
 
-#ifdef __sw_64__
-    qputenv("QTWEBENGINE_CHROMIUM_FLAGS", "--js-flags=--jitless");
-#endif
+    // WPE WebKit：X11 会话下需要 EGL 平台集成，必须在 QGuiApplication 构造前设置
+    // （尊重用户已设值；Wayland 会话跳过）。
+    if (!qEnvironmentVariableIsSet("QT_XCB_GL_INTEGRATION")
+            && qEnvironmentVariableIsEmpty("WAYLAND_DISPLAY")) {
+        qputenv("QT_XCB_GL_INTEGRATION", "xcb_egl");
+        qCDebug(voiceNoteLog) << "Set QT_XCB_GL_INTEGRATION=xcb_egl for WPE";
+    }
 
     DApplication *app = new DApplication(argc, argv);
 
@@ -120,9 +124,6 @@ int main(int argc, char *argv[])
     app->setApplicationVersion(VERSION);
     qCInfo(voiceNoteLog) << "Application initialized with version:" << VERSION;
 
-#ifndef NDEBUG
-    qputenv("QTWEBENGINE_REMOTE_DEBUGGING", "7777");
-#endif
     VNoteMainManager::instance()->initQMLRegister();
     
     ImageProvider *imageProvider = ImageProvider::instance();

@@ -25,6 +25,7 @@
 #include "handler/voice_recoder_handler.h"
 #include "handler/voice_to_text_task_manager.h"
 #include "audio/recording_curves.h"
+#include "webkit/wpebridge.h"
 #include "dbus/VoiceNoteDBusService.h"
 #include "db/vnotedbmanager.h"
 #include "search/notesearchservice.h"
@@ -34,9 +35,7 @@
 #include <QQmlApplicationEngine>
 // 条件编译：根据 Qt 版本包含不同的 WebEngine 头文件
 #ifdef USE_QT5
-#include <QtWebEngine/QtWebEngine>
 #else
-#include <QtWebEngineQuick/qtwebenginequickglobal.h>
 #endif
 #include <QStringList>
 #include <QStandardPaths>
@@ -142,11 +141,7 @@ void VNoteMainManager::prepareWorkspace()
     if (m_webEngineInitialized)
         return;
 
-#ifdef USE_QT5
-    QtWebEngine::initialize();
-#else
-    QtWebEngineQuick::initialize();
-#endif
+    // WPE 不需要 WebEngine 的进程/GL 初始化；视图初始化由 WpeBridge 在 QML 侧完成。
     m_webEngineInitialized = true;
 }
 
@@ -293,6 +288,11 @@ void VNoteMainManager::initQMLRegister()
     qmlRegisterSingletonType<VoiceRecoderHandler>("VNote", 1, 0, "VoiceRecoderHandler", voiceRecoder_provider);
 
     qmlRegisterType<RecordingCurves>("VNote", 1, 0, "RecordingCurves");
+    // WPE 视图引擎桥
+    qmlRegisterSingletonType<WpeBridge>("VNote", 1, 0, "WpeBridge",
+                                       [](QQmlEngine *, QJSEngine *) -> QObject * {
+        return WpeBridge::instance();
+    });
     qCInfo(voiceNoteLog) << "QML registration finished";
 }
 

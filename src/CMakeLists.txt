@@ -14,7 +14,7 @@ endif()
 # using for linglnog
 add_definitions(-DINSTALL_LIB_PATH="${CMAKE_INSTALL_LIBDIR}")
 
-list(APPEND RESOURCES ${CMAKE_PROJECT_NAME}.qrc deepin-voice-note-web.qrc deepin-voice-note-tiptap.qrc)
+list(APPEND RESOURCES ${CMAKE_PROJECT_NAME}.qrc deepin-voice-note-web.qrc deepin-voice-note-tiptap.qrc webkit/wpe.qrc)
 
 # 检测架构并选择对应的 Qt 版本
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "mips.*")
@@ -24,12 +24,21 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "mips.*")
     find_package(Dtk COMPONENTS Core Widget Gui REQUIRED)
 else()
     message(STATUS "Building for Non-MIPS architecture, using Qt6")
-    find_package(Qt6 6.6 REQUIRED COMPONENTS Core Widgets Quick DBus Sql WebEngineQuick Multimedia)
+    find_package(Qt6 6.6 REQUIRED COMPONENTS Core Widgets Quick DBus Sql WebChannel Multimedia)
     find_package(Dtk6 COMPONENTS Core Widget Gui REQUIRED)
 endif()
 
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(LIBXML2 REQUIRED libxml-2.0)
+
+# WPE WebKit：QML 侧 WPEQtView + C++ 侧传输桥（详见 src/webkit/）
+pkg_check_modules(WPE_DEPS REQUIRED IMPORTED_TARGET gobject-2.0 libsoup-3.0 wpe-1.0 wpe-webkit-2.0)
+set(QTWPE_PLUGIN_DIR "/usr/lib/${CMAKE_LIBRARY_ARCHITECTURE}/qt6/qml/org/wpewebkit/qtwpe"
+    CACHE PATH "path to qtwpe QML plugin directory")
+find_library(QTWPE_LIBRARY NAMES qtwpe PATHS ${QTWPE_PLUGIN_DIR} NO_DEFAULT_PATH)
+if(NOT QTWPE_LIBRARY)
+    message(FATAL_ERROR "libqtwpe.so not found in ${QTWPE_PLUGIN_DIR} (install libqtwpe0)")
+endif()
 
 # 保证 src 目录下头文件全局可见
 include_directories(src)
@@ -40,6 +49,7 @@ include_directories(./importolddata/tiptapmigration)
 include_directories(./importolddata/dbmigration)
 include_directories(./db)
 include_directories(./handler)
+include_directories(./webkit)
 include_directories(./search)
 include_directories(./audio)
 include_directories(${LIBXML2_INCLUDE_DIRS})
@@ -56,8 +66,11 @@ aux_source_directory(./task ALLSOURCE)
 aux_source_directory(./handler ALLSOURCE)
 aux_source_directory(./search ALLSOURCE)
 aux_source_directory(./audio ALLSOURCE)
+aux_source_directory(./webkit ALLSOURCE)
 
 add_executable(${BIN_NAME} ${ALLSOURCE} ${RESOURCES})
+set_property(TARGET ${BIN_NAME} APPEND PROPERTY BUILD_RPATH "${QTWPE_PLUGIN_DIR}")
+set_property(TARGET ${BIN_NAME} APPEND PROPERTY INSTALL_RPATH "${QTWPE_PLUGIN_DIR}")
 
 # 根据架构链接不同的 Qt 库
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "mips.*")
@@ -81,8 +94,10 @@ else()
         Qt6::Quick
         Qt6::DBus
         Qt6::Sql
-        Qt6::WebEngineQuick
+        Qt6::WebChannel
         Qt6::Multimedia
+        PkgConfig::WPE_DEPS
+        ${QTWPE_LIBRARY}
         Dtk6::Core
         Dtk6::Gui
         Dtk6::Widget

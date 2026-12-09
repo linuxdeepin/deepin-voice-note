@@ -14,22 +14,14 @@
 #include <QEventLoop>
 #include <QUrl>
 
-// 条件编译：根据 Qt 版本包含不同的 WebEngine 头文件
-#ifdef USE_QT5
-#include <QtWebEngineWidgets/QWebEnginePage>
-#include <QWebEngineContextMenuData>
-#else
-#include <QWebEnginePage>
-#endif
-
+#include <QVariantMap>
 #include <QTimer>
+
+#include "webkit/wpebridge.h"
 
 #include "vnote_message_dialog_handler.h"
 
 class QDBusInterface;
-#ifndef USE_QT5
-class QWebEngineContextMenuRequest;
-#endif
 
 class VNVoiceBlock;
 class VoicePlayerHandler;
@@ -40,9 +32,9 @@ class WebEngineHandler : public QObject
     Q_OBJECT
     Q_PROPERTY(QObject *target READ target WRITE setTarget NOTIFY targetChanged FINAL)
     // 拖拽光标拦截目标：与 target 不同，tiptap 模式下可见编辑视图是独立的
-    // WebEngineView（target 指向隐藏的 summernote 视图），需要把 DragEnter/
-    // DragMove/Drop 拦截逻辑单独挂到可见视图上，否则 QQuickWebEngineView
-    // 对 DragEnter 无条件 accept 并转发 Chromium，导致不支持格式显示绿色"+"。
+    // 网页视图（target 指向隐藏的 summernote 视图），需要把 DragEnter/
+    // DragMove/Drop 拦截逻辑单独挂到可见视图上，否则引擎对 DragEnter
+    // 无条件 accept，导致不支持格式显示绿色"+"。
     Q_PROPERTY(QObject *dragFilterTarget READ dragFilterTarget WRITE setDragFilterTarget NOTIFY dragFilterTargetChanged FINAL)
 
 public:
@@ -71,13 +63,8 @@ Q_SIGNALS:
     void requestShowMenu(Menu type, const QPoint &pos);
     // 请求同步调用Js函数
     void requesetCallJsSynchronous(const QString &func);
-    // 触发 web 常用文本操作
-    // Qt5 修复：枚举传递到 QML 会变成 undefined，需要使用 int
-#ifdef USE_QT5
+    // 触发 web 常用文本操作（WpeWebAction 数值，QML 侧统一按 int 处理）
     void triggerWebAction(int action);
-#else
-    void triggerWebAction(QWebEnginePage::WebAction action);
-#endif
 
     // 请求弹出提示对话框
     void requestMessageDialog(VNoteMessageDialogHandler::MessageType type);
@@ -96,12 +83,8 @@ Q_SIGNALS:
 public Q_SLOTS:
     // for qml
     void onCallJsResult(const QVariant &result);
-    // 条件编译：根据 Qt 版本使用不同的上下文菜单请求处理
-#ifdef USE_QT5
-    void onContextMenuRequested(QObject *request);
-#else
-    void onContextMenuRequested(QWebEngineContextMenuRequest *request);
-#endif
+    // 上下文菜单请求（WpeWebEngineView 合成的属性表）
+    void onContextMenuRequested(const QVariantMap &request);
     void onInsertVoiceItem(const QString &voicePath, quint64 voiceSize);
 
     // for c++
@@ -117,15 +100,9 @@ private:
     void initFontsInformation();
     void connectWebContent();
 
-    // 条件编译：根据 Qt 版本使用不同的上下文菜单请求处理
-#ifdef USE_QT5
-    void processVoiceMenuRequest(QObject *request);
-    void processTextMenuRequest(QObject *request);
-#else
-    void processVoiceMenuRequest(QWebEngineContextMenuRequest *request);
-    void processTextMenuRequest(QWebEngineContextMenuRequest *request);
-    void processPictureMenuRequest(QWebEngineContextMenuRequest *request);
-#endif
+    void processVoiceMenuRequest(const QVariantMap &request);
+    void processTextMenuRequest(const QVariantMap &request);
+    void processPictureMenuRequest(const QVariantMap &request);
 
     bool isVoicePaste();
 
