@@ -751,8 +751,6 @@ Item {
 
         Rectangle {
             id: leftDragHandle
-            Accessible.name: "LeftDragHandle"
-
             Accessible.name: "NoteColumnResizeHandle"
             Accessible.role: Accessible.Slider
             Accessible.ignored: false
@@ -983,6 +981,9 @@ Item {
                         enabled: !rootWindow.isRecordingAudio
                                   && !folderListView.isPlay
                                   && !webEngineView.titleBar.isPlaying
+                                  && !itemListView.isSearch
+                                  && !itemListView.isSearching
+                                  && !webEngineView.titleBar.isSearching
                                   && !rootWindow.isVoiceToText
                         icon.height: 16
                         icon.name: "new_note"

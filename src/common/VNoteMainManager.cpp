@@ -423,32 +423,41 @@ void VNoteMainManager::vNoteFloderChanged(const int &index)
 {
     qCDebug(voiceNoteLog) << "Changing to folder index:" << index;
     VNoteFolder *folder = getFloderByIndex(index);
-    if (folder) {
-        qCInfo(voiceNoteLog) << "folder is not nullptr";
-        m_currentFolderIndex = folder->id;
-        qCDebug(voiceNoteLog) << "Loading notes for folder ID:" << folder->id;
-        if (!loadNotes(folder)) {
-            qCWarning(voiceNoteLog) << "Failed to load notes for folder ID:" << folder->id;
-        }
-    } else {
+    if (!folder) {
         qCWarning(voiceNoteLog) << "Invalid folder index:" << index;
+        return;
     }
-    qCInfo(voiceNoteLog) << "Folder change finished";
+    if (!saveCurrentNoteBeforeAction(PendingAction::SwitchFolder, folder->id)) {
+        return;
+    }
+    doSwitchFolderById(folder->id);
 }
 
 void VNoteMainManager::vNoteFloderChangedById(const int &folderId)
 {
     qCDebug(voiceNoteLog) << "Changing to folder ID:" << folderId;
     VNoteFolder *folder = getFloderById(folderId);
-    if (folder) {
-        qCInfo(voiceNoteLog) << "folder is not nullptr";
-        m_currentFolderIndex = folder->id;
-        qCDebug(voiceNoteLog) << "Loading notes for folder ID:" << folder->id;
-        if (!loadNotes(folder)) {
-            qCWarning(voiceNoteLog) << "Failed to load notes for folder ID:" << folder->id;
-        }
-    } else {
+    if (!folder) {
         qCWarning(voiceNoteLog) << "Invalid folder ID:" << folderId;
+        return;
+    }
+    if (!saveCurrentNoteBeforeAction(PendingAction::SwitchFolder, folder->id)) {
+        return;
+    }
+    doSwitchFolderById(folder->id);
+}
+
+void VNoteMainManager::doSwitchFolderById(int folderId)
+{
+    VNoteFolder *folder = getFloderById(folderId);
+    if (!folder) {
+        qCWarning(voiceNoteLog) << "Invalid folder ID when switching:" << folderId;
+        return;
+    }
+    m_currentFolderIndex = folder->id;
+    qCDebug(voiceNoteLog) << "Loading notes for folder ID:" << folder->id;
+    if (!loadNotes(folder)) {
+        qCWarning(voiceNoteLog) << "Failed to load notes for folder ID:" << folder->id;
     }
     qCInfo(voiceNoteLog) << "Folder change by ID finished";
 }
@@ -742,23 +751,19 @@ void VNoteMainManager::createNoteInFolderId(const int &folderId)
         return;
     }
 
-    const bool tiptapNeedsFlush = m_richTextManager
-            && TiptapChannelBridge::instance()->tiptapEnabled()
-            && m_richTextManager->currentNoteId() >= 0;
-    if (m_richTextManager
-        && (m_richTextManager->hasPendingTextChange() || tiptapNeedsFlush)) {
-        if (m_richTextManager->hasPendingTextChange()) {
-            const int pendingNoteId = m_richTextManager->pendingTextChangeNoteId();
-            const int richTextNoteId = m_richTextManager->currentNoteId();
-            if (pendingNoteId < 0 || pendingNoteId != richTextNoteId) {
-                qCWarning(voiceNoteLog) << "Cannot create note: pending rich text change is not ready to save";
-                return;
-            }
+    if (m_richTextManager && m_richTextManager->hasPendingTextChange()) {
+        const int pendingNoteId = m_richTextManager->pendingTextChangeNoteId();
+        const int richTextNoteId = m_richTextManager->currentNoteId();
+        if (pendingNoteId < 0 || pendingNoteId != richTextNoteId) {
+            qCWarning(voiceNoteLog) << "Cannot create note: pending rich text change is not ready to save";
+            return;
         }
 
         if (m_pendingAction == PendingAction::None) {
             m_pendingAction = PendingAction::CreateNote;
             m_pendingNoteId = -1;
+            m_pendingFolderId = -1;
+            m_pendingFolderAfterSaveId = -1;
             m_pendingCreateFolderIds.clear();
             m_pendingCreateFolderIds.append(folderId);
             m_richTextManager->requestUpdateNoteNow();
@@ -1302,58 +1307,100 @@ void VNoteMainManager::updateSearch()
 void VNoteMainManager::onRichTextSaveFinished()
 {
     if (m_pendingAction == PendingAction::None) {
+        if (m_exitRequested) {
+            const bool needWait = m_exitNeedWait;
+            m_exitRequested = false;
+            m_exitNeedWait = false;
+            finishExit(needWait);
+        }
         return;
     }
 
     if (m_richTextManager && m_richTextManager->hasPendingTextChange()) {
         qCWarning(voiceNoteLog) << "Pending note action canceled because rich text save did not finish successfully";
+        const bool shouldExit = m_exitRequested || m_pendingAction == PendingAction::Quit;
+        const bool needWait = m_exitNeedWait;
         m_pendingAction = PendingAction::None;
         m_pendingNoteId = -1;
+        m_pendingFolderId = -1;
+        m_pendingFolderAfterSaveId = -1;
         m_pendingCreateFolderIds.clear();
+        m_exitRequested = false;
+        m_exitNeedWait = false;
+        if (shouldExit) {
+            finishExit(needWait);
+        }
         return;
     }
 
     const PendingAction action = m_pendingAction;
     const int noteId = m_pendingNoteId;
+    const int folderId = m_pendingFolderId;
+    const int followupFolderId = m_pendingFolderAfterSaveId;
     const QList<int> createFolderIds = m_pendingCreateFolderIds;
+    const bool shouldExit = m_exitRequested || action == PendingAction::Quit;
+    const bool needWait = m_exitNeedWait;
     m_pendingAction = PendingAction::None;
     m_pendingNoteId = -1;
+    m_pendingFolderId = -1;
+    m_pendingFolderAfterSaveId = -1;
     m_pendingCreateFolderIds.clear();
+    m_exitRequested = false;
+    m_exitNeedWait = false;
+
+    if (shouldExit) {
+        finishExit(needWait);
+        return;
+    }
 
     if (action == PendingAction::SwitchNote) {
         doSwitchNote(noteId);
+    } else if (action == PendingAction::SwitchFolder) {
+        doSwitchFolderById(folderId);
     } else if (action == PendingAction::CreateNote) {
-        for (int folderId : createFolderIds)
-            doCreateNote(folderId);
+        for (int createFolderId : createFolderIds)
+            doCreateNote(createFolderId);
+    }
+
+    if (followupFolderId >= 0) {
+        doSwitchFolderById(followupFolderId);
     }
 }
 
-bool VNoteMainManager::saveCurrentNoteBeforeAction(PendingAction action, int noteId)
+bool VNoteMainManager::saveCurrentNoteBeforeAction(PendingAction action, int targetId)
 {
     if (!m_richTextManager) {
         return true;
     }
 
-    const bool tiptapNeedsFlush = TiptapChannelBridge::instance()->tiptapEnabled()
-            && m_richTextManager->currentNoteId() >= 0;
-    if (!m_richTextManager->hasPendingTextChange() && !tiptapNeedsFlush) {
+    // Dirty tracking is immediate in WebRichTextManager.  Do not force a save
+    // for a clean note: that updates modifyTime and can race with deferred
+    // editor loading.
+    if (!m_richTextManager->hasPendingTextChange()) {
         return true;
     }
 
-    if (m_richTextManager->hasPendingTextChange()) {
-        const int pendingNoteId = m_richTextManager->pendingTextChangeNoteId();
-        const int richTextNoteId = m_richTextManager->currentNoteId();
-        if (pendingNoteId < 0 || pendingNoteId != richTextNoteId) {
-            return false;
-        }
+    const int pendingNoteId = m_richTextManager->pendingTextChangeNoteId();
+    const int richTextNoteId = m_richTextManager->currentNoteId();
+    if (pendingNoteId < 0 || pendingNoteId != richTextNoteId) {
+        return false;
     }
 
     if (m_pendingAction != PendingAction::None) {
+        // A folder switch requested while a note action is already waiting for
+        // persistence is the user's latest navigation intent.  Keep the current
+        // save/creation action intact and run the folder switch afterwards.
+        if (action == PendingAction::SwitchFolder) {
+            m_pendingFolderAfterSaveId = targetId;
+        }
         return false;
     }
 
     m_pendingAction = action;
-    m_pendingNoteId = noteId;
+    m_pendingNoteId = action == PendingAction::SwitchNote ? targetId : -1;
+    m_pendingFolderId = action == PendingAction::SwitchFolder ? targetId : -1;
+    m_pendingFolderAfterSaveId = -1;
+    m_pendingCreateFolderIds.clear();
     m_richTextManager->requestUpdateNoteNow();
     return false;
 }
@@ -1946,6 +1993,31 @@ void VNoteMainManager::resumeVoicePlayer()
 void VNoteMainManager::forceExit(bool needWait)
 {
     qCDebug(voiceNoteLog) << "Force exiting application, needWait:" << needWait;
+    m_exitNeedWait = m_exitNeedWait || needWait;
+
+    if (m_pendingAction != PendingAction::None) {
+        // A note/folder action is already waiting for persistence.  Let that
+        // save settle, then exit instead of executing the obsolete action.
+        m_exitRequested = true;
+        return;
+    }
+
+    if (m_richTextManager
+        && m_richTextManager->currentNoteId() >= 0
+        && m_richTextManager->hasPendingTextChange()) {
+        m_pendingAction = PendingAction::Quit;
+        m_exitRequested = true;
+        m_richTextManager->requestUpdateNoteNow();
+        return;
+    }
+
+    const bool wait = m_exitNeedWait;
+    m_exitNeedWait = false;
+    finishExit(wait);
+}
+
+void VNoteMainManager::finishExit(bool needWait)
+{
     if (needWait) {
         QTimer::singleShot(2000, this, [=]{
             m_eventloop.quit();

@@ -316,6 +316,11 @@ void TiptapChannelBridge::jsEditorReady()
     notifyEditorReady();
 }
 
+void TiptapChannelBridge::jsContentDirty()
+{
+    emit contentDirty();
+}
+
 void TiptapChannelBridge::jsContentChanged()
 {
     emit contentChanged();

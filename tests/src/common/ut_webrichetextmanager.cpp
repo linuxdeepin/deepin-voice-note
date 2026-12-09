@@ -56,6 +56,45 @@ TEST(WebRichTextManagerUT, requestUpdateNoteNowForcesTiptapContentRequest)
         qputenv("DVN_TIPTAP_DEBUG", oldDebug);
 }
 
+TEST(WebRichTextManagerUT, contentDirtyMarksPendingBeforeDebounce)
+{
+    WebRichTextManager w;
+    VNoteItem note;
+    note.noteId = 73;
+    w.m_noteData = &note;
+    w.m_textChange = false;
+    w.m_textChangeNoteId = -1;
+    w.m_textChangeSerial = 0;
+
+    TiptapChannelBridge::instance()->jsContentDirty();
+
+    EXPECT_TRUE(w.hasPendingTextChange());
+    EXPECT_EQ(73, w.pendingTextChangeNoteId());
+    EXPECT_EQ(1U, w.m_textChangeSerial);
+}
+
+TEST(WebRichTextManagerUT, queuedSaveWithoutNewContentFinishesPendingAction)
+{
+    WebRichTextManager w;
+    VNoteItem note;
+    note.noteId = 74;
+    w.m_noteData = &note;
+    w.m_textChange = true;
+    w.m_textChangeNoteId = 74;
+    w.m_textChangeSerial = 4;
+    w.m_updateInProgress = true;
+    w.m_updateRequestNoteId = 74;
+    w.m_updateRequestSerial = 4;
+    w.m_updateQueued = true;
+
+    QSignalSpy finished(&w, &WebRichTextManager::finishedUpdateNote);
+    w.onTiptapContentSaved(QStringLiteral("{}"));
+
+    EXPECT_EQ(1, finished.count());
+    EXPECT_FALSE(w.m_updateInProgress);
+    EXPECT_FALSE(w.m_textChange);
+}
+
 TEST(WebRichTextManagerUT, initDataNull)
 {
     WebRichTextManager w;
