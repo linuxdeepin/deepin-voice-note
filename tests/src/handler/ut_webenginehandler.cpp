@@ -42,10 +42,10 @@ TEST(WebEngineHandlerUT, contextMenuAndVoiceInsert)
     WebEngineHandler h;
     // MaxMenu -> default branch (no request deref)
     h.onSaveMenuParam(WebEngineHandler::MaxMenu, QVariant());
-    h.onContextMenuRequested(nullptr);
+    h.onContextMenuRequested(QVariantMap());
     // VoiceMenu with empty json -> parse fails -> early return (no request deref)
     h.onSaveMenuParam(WebEngineHandler::VoiceMenu, QVariant());
-    h.onContextMenuRequested(nullptr);
+    h.onContextMenuRequested(QVariantMap());
     h.onInsertVoiceItem("/tmp/voice-ut.wav", 1000);
     SUCCEED();
 }

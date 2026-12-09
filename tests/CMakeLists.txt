@@ -56,7 +56,7 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "mips.*")
     find_package(Dtk COMPONENTS Core Widget Gui REQUIRED)
 else()
     message(STATUS "Testing for Non-MIPS architecture, using Qt6")
-    find_package(Qt6 6.6 REQUIRED COMPONENTS Core Gui Widgets DBus Sql Multimedia Test Xml Svg WebChannel WebEngineQuick WebEngineWidgets)
+    find_package(Qt6 6.6 REQUIRED COMPONENTS Core Gui Widgets DBus Sql Multimedia Test Xml Svg WebChannel Quick)
     find_package(Dtk6 COMPONENTS Core Widget Gui REQUIRED)
 endif()
 
@@ -65,6 +65,13 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(LIBXML2 REQUIRED libxml-2.0)
 pkg_check_modules(GSTREAMER REQUIRED gstreamer-1.0)
 pkg_check_modules(LIBVLC REQUIRED libvlc)
+# WPE WebKit（与 src/CMakeLists.txt 保持一致）
+pkg_check_modules(WPE_DEPS REQUIRED IMPORTED_TARGET gobject-2.0 libsoup-3.0 wpe-1.0 wpe-webkit-2.0)
+set(QTWPE_PLUGIN_DIR "/usr/lib/${CMAKE_LIBRARY_ARCHITECTURE}/qt6/qml/org/wpewebkit/qtwpe")
+find_library(QTWPE_LIBRARY NAMES qtwpe PATHS ${QTWPE_PLUGIN_DIR} NO_DEFAULT_PATH)
+if(NOT QTWPE_LIBRARY)
+    message(FATAL_ERROR "libqtwpe.so not found in ${QTWPE_PLUGIN_DIR} (install libqtwpe0)")
+endif()
 include_directories(${GTEST_INCLUDE_DIRS})
 include_directories(${LIBXML2_INCLUDE_DIRS})
 include_directories(${GSTREAMER_INCLUDE_DIRS})
@@ -182,8 +189,9 @@ else()
         Qt6::Multimedia
         Qt6::Test
         Qt6::WebChannel
-        Qt6::WebEngineQuick
-        Qt6::WebEngineWidgets
+        Qt6::Quick
+        PkgConfig::WPE_DEPS
+        ${QTWPE_LIBRARY}
         Qt6::Svg
         Qt6::Xml
         ${LIBXML2_LIBRARIES}

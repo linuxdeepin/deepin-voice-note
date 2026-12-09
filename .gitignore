@@ -25,3 +25,12 @@ build
 # Frontend dependencies
 web-editor/node_modules/
 build-ut/
+
+# CMake / debian packaging artifacts
+build-*/
+obj-*/
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/*.substvars
+debian/deepin-voice-note/

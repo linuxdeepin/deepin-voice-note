@@ -40,7 +40,6 @@
 #include <QPoint>
 #include <QSignalSpy>
 #include <QTimer>
-#include <QWebEngineContextMenuRequest>
 
 // ---------------------------------------------------------------------------
 // Stub functions
@@ -58,19 +57,6 @@ static QString stub_getSaveFileName_dst()
 {
     return QStringLiteral("/tmp/ut_webenginehandler_dst.txt");
 }
-
-// QWebEngineContextMenuRequest accessors: real implementations deref a null
-// d-pointer when the request is faked, so redirect to no-op returns.
-static QWebEngineContextMenuRequest::EditFlags stub_editFlags_all()
-{
-    using F = QWebEngineContextMenuRequest::EditFlag;
-    return QWebEngineContextMenuRequest::EditFlags(
-        F::CanCopy | F::CanCut | F::CanDelete | F::CanPaste | F::CanSelectAll);
-}
-
-static QPoint stub_position_value() { return QPoint(12, 34); }
-
-static bool stub_isContentEditable_true() { return true; }
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -363,7 +349,7 @@ TEST(WebEngineHandlerCoverageUT, ProcessVoiceMenuRequest_MissingFileLambda)
     QSignalSpy spy(&h, &WebEngineHandler::requestMessageDialog);
     ASSERT_TRUE(spy.isValid());
 
-    h.processVoiceMenuRequest(nullptr);
+    h.processVoiceMenuRequest(QVariantMap());
     pumpEvents(120);  // drain the deferred singleShot(0) lambda
 
     EXPECT_EQ(spy.count(), 1);
@@ -377,15 +363,12 @@ TEST(WebEngineHandlerCoverageUT, ProcessVoiceMenuRequest_MissingFileLambda)
 // are stubbed; the fake pointer is never dereferenced.
 TEST(WebEngineHandlerCoverageUT, ProcessTextMenuRequest_AllEditFlags)
 {
-    Stub stub;
-    stub.set(ADDR(QWebEngineContextMenuRequest, editFlags), stub_editFlags_all);
-    stub.set(ADDR(QWebEngineContextMenuRequest, position), stub_position_value);
-    stub.set(ADDR(QWebEngineContextMenuRequest, isContentEditable),
-             stub_isContentEditable_true);
-
     WebEngineHandler h;
-    QObject dummy;
-    auto *request = reinterpret_cast<QWebEngineContextMenuRequest *>(&dummy);
+    QVariantMap request;
+    // CanSelectAll|CanCopy|CanCut|CanPaste|CanDelete
+    request.insert("editFlags", 0x1f);
+    request.insert("position", QPoint(12, 34));
+    request.insert("isContentEditable", true);
 
     QSignalSpy spy(&h, &WebEngineHandler::requestShowMenu);
     ASSERT_TRUE(spy.isValid());
@@ -402,13 +385,10 @@ TEST(WebEngineHandlerCoverageUT, ProcessTextMenuRequest_AllEditFlags)
 
 TEST(WebEngineHandlerCoverageUT, ProcessPictureMenuRequest_AllEditFlags)
 {
-    Stub stub;
-    stub.set(ADDR(QWebEngineContextMenuRequest, editFlags), stub_editFlags_all);
-    stub.set(ADDR(QWebEngineContextMenuRequest, position), stub_position_value);
-
     WebEngineHandler h;
-    QObject dummy;
-    auto *request = reinterpret_cast<QWebEngineContextMenuRequest *>(&dummy);
+    QVariantMap request;
+    request.insert("editFlags", 0x1f);
+    request.insert("position", QPoint(12, 34));
 
     QSignalSpy spy(&h, &WebEngineHandler::requestShowMenu);
     ASSERT_TRUE(spy.isValid());

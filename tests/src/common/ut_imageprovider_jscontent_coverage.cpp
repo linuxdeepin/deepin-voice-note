@@ -19,7 +19,6 @@
 #include <QTest>
 #include <QTimer>
 #include <QVariant>
-#include <QWebEnginePage>
 
 #include <functional>
 
@@ -202,49 +201,3 @@ TEST(JsContentCoverage, onClipChange_clipboardModeBranches)
     js->m_clipData = oldClipData;
 }
 
-// --- callJsSynchronous inner lambda coverage ---
-//
-// The lambda at jscontent.cpp:271 only runs when runJavaScript actually
-// invokes its callback. We stub the 2-arg runJavaScript overload so the stub
-// synchronously dispatches the callback, which executes the lambda body
-// (synResult = result; synLoop.quit()) inside callJsSynchronous. In this
-// Qt6 build the callback type is std::function<void(const QVariant&)>.
-
-static int g_stubCallbackInvocations = 0;
-// First positional arg corresponds to the `this` pointer at the ABI level
-// (member function call), so it is declared as void* and ignored. The other
-// two args match runJavaScript's (script, callback) signature.
-static void stub_runJavaScript_invokeCallback(void * /*thisPtr*/,
-                                              const QString & /*script*/,
-                                              const std::function<void(const QVariant &)> &callback)
-{
-    ++g_stubCallbackInvocations;
-    // Defer the callback via QTimer::singleShot so it fires AFTER the
-    // QEventLoop::exec() inside callJsSynchronous starts. A synchronous
-    // call here would invoke quit() before exec(), which resets the exit
-    // flag and causes the event loop to hang forever (Qt6.8+).
-    QTimer::singleShot(0, [callback]() {
-        callback(QVariant(QStringLiteral("stub-result")));
-    });
-}
-
-TEST(JsContentCoverage, callJsSynchronous_innerLambdaExecuted)
-{
-    Stub stub;
-    g_stubCallbackInvocations = 0;
-    stub.set((void (QWebEnginePage::*)(const QString &,
-                                       const std::function<void(const QVariant &)> &))
-                 ADDR(QWebEnginePage, runJavaScript),
-             stub_runJavaScript_invokeCallback);
-
-    QWebEnginePage page;
-    const QVariant result = JsContent::instance()->callJsSynchronous(
-        &page, QStringLiteral("1+1"));
-    // Pump the event loop so the deferred singleShot callback fires.
-    QTest::qWait(50);
-    // The stub deferred the lambda via QTimer::singleShot(0) so it fired
-    // after synLoop.exec() started → synResult was set, then synLoop.quit().
-    EXPECT_GT(g_stubCallbackInvocations, 0);
-    // Result returned from callJsSynchronous equals what the stub passed.
-    EXPECT_EQ(QVariant(QStringLiteral("stub-result")), result);
-}

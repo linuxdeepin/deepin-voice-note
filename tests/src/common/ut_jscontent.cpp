@@ -1,4 +1,4 @@
-// Copyright (C) 2019 ~ 2019 UnionTech Software Technology Co.,Ltd.
+// Copyright (C) 2019-2026 UnionTech Software Technology Co.,Ltd.
 // SPDX-FileCopyrightText: 2023 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
@@ -55,11 +55,6 @@ TEST_F(UT_JsContent, UT_JsContent_jsCallPlayVoice_001)
 TEST_F(UT_JsContent, UT_JsContent_jsCallGetTranslation_001)
 {
     EXPECT_FALSE(JsContent::instance()->jsCallGetTranslation().isEmpty());
-}
-
-TEST_F(UT_JsContent, UT_JsContent_callJsSynchronous_001)
-{
-    EXPECT_TRUE(JsContent::instance()->callJsSynchronous(nullptr, "").isNull());
 }
 
 TEST_F(UT_JsContent, UT_JsContent_jsCallSetDataFinsh_001)
