@@ -727,6 +727,12 @@ export function bindTiptapChannel(editor, channelFactory, options = {}) {
       }, CONTENT_CHANGE_DEBOUNCE_MS)
 
       editor.on('update', () => {
+        // Dirty tracking must be immediate: note/folder actions may request a
+        // save before the 200ms UI debounce fires.  Keep the debounced signal
+        // for list/timestamp updates, but never for save-state correctness.
+        if (bridge.jsContentDirty) {
+          bridge.jsContentDirty()
+        }
         debounce.trigger()
       })
 

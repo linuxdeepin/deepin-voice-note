@@ -17,7 +17,8 @@
 // 命名一经确定即稳定，后续能力迁移只增不改、不重命名。
 // 当前锁定五类基础事件：
 //   1. 加载就绪   — signal editorReady()              （JS→C++）
-//   2. 内容变化   — signal contentChanged()           （JS→C++，节流后回告）
+//   2. 内容变化   — signal contentDirty()             （JS→C++，每次 update 立即回告）
+//                  signal contentChanged()            （JS→C++，节流后用于 UI 回告）
 //   3. 保存       — signal requestContent()           （C++→JS 请求）
 //                  signal contentSaved(envelopeJson)  （JS→C++ 回告）
 //   4. 插入图片   — signal insertImage(imageInfoJson) （C++→JS 下发）
@@ -167,7 +168,9 @@ signals:
     // --- 事件 1：加载就绪（JS→C++） ---
     void editorReady();
 
-    // --- 事件 2：内容变化（JS→C++，节流后回告，不携带摘要） ---
+    // JS→C++：每次编辑器 update 立即回告，用于保存状态机，不等 debounce。
+    void contentDirty();
+    // JS→C++：节流后回告，用于列表/修改时间等 UI 更新。
     void contentChanged();
 
     // --- 事件 3：保存 ---
@@ -239,7 +242,9 @@ public slots:
     // JS→C++ 回告入口（Q_INVOKABLE 供前端直接调用）
     // 前端编辑器初始化完成
     Q_INVOKABLE void jsEditorReady();
-    // 前端内容变化通知
+    // 前端每次内容 update 的即时通知
+    Q_INVOKABLE void jsContentDirty();
+    // 前端内容变化通知（节流，用于 UI）
     Q_INVOKABLE void jsContentChanged();
     // 前端保存 envelope 回传
     Q_INVOKABLE void jsContentSaved(const QString &envelopeJson);

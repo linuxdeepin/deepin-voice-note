@@ -158,10 +158,16 @@ void WebRichTextManager::initConnect()
     });
     connect(JsContent::instance(), &JsContent::setDataFinsh, this, &WebRichTextManager::onSetDataFinsh);
 
-    connect(TiptapChannelBridge::instance(), &TiptapChannelBridge::contentChanged, this, [=](){
+    connect(TiptapChannelBridge::instance(), &TiptapChannelBridge::contentDirty, this, [=](){
+        // Every editor update marks the save state immediately.  The debounced
+        // contentChanged signal below remains responsible only for UI refresh.
         m_textChange = true;
         m_textChangeNoteId = m_noteData ? m_noteData->noteId : -1;
         ++m_textChangeSerial;
+    });
+    connect(TiptapChannelBridge::instance(), &TiptapChannelBridge::contentChanged, this, [=](){
+        // contentDirty already advanced the serial synchronously for save
+        // correctness.  This debounced signal is only for list/time UI refresh.
         emit noteTextChanged();
     });
     connect(TiptapChannelBridge::instance(), &TiptapChannelBridge::contentSaved,
@@ -349,9 +355,14 @@ void WebRichTextManager::onTiptapContentSaved(const QString &envelopeJson)
 
     if (m_updateQueued || (m_textChange && !savedLatestChange)) {
         m_updateQueued = false;
-        qCDebug(voiceNoteLog) << "Starting queued Tiptap save before pending note action";
-        updateNote();
-        return;
+        if (m_textChange) {
+            qCDebug(voiceNoteLog) << "Starting queued Tiptap save before pending note action";
+            updateNote();
+            return;
+        }
+        // A queued timer tick may observe the previous textChange=true, while
+        // this response has already persisted the latest revision.  In that
+        // case there is nothing left to save; settle before finishing.
     }
 
     emit finishedUpdateNote();

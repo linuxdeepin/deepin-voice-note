@@ -144,7 +144,9 @@ private:
     enum class PendingAction {
         None,
         SwitchNote,
-        CreateNote
+        SwitchFolder,
+        CreateNote,
+        Quit
     };
 
     VNoteMainManager();
@@ -156,9 +158,11 @@ private:
     void loadSettings();
     bool hasActiveVoiceToTextTaskForNote(int noteId) const;
     bool hasActiveVoiceToTextTaskInFolder(qint64 folderId) const;
-    bool saveCurrentNoteBeforeAction(PendingAction action, int noteId = -1);
+    bool saveCurrentNoteBeforeAction(PendingAction action, int targetId = -1);
     void doSwitchNote(int noteId);
+    void doSwitchFolderById(int folderId);
     void doCreateNote(int folderId);
+    void finishExit(bool needWait);
 
     VNoteItem* deleteNoteById(const int &id);
 
@@ -176,7 +180,11 @@ private:
     QEventLoop m_eventloop;
     PendingAction m_pendingAction {PendingAction::None};
     int m_pendingNoteId {-1};
+    int m_pendingFolderId {-1};
+    int m_pendingFolderAfterSaveId {-1};
     QList<int> m_pendingCreateFolderIds;
+    bool m_exitRequested {false};
+    bool m_exitNeedWait {false};
 };
 
 #endif // VNOTEMAINMANAGER_H
