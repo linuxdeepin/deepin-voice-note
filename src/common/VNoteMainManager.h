@@ -28,6 +28,9 @@ public:
     };
     Q_ENUM(SaveAsType)
 
+    static QString noteSaveNameFilters();
+    static SaveAsType saveAsTypeFromNameFilter(const QString &filter);
+
     static VNoteMainManager* instance();
     static bool hasExistingFolders();
     Q_INVOKABLE void prepareWorkspace();
@@ -54,6 +57,7 @@ public:
     Q_INVOKABLE void moveNotes(const QVariantList &index, const int &folderIndex);
     Q_INVOKABLE void moveNotesToFolderId(const QVariantList &noteIds, const int &folderId);
     Q_INVOKABLE void saveAs(const QVariantList &index, const QString &path, const SaveAsType type = Note);
+    Q_INVOKABLE void saveNotesWithFormatDialog(const QVariantList &noteIds);
     Q_INVOKABLE void updateTop(const int &id, const bool &top);
     Q_INVOKABLE bool getTop();
     Q_INVOKABLE void updateSort(const int &src, const int &dst);

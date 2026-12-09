@@ -184,6 +184,16 @@ TEST(VNoteMainManagerUT, exercise)
     SUCCEED();
 }
 
+TEST(VNoteMainManagerUT, BUG378847_saveDialogFiltersAndTypeMapping)
+{
+    EXPECT_EQ(QStringLiteral("TXT(*.txt);;HTML(*.html)"),
+              VNoteMainManager::noteSaveNameFilters());
+    EXPECT_EQ(VNoteMainManager::Text,
+              VNoteMainManager::saveAsTypeFromNameFilter(QStringLiteral("TXT(*.txt)")));
+    EXPECT_EQ(VNoteMainManager::Html,
+              VNoteMainManager::saveAsTypeFromNameFilter(QStringLiteral("HTML(*.html)")));
+}
+
 // ============================================================================
 // PMS 补强回归用例（qt-autotest-generator Mode 7 → Mode 2 补强）
 // 命名：BUG<id>_<场景>；源码上下文经 codebase-memory-mcp 获取，不改项目源码。

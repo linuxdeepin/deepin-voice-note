@@ -234,6 +234,26 @@ Item {
         }
     }
 
+    function onSaveNoteWithFormatDialog() {
+        if (webVisible) {
+            console.log("No notes available, cannot save note");
+            return;
+        }
+
+        var validIndexes = validSelectedNoteIndexes();
+        if (validIndexes.length === 0)
+            return;
+
+        var noteIds = [];
+        for (var i = 0; i < validIndexes.length; i++) {
+            noteIds.push(itemModel.get(validIndexes[i]).noteId);
+        }
+        if (noteIds.length === 0)
+            return;
+
+        VNoteMainManager.saveNotesWithFormatDialog(noteIds);
+    }
+
     function renameCurrentItem() {
         var validIndexes = validSelectedNoteIndexes();
         if (validIndexes.length !== 1)
