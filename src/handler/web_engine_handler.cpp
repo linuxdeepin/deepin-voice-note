@@ -284,8 +284,8 @@ WebEngineHandler::WebEngineHandler(QObject *parent)
     connect(VoiceRecoderHandler::instance(), &VoiceRecoderHandler::recoderStateChange, this, 
             [](VoiceRecoderHandler::RecoderType type) {
         qCInfo(voiceNoteLog) << "WebEngineHandler: Recording state changed to:" << type;
-        // 录音时禁用播放按钮，非录音时启用
-        bool enablePlayButton = (type != VoiceRecoderHandler::Recording);
+        // 录音中及录音暂停时都禁用播放按钮，只有空闲态恢复。
+        bool enablePlayButton = (type == VoiceRecoderHandler::Idle);
         qCInfo(voiceNoteLog) << "WebEngineHandler: Setting voice play button enable to:" << enablePlayButton;
         Q_EMIT JsContent::instance()->callJsSetVoicePlayBtnEnable(enablePlayButton);
     });
@@ -570,6 +570,12 @@ void WebEngineHandler::connectWebContent()
     // --- Tiptap voice 播放/转写通道接线 ---
     connect(TiptapChannelBridge::instance(), &TiptapChannelBridge::voicePlaybackRequested,
             this, [this](const QString &voiceInfoJson, bool isSame) {
+        const auto recorderType = VoiceRecoderHandler::instance()->getRecoderType();
+        if (recorderType == VoiceRecoderHandler::Recording
+                || recorderType == VoiceRecoderHandler::Paused) {
+            qCWarning(voiceNoteLog) << "Ignoring voice playback request while recording";
+            return;
+        }
         m_voicePlayerHandler->playVoice(voiceInfoJson, isSame);
     });
     connect(TiptapChannelBridge::instance(), &TiptapChannelBridge::voicePlaybackStopRequested,

@@ -182,7 +182,8 @@
     mask: url("__PLAYING_PLAY_ICON__") no-repeat center/cover;
 }
 
-.voicePlayback.unplayable .voiceBtn {
+.voicePlayback.unplayable .voiceBtn,
+.voicePlayback.playbackDisabled .voiceBtn {
     cursor: not-allowed;
     opacity: 0.4;
 }
@@ -329,7 +330,8 @@
 }
 
 .voicePlayback.voiceToText .timeField,
-.voicePlayback.unplayable .timeField {
+.voicePlayback.unplayable .timeField,
+.voicePlayback.playbackDisabled .timeField {
     display: none;
 }
 

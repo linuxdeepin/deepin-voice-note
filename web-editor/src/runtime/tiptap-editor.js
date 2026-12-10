@@ -143,6 +143,33 @@ installTranscriptCopyHandler()
 installEditorContentZoomWheel()
 const appElement = document.getElementById('app')
 const editor = createTiptapEditor(appElement)
+
+function isSpaceKey(event) {
+  return event.code === 'Space'
+    || event.keyCode === 32
+    || event.key === ' '
+    || event.key === 'Spacebar'
+}
+
+// Voice playback is global editor state, not NodeView-local UI state. Handling
+// Space once at the editor boundary avoids missing the shortcut when focus is
+// on ProseMirror rather than inside the voice block DOM subtree.
+function installVoicePlaybackSpaceShortcut(editor) {
+  document.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || !isSpaceKey(event)) return
+    if (window.__dvnTiptapVoicePlaybackEnabled === false) return
+    const target = event.target
+    if (!(target instanceof Node) || !editor.view.dom.contains(target)) return
+    const playback = document.querySelector('.voicePlayback.play, .voicePlayback.pause')
+    const button = playback?.querySelector('.voiceBtn')
+    if (!button) return
+    event.preventDefault()
+    event.stopPropagation()
+    button.click()
+  }, true)
+}
+
+installVoicePlaybackSpaceShortcut(editor)
 const resourceInsertionSelection = createResourceInsertionSelection(editor)
 installEmptyPlaceholderState(editor, appElement)
 let tiptapBridge = null
@@ -237,7 +264,7 @@ let currentTitleNoteId = -1
 let savedTitle = ''
 let titleSyncing = false
 let toolbar = null
-const resourceButtonsEnabled = { voice: true, image: true }
+const resourceButtonsEnabled = { voice: true, image: true, playback: true }
 
 function mountToolbar() {
   toolbar?.destroy()
@@ -335,10 +362,18 @@ window.addEventListener('dvn-tiptap-content-zoom-changed', updateTitleLayout)
 updateTitleLayout()
 
 if (typeof window !== 'undefined') {
-  window.__dvnTiptapSetResourceButtonsEnabled = function (voiceEnabled, imageEnabled) {
+  window.__dvnTiptapSetResourceButtonsEnabled = function (voiceEnabled, imageEnabled, playbackEnabled = true) {
     resourceButtonsEnabled.voice = Boolean(voiceEnabled)
     resourceButtonsEnabled.image = Boolean(imageEnabled)
-    toolbar.setResourceButtonsEnabled(Boolean(voiceEnabled), Boolean(imageEnabled))
+    resourceButtonsEnabled.playback = Boolean(playbackEnabled)
+    // Keep the Summernote-compatible global contract used by existing tests and
+    // any embedding code while the Tiptap NodeView reads the explicit flag.
+    window.__dvnTiptapVoicePlaybackEnabled = resourceButtonsEnabled.playback
+    window.global_isRecording = !resourceButtonsEnabled.playback
+    toolbar.setResourceButtonsEnabled(resourceButtonsEnabled.voice, resourceButtonsEnabled.image)
+    window.dispatchEvent(new CustomEvent('dvn-tiptap-playback-enabled-changed', {
+      detail: { enabled: resourceButtonsEnabled.playback },
+    }))
   }
 }
 

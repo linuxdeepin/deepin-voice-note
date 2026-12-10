@@ -540,6 +540,8 @@ export const VoiceBlock = Node.create({
         playback.classList.toggle('pause', paused)
         playback.classList.toggle('voiceToText', translating)
         playback.classList.toggle('unplayable', unplayable)
+        playback.classList.toggle('playbackDisabled', !playbackEnabled())
+        voiceBtn.setAttribute('aria-disabled', String(!playbackEnabled() || unplayable))
 
         const hasText = !!(currentNode.attrs.text && currentNode.attrs.text.length > 0)
         box.classList.toggle('containText', hasText)
@@ -562,12 +564,26 @@ export const VoiceBlock = Node.create({
 
       // --- 事件处理 ---
 
-      function onVoiceBtnClick() {
+      function playbackEnabled() {
+        return window.__dvnTiptapVoicePlaybackEnabled !== false
+      }
+
+      function requestVoicePlaybackToggle() {
         const bridge = getVoiceBridge()
-        if (!bridge || unplayable) return
+        if (!bridge || unplayable || !playbackEnabled()) return false
         if (bridge.jsRequestVoicePlayback) {
           bridge.jsRequestVoicePlayback(buildVoiceInfoJson(currentNode.attrs))
+          return true
         }
+        return false
+      }
+
+      function onVoiceBtnClick() {
+        requestVoicePlaybackToggle()
+      }
+
+      function onVoicePlaybackEnabledChanged() {
+        refreshState()
       }
 
       function onToTextTriggerClick() {
@@ -746,6 +762,7 @@ export const VoiceBlock = Node.create({
       wrapper.addEventListener('beforeinput', onVoiceBoxBeforeInput)
       wrapper.addEventListener('input', onVoiceBoxInput)
       wrapper.addEventListener('keydown', onVoiceBoxKeyDown)
+      window.addEventListener('dvn-tiptap-playback-enabled-changed', onVoicePlaybackEnabledChanged)
       wrapper.addEventListener('paste', onTranslateTextClipboardMutatingEvent)
       wrapper.addEventListener('cut', onTranslateTextClipboardMutatingEvent)
       wrapper.addEventListener('drop', onTranslateTextClipboardMutatingEvent)
@@ -884,6 +901,7 @@ export const VoiceBlock = Node.create({
           wrapper.removeEventListener('beforeinput', onVoiceBoxBeforeInput)
           wrapper.removeEventListener('input', onVoiceBoxInput)
           wrapper.removeEventListener('keydown', onVoiceBoxKeyDown)
+          window.removeEventListener('dvn-tiptap-playback-enabled-changed', onVoicePlaybackEnabledChanged)
           wrapper.removeEventListener('paste', onTranslateTextClipboardMutatingEvent)
           wrapper.removeEventListener('cut', onTranslateTextClipboardMutatingEvent)
           wrapper.removeEventListener('drop', onTranslateTextClipboardMutatingEvent)
