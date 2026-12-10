@@ -42,9 +42,19 @@ Item {
     signal deleteNotes(int number)
     signal dropRelease
     signal emptyItemList
+    signal searchResultsDepleted
     signal mouseChanged(int mousePosX, int mousePosY)
     signal mulChoices(int choices)
     signal noteItemChanged(int index)
+
+    function showNoSearchResults() {
+        if (!noSearchResultsLoader.active) {
+            noSearchResultsLoader.active = true;
+        } else if (noSearchResultsLoader.item) {
+            noSearchResultsLoader.item.visible = true;
+            itemListView.visible = false;
+        }
+    }
 
     function changeCurrentIndex(index) {
         itemListView.currentIndex = index;
@@ -128,6 +138,10 @@ Item {
             if (itemModel.count === 0) {
                 selectedNoteItem = [];
                 selectSize = 0;
+                if (isSearch) {
+                    showNoSearchResults();
+                    searchResultsDepleted();
+                }
                 emptyItemList();
             } else if (itemModel.count <= deleIndex) {
                 var newIndex = itemModel.count - 1;
@@ -372,9 +386,6 @@ Item {
     }
 
     MoveDialog {
-        Accessible.name: "MoveNoteDialog"
-        Accessible.role: Accessible.Dialog
-
         id: dialogWindow
 
         folderModel: moveFolderModel
@@ -761,12 +772,7 @@ Item {
         target: VNoteMainManager
 
         onNoSearchResult: {
-            if (!noSearchResultsLoader.active) {
-                noSearchResultsLoader.active = true;
-            } else {
-                noSearchResultsLoader.item.visible = true;
-                itemListView.visible = false;
-            }
+            showNoSearchResults();
         }
         onSearchFinished: {
             if (noSearchResultsLoader.active && noSearchResultsLoader.item.visible) {

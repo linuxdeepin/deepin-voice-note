@@ -34,6 +34,8 @@ DialogWindow {
     }
 
     ColumnLayout {
+        Accessible.name: "MoveNoteDialog"
+        Accessible.role: Accessible.Dialog
         anchors.fill: parent
 
         Label {

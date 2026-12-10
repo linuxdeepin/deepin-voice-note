@@ -148,7 +148,7 @@ Menu {
 
         MenuItem {
             id: menuItem
-            Accessible.name: ActionManager.actionText(menuItem.menuId)
+            Accessible.name: menuItem.text
             Accessible.onPressAction: menuItem.triggered()
             property int menuId: 0
 
