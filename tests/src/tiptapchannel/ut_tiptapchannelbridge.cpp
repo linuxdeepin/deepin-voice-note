@@ -463,6 +463,33 @@ TEST_F(UT_TiptapChannelBridge, UT_TiptapChannelBridge_jsRequestVoicePlayback_swi
     EXPECT_EQ(bridge.currentVoiceId(), QStringLiteral("voice-b"));
 }
 
+
+// 播放被宿主机拒绝时，不得在请求入口提前更新 currentVoiceId。
+TEST_F(UT_TiptapChannelBridge, UT_TiptapChannelBridge_jsRequestVoicePlayback_rejectedKeepsCurrent_001)
+{
+    TiptapChannelBridge bridge;
+    QSignalSpy requestSpy(&bridge, &TiptapChannelBridge::voicePlaybackRequested);
+    QSignalSpy stateSpy(&bridge, &TiptapChannelBridge::voicePlaybackStateChanged);
+
+    QString infoA = "{\"voiceId\":\"voice-a\",\"voicePath\":\"voicenote/a.mp3\"}";
+    QString infoB = "{\"voiceId\":\"voice-b\",\"voicePath\":\"voicenote/b.mp3\"}";
+    bridge.jsRequestVoicePlayback(infoA);
+    ASSERT_EQ(requestSpy.count(), 1);
+    EXPECT_EQ(bridge.currentVoiceId(), QStringLiteral("voice-a"));
+
+    bridge.setVoicePlaybackAllowed(false);
+    bridge.jsRequestVoicePlayback(infoB);
+    EXPECT_EQ(requestSpy.count(), 1);
+    EXPECT_EQ(stateSpy.count(), 0);
+    EXPECT_EQ(bridge.currentVoiceId(), QStringLiteral("voice-a"));
+
+    bridge.setVoicePlaybackAllowed(true);
+    bridge.jsRequestVoicePlayback(infoB);
+    ASSERT_EQ(requestSpy.count(), 2);
+    EXPECT_EQ(stateSpy.count(), 1);
+    EXPECT_EQ(bridge.currentVoiceId(), QStringLiteral("voice-b"));
+}
+
 // jsRequestVoicePlaybackStop emit voicePlaybackStopRequested
 TEST_F(UT_TiptapChannelBridge, UT_TiptapChannelBridge_jsRequestVoicePlaybackStop_001)
 {

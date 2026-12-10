@@ -17462,7 +17462,15 @@ const VoiceBlock = Node3.create({
       function playbackEnabled() {
         return window.__dvnTiptapVoicePlaybackEnabled !== false;
       }
+      function requestVoicePlaybackToggle() {
+        return false;
+      }
       function onVoiceBtnClick() {
+        if (!requestVoicePlaybackToggle()) return;
+        const pos = getPos();
+        if (pos == null || pos < 0) return;
+        view.dispatch(view.state.tr.setSelection(NodeSelection.create(view.state.doc, pos)));
+        view.focus();
       }
       function onVoicePlaybackEnabledChanged() {
         refreshState();

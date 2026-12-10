@@ -20,6 +20,7 @@ import { setTiptapSearchQuery, clearTiptapSearch } from './search-extension.js'
 import { currentTranscriptCopyText, currentTranscriptMenuCopyText, copyTranscriptTextViaBridge, installTranscriptCopyHandler } from './transcript-copy.js'
 import { installEmptyPlaceholderState } from './empty-placeholder-state.js'
 import { installClipboardCopyNormalizer } from './clipboard-copy.js'
+import { installVoicePlaybackSpaceShortcut } from './voice-playback-shortcut.js'
 import { createResourceInsertionSelection } from './resource-insertion-selection.js'
 import { isGeneratedNoteTitle, normalizeNoteTitle, noteTitlePresentation, sanitizeNoteTitleInput } from './note-title.js'
 import { DEFAULT_TIPTAP_UI_STRINGS, normalizeTiptapUiStrings } from './ui-strings.js'
@@ -143,31 +144,6 @@ installTranscriptCopyHandler()
 installEditorContentZoomWheel()
 const appElement = document.getElementById('app')
 const editor = createTiptapEditor(appElement)
-
-function isSpaceKey(event) {
-  return event.code === 'Space'
-    || event.keyCode === 32
-    || event.key === ' '
-    || event.key === 'Spacebar'
-}
-
-// Voice playback is global editor state, not NodeView-local UI state. Handling
-// Space once at the editor boundary avoids missing the shortcut when focus is
-// on ProseMirror rather than inside the voice block DOM subtree.
-function installVoicePlaybackSpaceShortcut(editor) {
-  document.addEventListener('keydown', (event) => {
-    if (event.ctrlKey || event.metaKey || event.altKey || !isSpaceKey(event)) return
-    if (window.__dvnTiptapVoicePlaybackEnabled === false) return
-    const target = event.target
-    if (!(target instanceof Node) || !editor.view.dom.contains(target)) return
-    const playback = document.querySelector('.voicePlayback.play, .voicePlayback.pause')
-    const button = playback?.querySelector('.voiceBtn')
-    if (!button) return
-    event.preventDefault()
-    event.stopPropagation()
-    button.click()
-  }, true)
-}
 
 installVoicePlaybackSpaceShortcut(editor)
 const resourceInsertionSelection = createResourceInsertionSelection(editor)

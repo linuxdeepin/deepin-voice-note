@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { Node, mergeAttributes } from '@tiptap/core'
-import { Plugin, PluginKey, TextSelection } from '@tiptap/pm/state'
+import { NodeSelection, Plugin, PluginKey, TextSelection } from '@tiptap/pm/state'
 import { Slice, Fragment } from '@tiptap/pm/model'
 import voiceBlockCss from './voice-block.css?inline'
 import { DEFAULT_TIPTAP_UI_STRINGS } from '../runtime/ui-strings.js'
@@ -579,7 +579,11 @@ export const VoiceBlock = Node.create({
       }
 
       function onVoiceBtnClick() {
-        requestVoicePlaybackToggle()
+        if (!requestVoicePlaybackToggle()) return
+        const pos = getPos()
+        if (pos == null || pos < 0) return
+        view.dispatch(view.state.tr.setSelection(NodeSelection.create(view.state.doc, pos)))
+        view.focus()
       }
 
       function onVoicePlaybackEnabledChanged() {
