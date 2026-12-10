@@ -1,5 +1,5 @@
 // Copyright (C) 2019 - 2026 UnionTech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2023-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -540,6 +540,169 @@ void WebRichTextEditor::viewPicture(const QString &filePath)
     imgView->open(path);
 }
 
+
+// Remove layout-breaking CSS properties from text, preserving content inside
+// quoted string literals (e.g. CSS content:"..." values).
+static QString removeLayoutCssProps(const QString &text)
+{
+    static const QRegularExpression layoutPropFilter(
+        QStringLiteral("(?<![a-zA-Z-])(?:position|float|transform|-webkit-transform|-moz-transform|-ms-transform|-o-transform|inset|left|top|right|bottom|z-index)\\s*:[^;}\"']*;?"),
+        QRegularExpression::CaseInsensitiveOption
+    );
+    QString result;
+    result.reserve(text.size());
+    int pos = 0;
+    int len = text.size();
+    while (pos < len) {
+        int nextQuote = -1;
+        QChar quoteChar;
+        for (int j = pos; j < len; ++j) {
+            QChar c = text[j];
+            if (c == QLatin1Char('"') || c == QLatin1Char('\'')) {
+                nextQuote = j;
+                quoteChar = c;
+                break;
+            }
+        }
+        int segEnd = (nextQuote == -1) ? len : nextQuote;
+        if (segEnd > pos) {
+            QString segment = text.mid(pos, segEnd - pos);
+            segment.remove(layoutPropFilter);
+            result += segment;
+        }
+        if (nextQuote == -1)
+            break;
+        int closeQuote = text.indexOf(quoteChar, nextQuote + 1);
+        if (closeQuote == -1) {
+            result += text.mid(nextQuote);
+            break;
+        }
+        result += text.mid(nextQuote, closeQuote - nextQuote + 1);
+        pos = closeQuote + 1;
+    }
+    return result;
+}
+
+// Sanitize clipboard HTML: remove layout-breaking CSS properties only from
+// real element style attributes and <style> block content, preserving all
+// other text, attributes, and quoted CSS string literals.
+static QString sanitizeClipboardHtml(const QString &input)
+{
+    QString result;
+    result.reserve(input.size());
+    int pos = 0;
+    int len = input.size();
+
+    while (pos < len) {
+        int lt = input.indexOf(QLatin1Char('<'), pos);
+        if (lt == -1) {
+            result += input.mid(pos);
+            break;
+        }
+        if (lt > pos)
+            result += input.mid(pos, lt - pos);
+
+        // Must be a tag: '<' followed by a letter or '/'
+        if (lt + 1 >= len || (!input[lt + 1].isLetter() && input[lt + 1] != QLatin1Char('/'))) {
+            result += QLatin1Char('<');
+            pos = lt + 1;
+            continue;
+        }
+
+        // Find tag end '>', respecting quoted attribute values
+        int tagEnd = lt + 1;
+        QChar quote = QChar::Null;
+        while (tagEnd < len) {
+            QChar c = input[tagEnd];
+            if (quote != QChar::Null) {
+                if (c == quote)
+                    quote = QChar::Null;
+            } else {
+                if (c == QLatin1Char('"') || c == QLatin1Char('\''))
+                    quote = c;
+                else if (c == QLatin1Char('>'))
+                    break;
+            }
+            tagEnd++;
+        }
+        if (tagEnd >= len) {
+            result += input.mid(lt);
+            break;
+        }
+
+        QString tag = input.mid(lt, tagEnd - lt + 1);
+
+        // <style> block: sanitize CSS content (quote-aware)
+        if (tag.startsWith(QLatin1String("<style"), Qt::CaseInsensitive) &&
+            !tag.startsWith(QLatin1String("</style"), Qt::CaseInsensitive)) {
+            int closeStart = input.indexOf(QLatin1String("</style>"), tagEnd + 1, Qt::CaseInsensitive);
+            if (closeStart == -1) {
+                result += input.mid(lt);
+                break;
+            }
+            QString cssContent = input.mid(tagEnd + 1, closeStart - tagEnd - 1);
+            result += tag + removeLayoutCssProps(cssContent) + QLatin1String("</style>");
+            pos = closeStart + 8;
+            continue;
+        }
+
+        // Regular tag: scan attributes, clean only real style= values
+        QString cleanedTag;
+        cleanedTag.reserve(tag.size());
+        int i = 1;  // skip '<'
+        cleanedTag += QLatin1Char('<');
+        // Copy tag name
+        while (i < tag.size() && !tag[i].isSpace() && tag[i] != QLatin1Char('>') && tag[i] != QLatin1Char('/'))
+            cleanedTag += tag[i++];
+
+        while (i < tag.size()) {
+            while (i < tag.size() && tag[i].isSpace())
+                cleanedTag += tag[i++];
+            if (i >= tag.size() || tag[i] == QLatin1Char('>') || tag[i] == QLatin1Char('/')) {
+                cleanedTag += tag.mid(i);
+                break;
+            }
+            // Read attribute name
+            int nameStart = i;
+            while (i < tag.size() && tag[i] != QLatin1Char('=') && !tag[i].isSpace() &&
+                   tag[i] != QLatin1Char('>') && tag[i] != QLatin1Char('/'))
+                i++;
+            QString attrName = tag.mid(nameStart, i - nameStart);
+            cleanedTag += attrName;
+            // Skip whitespace, check for '='
+            while (i < tag.size() && tag[i].isSpace())
+                cleanedTag += tag[i++];
+            if (i < tag.size() && tag[i] == QLatin1Char('=')) {
+                cleanedTag += QLatin1Char('=');
+                i++;
+                while (i < tag.size() && tag[i].isSpace()) { cleanedTag += tag[i]; i++; }
+                if (i < tag.size() && (tag[i] == QLatin1Char('"') || tag[i] == QLatin1Char('\''))) {
+                    QChar q = tag[i];
+                    int valStart = i + 1;
+                    int valEnd = valStart;
+                    while (valEnd < tag.size() && tag[valEnd] != q) valEnd++;
+                    QString value = tag.mid(valStart, valEnd - valStart);
+                    if (attrName.compare(QLatin1String("style"), Qt::CaseInsensitive) == 0)
+                        value = removeLayoutCssProps(value);
+                    cleanedTag += q + value + q;
+                    i = valEnd + 1;
+                } else {
+                    int valStart = i;
+                    while (i < tag.size() && !tag[i].isSpace() && tag[i] != QLatin1Char('>'))
+                        i++;
+                    QString value = tag.mid(valStart, i - valStart);
+                    if (attrName.compare(QLatin1String("style"), Qt::CaseInsensitive) == 0)
+                        value = removeLayoutCssProps(value);
+                    cleanedTag += value;
+                }
+            }
+        }
+        result += cleanedTag;
+        pos = tagEnd + 1;
+    }
+    return result;
+}
+
 void WebRichTextEditor::onPaste(bool isVoicePaste)
 {
     //获取剪贴板信息
@@ -585,7 +748,15 @@ void WebRichTextEditor::onPaste(bool isVoicePaste)
             contentTooLong.exec();
             return;
         }
-        //无图片文件，直接调用web端的粘贴事件
+        //拦截剪贴板HTML，仅清洗真实 style 属性值和 <style> 块中破坏文档流的CSS属性
+        if (!html.isEmpty()) {
+            html = sanitizeClipboardHtml(html);
+            if (!html.isEmpty()) {
+                JsContent::instance()->callJsPasteHtml(html);
+                return;
+            }
+        }
+        //HTML为空时回退原生粘贴，保留纯文本粘贴行为
         page()->triggerAction(QWebEnginePage::Paste);
     }
 }
