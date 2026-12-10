@@ -557,6 +557,11 @@ void TiptapChannelBridge::jsReportScroll(int scrollTop)
 
 void TiptapChannelBridge::jsRequestVoicePlayback(const QString &voiceInfoJson)
 {
+    if (!m_voicePlaybackAllowed) {
+        qCWarning(voiceNoteLog) << "Ignoring voice playback request before changing current voice";
+        return;
+    }
+
     QJsonDocument doc = QJsonDocument::fromJson(voiceInfoJson.toUtf8());
     QJsonObject obj = doc.object();
     QString voiceId = obj.value(QStringLiteral("voiceId")).toString();
@@ -646,6 +651,11 @@ void TiptapChannelBridge::emitThemeProvided(const QString &theme, const QString 
 QString TiptapChannelBridge::currentVoiceId() const
 {
     return m_currentVoiceId;
+}
+
+void TiptapChannelBridge::setVoicePlaybackAllowed(bool allowed)
+{
+    m_voicePlaybackAllowed = allowed;
 }
 
 void TiptapChannelBridge::setCurrentVoiceId(const QString &voiceId)

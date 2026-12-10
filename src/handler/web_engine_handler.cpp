@@ -286,6 +286,7 @@ WebEngineHandler::WebEngineHandler(QObject *parent)
         qCInfo(voiceNoteLog) << "WebEngineHandler: Recording state changed to:" << type;
         // 录音中及录音暂停时都禁用播放按钮，只有空闲态恢复。
         bool enablePlayButton = (type == VoiceRecoderHandler::Idle);
+        TiptapChannelBridge::instance()->setVoicePlaybackAllowed(enablePlayButton);
         qCInfo(voiceNoteLog) << "WebEngineHandler: Setting voice play button enable to:" << enablePlayButton;
         Q_EMIT JsContent::instance()->callJsSetVoicePlayBtnEnable(enablePlayButton);
     });
