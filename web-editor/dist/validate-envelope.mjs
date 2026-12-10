@@ -15995,7 +15995,8 @@ const voiceBlockCss = `/* SPDX-FileCopyrightText: 2026 UnionTech Software Techno
     mask: url("__PLAYING_PLAY_ICON__") no-repeat center/cover;
 }
 
-.voicePlayback.unplayable .voiceBtn {
+.voicePlayback.unplayable .voiceBtn,
+.voicePlayback.playbackDisabled .voiceBtn {
     cursor: not-allowed;
     opacity: 0.4;
 }
@@ -16142,7 +16143,8 @@ const voiceBlockCss = `/* SPDX-FileCopyrightText: 2026 UnionTech Software Techno
 }
 
 .voicePlayback.voiceToText .timeField,
-.voicePlayback.unplayable .timeField {
+.voicePlayback.unplayable .timeField,
+.voicePlayback.playbackDisabled .timeField {
     display: none;
 }
 
@@ -17440,6 +17442,8 @@ const VoiceBlock = Node3.create({
         playback.classList.toggle("pause", paused);
         playback.classList.toggle("voiceToText", translating);
         playback.classList.toggle("unplayable", unplayable);
+        playback.classList.toggle("playbackDisabled", !playbackEnabled());
+        voiceBtn.setAttribute("aria-disabled", String(!playbackEnabled() || unplayable));
         const hasText = !!(currentNode.attrs.text && currentNode.attrs.text.length > 0);
         box.classList.toggle("containText", hasText);
         toTextTrigger.style.display = "none";
@@ -17455,8 +17459,21 @@ const VoiceBlock = Node3.create({
         progressBar.max = Math.max(duration, 1);
         progressBar.value = Math.min(progress, progressBar.max);
       }
+      function playbackEnabled() {
+        return window.__dvnTiptapVoicePlaybackEnabled !== false;
+      }
+      function requestVoicePlaybackToggle() {
+        return false;
+      }
       function onVoiceBtnClick() {
-        return;
+        if (!requestVoicePlaybackToggle()) return;
+        const pos = getPos();
+        if (pos == null || pos < 0) return;
+        view.dispatch(view.state.tr.setSelection(NodeSelection.create(view.state.doc, pos)));
+        view.focus();
+      }
+      function onVoicePlaybackEnabledChanged() {
+        refreshState();
       }
       function onToTextTriggerClick() {
         return;
@@ -17617,6 +17634,7 @@ const VoiceBlock = Node3.create({
       wrapper.addEventListener("beforeinput", onVoiceBoxBeforeInput);
       wrapper.addEventListener("input", onVoiceBoxInput);
       wrapper.addEventListener("keydown", onVoiceBoxKeyDown);
+      window.addEventListener("dvn-tiptap-playback-enabled-changed", onVoicePlaybackEnabledChanged);
       wrapper.addEventListener("paste", onTranslateTextClipboardMutatingEvent);
       wrapper.addEventListener("cut", onTranslateTextClipboardMutatingEvent);
       wrapper.addEventListener("drop", onTranslateTextClipboardMutatingEvent);
@@ -17744,6 +17762,7 @@ const VoiceBlock = Node3.create({
           wrapper.removeEventListener("beforeinput", onVoiceBoxBeforeInput);
           wrapper.removeEventListener("input", onVoiceBoxInput);
           wrapper.removeEventListener("keydown", onVoiceBoxKeyDown);
+          window.removeEventListener("dvn-tiptap-playback-enabled-changed", onVoicePlaybackEnabledChanged);
           wrapper.removeEventListener("paste", onTranslateTextClipboardMutatingEvent);
           wrapper.removeEventListener("cut", onTranslateTextClipboardMutatingEvent);
           wrapper.removeEventListener("drop", onTranslateTextClipboardMutatingEvent);

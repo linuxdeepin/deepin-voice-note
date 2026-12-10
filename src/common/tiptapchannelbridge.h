@@ -162,6 +162,9 @@ public:
 
     // voice 运行态：当前播放的语音块唯一标识
     QString currentVoiceId() const;
+    // Playback requests are ignored before voiceId bookkeeping while the host
+    // blocks playback (recording or recording paused).
+    void setVoicePlaybackAllowed(bool allowed);
     void setCurrentVoiceId(const QString &voiceId);
 
 signals:
@@ -262,6 +265,7 @@ private:
     bool m_pendingFontListValid;
     int m_imageSeq;
     QString m_currentVoiceId;
+    bool m_voicePlaybackAllowed { true };
     QString m_currentSearchQuery;
     QString m_lastTheme;
     QString m_lastHighlightColor;

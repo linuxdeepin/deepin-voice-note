@@ -1033,6 +1033,12 @@ Item {
                     onEmptyItemList: {
                         webEngineView.webVisible = false;
                     }
+                    onSearchResultsDepleted: {
+                        webEngineView.webVisible = false;
+                        webEngineView.noSearchResult = true;
+                        webEngineView.titleBar.isSearching = true;
+                        itemListView.isSearching = true;
+                    }
                     onNoteItemChanged: {
                         VNoteMainManager.vNoteChanged(index);
                     }

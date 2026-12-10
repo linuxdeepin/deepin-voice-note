@@ -20,6 +20,7 @@ import { setTiptapSearchQuery, clearTiptapSearch } from './search-extension.js'
 import { currentTranscriptCopyText, currentTranscriptMenuCopyText, copyTranscriptTextViaBridge, installTranscriptCopyHandler } from './transcript-copy.js'
 import { installEmptyPlaceholderState } from './empty-placeholder-state.js'
 import { installClipboardCopyNormalizer } from './clipboard-copy.js'
+import { installVoicePlaybackSpaceShortcut } from './voice-playback-shortcut.js'
 import { createResourceInsertionSelection } from './resource-insertion-selection.js'
 import { isGeneratedNoteTitle, normalizeNoteTitle, noteTitlePresentation, sanitizeNoteTitleInput } from './note-title.js'
 import { DEFAULT_TIPTAP_UI_STRINGS, normalizeTiptapUiStrings } from './ui-strings.js'
@@ -143,6 +144,8 @@ installTranscriptCopyHandler()
 installEditorContentZoomWheel()
 const appElement = document.getElementById('app')
 const editor = createTiptapEditor(appElement)
+
+installVoicePlaybackSpaceShortcut(editor)
 const resourceInsertionSelection = createResourceInsertionSelection(editor)
 installEmptyPlaceholderState(editor, appElement)
 let tiptapBridge = null
@@ -237,7 +240,7 @@ let currentTitleNoteId = -1
 let savedTitle = ''
 let titleSyncing = false
 let toolbar = null
-const resourceButtonsEnabled = { voice: true, image: true }
+const resourceButtonsEnabled = { voice: true, image: true, playback: true }
 
 function mountToolbar() {
   toolbar?.destroy()
@@ -335,10 +338,18 @@ window.addEventListener('dvn-tiptap-content-zoom-changed', updateTitleLayout)
 updateTitleLayout()
 
 if (typeof window !== 'undefined') {
-  window.__dvnTiptapSetResourceButtonsEnabled = function (voiceEnabled, imageEnabled) {
+  window.__dvnTiptapSetResourceButtonsEnabled = function (voiceEnabled, imageEnabled, playbackEnabled = true) {
     resourceButtonsEnabled.voice = Boolean(voiceEnabled)
     resourceButtonsEnabled.image = Boolean(imageEnabled)
-    toolbar.setResourceButtonsEnabled(Boolean(voiceEnabled), Boolean(imageEnabled))
+    resourceButtonsEnabled.playback = Boolean(playbackEnabled)
+    // Keep the Summernote-compatible global contract used by existing tests and
+    // any embedding code while the Tiptap NodeView reads the explicit flag.
+    window.__dvnTiptapVoicePlaybackEnabled = resourceButtonsEnabled.playback
+    window.global_isRecording = !resourceButtonsEnabled.playback
+    toolbar.setResourceButtonsEnabled(resourceButtonsEnabled.voice, resourceButtonsEnabled.image)
+    window.dispatchEvent(new CustomEvent('dvn-tiptap-playback-enabled-changed', {
+      detail: { enabled: resourceButtonsEnabled.playback },
+    }))
   }
 }
 

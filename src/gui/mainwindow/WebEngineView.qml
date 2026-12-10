@@ -371,10 +371,12 @@ Item {
         var voiceEnabled = rootItem.recordingAvailable;
         // Summernote 的图片入口原本只受 imageBtnEnable(webVisible) 控制。
         var imageEnabled = webVisible;
+        var playbackEnabled = !rootItem.isRecordingAudio;
         var script = "window.__dvnTiptapSetResourceButtonsEnabled && "
                 + "window.__dvnTiptapSetResourceButtonsEnabled("
                 + (voiceEnabled ? "true" : "false") + ","
-                + (imageEnabled ? "true" : "false") + ");";
+                + (imageEnabled ? "true" : "false") + ","
+                + (playbackEnabled ? "true" : "false") + ");";
         tiptapView.runJavaScript(script);
     }
 
