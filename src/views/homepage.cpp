@@ -1,12 +1,12 @@
 // Copyright (C) 2019 ~ 2020 Uniontech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2023-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "homepage.h"
 #include "common/utils.h"
 
-#include <DApplicationHelper>
+#include <DPalette>
 #include <DFontSizeManager>
 
 #include <QGridLayout>
@@ -45,9 +45,7 @@ void HomePage::initUi()
         "HomePage", "Create a notebook to start recording voice and making notes")));
     m_Text->setAlignment(Qt::AlignCenter);
     DFontSizeManager::instance()->bind(m_Text, DFontSizeManager::T8);
-    DPalette pa = DApplicationHelper::instance()->palette(m_Text);
-    pa.setBrush(DPalette::WindowText, pa.color(DPalette::TextTips));
-    m_Text->setPalette(pa);
+    m_Text->setForegroundRole(DPalette::TextTips);
 
     QGridLayout *layout = new QGridLayout;
     layout->addWidget(m_Image, 1, 1, Qt::AlignCenter);
