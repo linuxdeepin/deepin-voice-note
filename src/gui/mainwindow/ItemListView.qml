@@ -291,11 +291,11 @@ Item {
         var item = itemListView.itemAtIndex(itemListView.contextIndex);
         if (!item)
             return;
-        try {
-            noteCtxMenu.popup(item, item.width / 2, item.height);
-        } catch (e) {
-            noteCtxMenu.popup();
-        }
+        // 共享菜单必须挂在稳定的列表根上。把 delegate 传给 popup() 会让菜单
+        // 成为 delegate 的子项，切换记事本销毁 delegate 后菜单 parent 变为
+        // null，之后鼠标右键的 popup() 将无法再显示菜单。
+        var point = item.mapToItem(rootItem, item.width / 2, item.height);
+        noteCtxMenu.popup(rootItem, point.x, point.y);
     }
 
     height: 480
@@ -1151,6 +1151,9 @@ Item {
                         }
                         VNoteMainManager.checkNoteVoice(list);
                         VNoteMainManager.checkNoteText(list);
+                        // 防御性恢复 parent：菜单曾可能被挂到已销毁的 delegate 上，
+                        // 这里重新挂回列表根，避免 popup 因 parent 为空而失败。
+                        noteCtxMenu.parent = rootItem;
                         noteCtxMenu.popup();
                     } else {
                         // 录音时禁用笔记切换
