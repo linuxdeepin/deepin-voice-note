@@ -510,20 +510,23 @@ Item {
                     }
                     cancelRename = false;
                     isRename = false;
-                    root.forceActiveFocus();
                     break;
                 case Qt.Key_Escape:
                     cancelRename = true;
                     renameLine.text = model.name;
                     isRename = false;
-                    root.forceActiveFocus();
                     break;
                 default:
                     break;
                 }
             }
             onIsRenameChanged: {
-                renameLine.forceActiveFocus();
+                // 进入重命名时聚焦输入框；退出时把焦点交还列表，避免隐藏的
+                // 输入框仍持有焦点，导致行 MouseArea 一直处于禁用状态。
+                if (rootItem.isRename)
+                    renameLine.forceActiveFocus();
+                else if (renameLine.activeFocus)
+                    root.forceActiveFocus();
             }
             ToolTip {
                 id: folderItemTip
@@ -608,7 +611,6 @@ Item {
                         if (contextMenuVisible) {
                             return;
                         }
-                        folderMouseArea.enabled = false;
                         if (activeFocus) {
                             selectAll();
                         } else {
@@ -621,7 +623,6 @@ Item {
                                 renameLine.text = model.name;
                             }
                             rootItem.cancelRename = false;
-                            folderMouseArea.enabled = true;
                             deselect();
                             rootItem.isRename = false;
                         }
@@ -666,7 +667,7 @@ Item {
 
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 anchors.fill: parent
-                enabled: parent.enabled
+                enabled: parent.enabled && !rootItem.isRename
                 hoverEnabled: true
 
                 onClicked: function(mouse) {

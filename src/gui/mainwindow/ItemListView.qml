@@ -904,10 +904,8 @@ Item {
                     if (event.key === Qt.Key_Escape) {
                         renameLine.text = rootItemDelegate.plainTitle;
                         isRename = false;
-                        rootItem.forceActiveFocus();
                     } else if (event.key === Qt.Key_Enter || event.key === Qt.Key_Return) {
                         isRename = false;
-                        rootItem.forceActiveFocus();
                     }
                 } else {
                     if (event.key === Qt.key_delete) {
@@ -920,7 +918,12 @@ Item {
                 }
             }
             onIsRenameChanged: {
-                renameLine.forceActiveFocus();
+                // 进入重命名时聚焦输入框；退出时把焦点交还列表，避免隐藏的
+                // 输入框仍持有焦点，导致行 MouseArea 一直处于禁用状态。
+                if (rootItemDelegate.isRename)
+                    renameLine.forceActiveFocus();
+                else if (renameLine.activeFocus)
+                    rootItem.forceActiveFocus();
             }
 
             ColumnLayout {
@@ -1026,7 +1029,6 @@ Item {
                         if (contextMenuVisible) {
                             return;
                         }
-                        noteItemMouseArea.enabled = false;
                         if (activeFocus) {
                             if (isSearch) {
                                 text = VNoteMainManager.getNotePlainTitle(model.noteId);
@@ -1043,7 +1045,6 @@ Item {
                             } else {
                                 renameLine.text = originalTitle;
                             }
-                            noteItemMouseArea.enabled = true;
                             rootItemDelegate.isRename = false;
                         }
                     }
@@ -1119,6 +1120,7 @@ Item {
 
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 anchors.fill: parent
+                enabled: parent.enabled && !rootItemDelegate.isRename
                 hoverEnabled: true
 
                 onClicked: {
