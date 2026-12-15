@@ -5,14 +5,14 @@
     <name>AppMain</name>
     <message>
         <location filename="../src/common/vlcpalyer.cpp" line="43"/>
-        <location filename="../src/main.cpp" line="86"/>
-        <location filename="../src/main.cpp" line="87"/>
+        <location filename="../src/main.cpp" line="109"/>
+        <location filename="../src/main.cpp" line="110"/>
         <location filename="../src/views/vnotemainwindow.cpp" line="603"/>
         <source>Voice Notes</source>
         <translation>語音記事本</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="88"/>
+        <location filename="../src/main.cpp" line="111"/>
         <source>Voice Notes is a lightweight memo tool to make text notes and voice recordings.</source>
         <translation>語音記事本是一款提供文字記事、語音錄音記錄的輕量級記事工具。</translation>
     </message>
@@ -30,12 +30,13 @@
         <translation>記事本</translation>
     </message>
     <message>
-        <location filename="../src/db/vnoteitemoper.cpp" line="213"/>
+        <location filename="../src/db/vnoteitemoper.cpp" line="217"/>
+        <location filename="../src/db/vnoteitemoper.cpp" line="260"/>
         <source>Text</source>
         <translation>文字</translation>
     </message>
     <message>
-        <location filename="../src/db/vnoteitemoper.cpp" line="228"/>
+        <location filename="../src/db/vnoteitemoper.cpp" line="280"/>
         <location filename="../src/importolddata/olddbvisistors.cpp" line="139"/>
         <source>Voice</source>
         <translation>語音</translation>
@@ -106,7 +107,7 @@
         <translation>儲存</translation>
     </message>
     <message>
-        <location filename="../src/views/middleview.cpp" line="1045"/>
+        <location filename="../src/views/middleview.cpp" line="1046"/>
         <source>No search results</source>
         <translation>無搜尋結果</translation>
     </message>
@@ -114,7 +115,7 @@
 <context>
     <name>MiddleViewDelegate</name>
     <message>
-        <location filename="../src/views/middleviewdelegate.cpp" line="438"/>
+        <location filename="../src/views/middleviewdelegate.cpp" line="427"/>
         <source>Sticky Notes</source>
         <translation>已置頂</translation>
     </message>
@@ -260,12 +261,12 @@
         <translation>建立筆記</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1262"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1270"/>
         <source>Unstick</source>
         <translation>取消置頂</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1264"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1272"/>
         <source>Sticky on Top</source>
         <translation>置頂</translation>
     </message>
@@ -273,17 +274,17 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="220"/>
+        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="222"/>
+        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="224"/>
+        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
         <translation type="unfinished"></translation>
     </message>
@@ -314,97 +315,97 @@
 <context>
     <name>Shortcuts</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="910"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="914"/>
         <source>New notebook</source>
         <translation>建立記事本</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="911"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="915"/>
         <source>Rename notebook</source>
         <translation>重新命名記事本</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="912"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="916"/>
         <source>Delete notebook</source>
         <translation>刪除記事本</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="934"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="938"/>
         <source>New note</source>
         <translation>建立筆記</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="935"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="939"/>
         <source>Rename note</source>
         <translation>重新命名筆記</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="936"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="940"/>
         <source>Delete note</source>
         <translation>刪除筆記</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="937"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="941"/>
         <source>Play/Pause</source>
         <translation>播放/暫停</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="938"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="942"/>
         <source>Record voice</source>
         <translation>錄音</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="939"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="943"/>
         <source>Save note</source>
         <translation>儲存筆記</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="940"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="944"/>
         <source>Save recordings</source>
         <translation>儲存語音</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="960"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="964"/>
         <source>Select all</source>
         <translation>全選</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="961"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="965"/>
         <source>Copy</source>
         <translation>複製</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="962"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="966"/>
         <source>Cut</source>
         <translation>剪下</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="963"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="967"/>
         <source>Paste</source>
         <translation>貼上</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="964"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="968"/>
         <source>Undo</source>
         <translation>復原</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="965"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="969"/>
         <source>Redo</source>
         <translation>重做</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="966"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="989"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="993"/>
         <source>Help</source>
         <translation>說明</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="990"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="994"/>
         <source>Display shortcuts</source>
         <translation>顯示快捷鍵</translation>
     </message>
@@ -412,22 +413,22 @@
 <context>
     <name>ShortcutsGroups</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="916"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="920"/>
         <source>Notebooks</source>
         <translation>記事本</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="944"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="948"/>
         <source>Notes</source>
         <translation>筆記</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="974"/>
         <source>Edit</source>
         <translation>編輯</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="994"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="998"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
@@ -448,12 +449,12 @@
         <translation>搜尋</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1948"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1957"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1949"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1958"/>
         <source>Privacy Policy</source>
         <translation>隱私政策</translation>
     </message>
@@ -493,6 +494,11 @@
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
+        <source>Voice to text conversion timed out, please try again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
         <source>Voice to text conversion failed</source>
         <translation>語音轉文字失敗</translation>
     </message>
@@ -582,16 +588,21 @@ All notes in it will be deleted</source>
         <source>The voice note has been deleted</source>
         <translation>該語音筆記已被刪除</translation>
     </message>
+    <message>
+        <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
+        <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>VNoteRecordBar</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1757"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1765"/>
         <source>Your audio recording device does not work.</source>
         <translation>您的錄音裝置異常，無法錄製語音。</translation>
     </message>
     <message>
-        <location filename="../src/views/vnoterecordbar.cpp" line="242"/>
+        <location filename="../src/views/vnoterecordbar.cpp" line="241"/>
         <source>No recording device detected</source>
         <translation>未檢測到錄音裝置</translation>
     </message>
@@ -599,7 +610,7 @@ All notes in it will be deleted</source>
 <context>
     <name>VoiceNoteItem</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1698"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1706"/>
         <source>Converting voice to text</source>
         <translation>正在轉為文字...</translation>
     </message>
@@ -607,62 +618,62 @@ All notes in it will be deleted</source>
 <context>
     <name>web</name>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="126"/>
+        <location filename="../src/common/jscontent.cpp" line="129"/>
         <source>Font</source>
         <translation>字體</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="127"/>
+        <location filename="../src/common/jscontent.cpp" line="130"/>
         <source>Font size</source>
         <translation>字號</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="128"/>
+        <location filename="../src/common/jscontent.cpp" line="131"/>
         <source>Font color</source>
         <translation>字體顏色</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="129"/>
+        <location filename="../src/common/jscontent.cpp" line="132"/>
         <source>Text highlight color</source>
         <translation>背景色</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="130"/>
+        <location filename="../src/common/jscontent.cpp" line="133"/>
         <source>Bold</source>
         <translation>加粗</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="131"/>
+        <location filename="../src/common/jscontent.cpp" line="134"/>
         <source>Italic</source>
         <translation>斜體</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="132"/>
+        <location filename="../src/common/jscontent.cpp" line="135"/>
         <source>Underline</source>
         <translation>下劃線</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="133"/>
+        <location filename="../src/common/jscontent.cpp" line="136"/>
         <source>Strikethrough</source>
         <translation>刪除線</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="134"/>
+        <location filename="../src/common/jscontent.cpp" line="137"/>
         <source>Bullets</source>
         <translation>無序列表</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="135"/>
+        <location filename="../src/common/jscontent.cpp" line="138"/>
         <source>Numbering</source>
         <translation>有序列表</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="136"/>
+        <location filename="../src/common/jscontent.cpp" line="139"/>
         <source>More colors</source>
         <translation>更多顏色</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="137"/>
+        <location filename="../src/common/jscontent.cpp" line="140"/>
         <source>Recent</source>
         <translation>最近使用</translation>
     </message>
