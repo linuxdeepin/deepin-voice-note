@@ -127,7 +127,7 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="262"/>
         <source>Voice to Text</source>
-        <translation>Röst till text</translation>
+        <translation>Tal till text</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="263"/>
@@ -141,7 +141,7 @@
         <location filename="../src/common/actionmanager.cpp" line="291"/>
         <location filename="../src/common/actionmanager.cpp" line="317"/>
         <source>Select all</source>
-        <translation>Välj alla</translation>
+        <translation>Markera allt</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="265"/>
@@ -213,7 +213,7 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="181"/>
         <source>Save as TXT</source>
-        <translation>Spara som TXT</translation>
+        <translation>Spara som textfil</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="185"/>
@@ -260,7 +260,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1262"/>
         <source>Unstick</source>
-        <translation>Lossa från överst</translation>
+        <translation>Lossa från överkanten</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1264"/>
@@ -334,12 +334,12 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="935"/>
         <source>Rename note</source>
-        <translation>Byt namn på anteckning</translation>
+        <translation>Byt namn på anteckningen</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="936"/>
         <source>Delete note</source>
-        <translation>Ta bort anteckning</translation>
+        <translation>Ta bort anteckningen</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="937"/>
@@ -349,7 +349,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="938"/>
         <source>Record voice</source>
-        <translation>Spela in röst</translation>
+        <translation>Spela in</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="939"/>
@@ -364,7 +364,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="960"/>
         <source>Select all</source>
-        <translation>Välj alla</translation>
+        <translation>Markera allt</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="961"/>
@@ -492,7 +492,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion failed</source>
-        <translation>Det gick inte att konvertera talet till text</translation>
+        <translation>Det gick inte att konvertera tal till text</translation>
     </message>
 </context>
 <context>
@@ -548,12 +548,12 @@ Alla anteckningar i den kommer att raderas</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="133"/>
         <source>Cannot convert this voice note, as notes over 20 minutes are not supported at present.</source>
-        <translation>Det går inte att konvertera det här röstmeddelandet, eftersom meddelanden som är längre än 20 minuter inte stöds för närvarande.</translation>
+        <translation>Det går inte att konvertera den här röstanteckningen. Anteckningar som är längre än 20 minuter stöds för närvarande inte.</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="137"/>
         <source>Converting a voice note now. Do you want to stop it?</source>
-        <translation>Konverterar ett röstmeddelande. Vill du avbryta?</translation>
+        <translation>En röstanteckning konverteras. Vill du avbryta?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="140"/>
@@ -563,7 +563,7 @@ Alla anteckningar i den kommer att raderas</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="143"/>
         <source>The clipped recordings and converted text will not be pasted. Do you want to continue?</source>
-        <translation>Ljudklippen och den konverterade texten klistras inte in. Vill du fortsätta?</translation>
+        <translation>De klippta inspelningarna och den konverterade texten kommer inte att klistras in. Vill du fortsätta?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="146"/>
@@ -578,7 +578,7 @@ Alla anteckningar i den kommer att raderas</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="154"/>
         <source>The voice note has been deleted</source>
-        <translation>Röstmeddelandet har raderats</translation>
+        <translation>Röstanteckningen har raderats</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
