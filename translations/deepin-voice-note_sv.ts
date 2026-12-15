@@ -114,7 +114,7 @@
     <message>
         <location filename="../src/views/middleviewdelegate.cpp" line="438"/>
         <source>Sticky Notes</source>
-        <translation>Fästisar</translation>
+        <translation>Klisterlappar</translation>
     </message>
 </context>
 <context>
