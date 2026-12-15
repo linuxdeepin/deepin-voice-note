@@ -404,7 +404,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="990"/>
         <source>Display shortcuts</source>
-        <translation>Visa genvägar</translation>
+        <translation>Visa kortkommandon</translation>
     </message>
 </context>
 <context>
@@ -487,7 +487,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="872"/>
         <source>The voice conversion failed due to the poor network connection, please have a check</source>
-        <translation>Röstkonverteringen misslyckades på grund av en dålig nätverksanslutning. Kontrollera anslutningen och försök igen</translation>
+        <translation>Talomvandlingen misslyckades på grund av en dålig nätverksanslutning. Kontrollera anslutningen och försök igen</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
