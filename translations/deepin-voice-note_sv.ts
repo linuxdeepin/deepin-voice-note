@@ -479,7 +479,7 @@
     <message>
         <location filename="../src/common/utils.cpp" line="49"/>
         <source>Yesterday</source>
-        <translation>Igår</translation>
+        <translation>I går</translation>
     </message>
 </context>
 <context>
