@@ -170,7 +170,7 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="289"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>Приказ</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="295"/>
@@ -276,17 +276,17 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
-        <translation type="unfinished"></translation>
+        <translation>Молимо инсталирајте 'UOS AI' из продавнице апликација пре употребе</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Није откривен уређај за аудио улаз. Проверите и покушајте поново</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Није откривен уређај за аудио излаз. Проверите и покушајте поново</translation>
     </message>
 </context>
 <context>
@@ -387,12 +387,12 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="968"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Опозови</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="969"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>Обнови</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
@@ -490,17 +490,17 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="872"/>
         <source>The voice conversion failed due to the poor network connection, please have a check</source>
-        <translation type="unfinished"></translation>
+        <translation>Конверзија гласа није успела због слабе мрежне везе, молимо проверите</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Истекло је време за конверзију гласа у текст, покушајте поново</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
         <source>Voice to text conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Конверзија гласа у текст није успела</translation>
     </message>
 </context>
 <context>
@@ -576,12 +576,12 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="146"/>
         <source>Save failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Није сачувано</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="150"/>
         <source>You do not have permission to save files there</source>
-        <translation type="unfinished"></translation>
+        <translation>Немате дозволу да тамо сачувате датотеке</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="154"/>
@@ -591,7 +591,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Налепљени садржај је предуг и може довести до замрзавања апликације. Није налепљен.</translation>
     </message>
 </context>
 <context>
@@ -620,7 +620,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/common/jscontent.cpp" line="129"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>Фонт</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="130"/>
@@ -640,32 +640,32 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/common/jscontent.cpp" line="133"/>
         <source>Bold</source>
-        <translation type="unfinished"></translation>
+        <translation>Подебљано</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="134"/>
         <source>Italic</source>
-        <translation type="unfinished"></translation>
+        <translation>Курзив</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="135"/>
         <source>Underline</source>
-        <translation type="unfinished"></translation>
+        <translation>Подвучено</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="136"/>
         <source>Strikethrough</source>
-        <translation type="unfinished"></translation>
+        <translation>Прецртано</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="137"/>
         <source>Bullets</source>
-        <translation type="unfinished"></translation>
+        <translation>Набрајање</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="138"/>
         <source>Numbering</source>
-        <translation type="unfinished"></translation>
+        <translation>Нумерисање</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="139"/>

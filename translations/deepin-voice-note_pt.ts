@@ -495,7 +495,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>A conversão de voz em texto excedeu o tempo limite, tente novamente</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
@@ -591,7 +591,7 @@ Todas as notas nele incluídas serão eliminadas</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>O conteúdo colado é demasiado longo e pode bloquear a aplicação. Não foi colado.</translation>
     </message>
 </context>
 <context>

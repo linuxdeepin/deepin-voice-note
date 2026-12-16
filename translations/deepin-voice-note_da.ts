@@ -47,7 +47,7 @@
     <message>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="198"/>
         <source>%1 notes selected</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 noter valgt</translation>
     </message>
 </context>
 <context>
@@ -55,7 +55,7 @@
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="202"/>
         <source>Move Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Flyt noter</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="229"/>
@@ -89,14 +89,14 @@
         <location filename="../src/dialog/folderselectdialog.cpp" line="365"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="379"/>
         <source>Move %1 notes (%2, ...) to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Flyt %1 noter (%2, ...) til:</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="366"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="369"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="377"/>
         <source>Move the note &quot;%1&quot; to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Flyt noten "%1" til:</translation>
     </message>
 </context>
 <context>
@@ -117,7 +117,7 @@
     <message>
         <location filename="../src/views/middleviewdelegate.cpp" line="427"/>
         <source>Sticky Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Fastgjorte noter</translation>
     </message>
 </context>
 <context>
@@ -170,22 +170,22 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="289"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="295"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>Gem som</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="321"/>
         <source>Text to Speech</source>
-        <translation type="unfinished"></translation>
+        <translation>Tekst til tale</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="322"/>
         <source>Speech to Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Tale til tekst</translation>
     </message>
 </context>
 <context>
@@ -211,7 +211,7 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="180"/>
         <source>Save as HTML</source>
-        <translation type="unfinished"></translation>
+        <translation>Gem som HTML</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="181"/>
@@ -225,7 +225,7 @@
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="344"/>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="346"/>
         <source>Save note</source>
-        <translation type="unfinished"></translation>
+        <translation>Gem note</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="225"/>
@@ -237,7 +237,7 @@
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="321"/>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="330"/>
         <source>Move</source>
-        <translation type="unfinished"></translation>
+        <translation>Flyt</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="228"/>
@@ -263,12 +263,12 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1270"/>
         <source>Unstick</source>
-        <translation type="unfinished"></translation>
+        <translation>Frigør</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1272"/>
         <source>Sticky on Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Fastgør øverst</translation>
     </message>
 </context>
 <context>
@@ -276,17 +276,17 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
-        <translation type="unfinished"></translation>
+        <translation>Installer 'UOS AI' fra App Store før brug</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Der blev ikke fundet nogen lydindgangsenhed. Kontroller og prøv igen</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Der blev ikke fundet nogen lydudgangsenhed. Kontroller og prøv igen</translation>
     </message>
 </context>
 <context>
@@ -294,22 +294,22 @@
     <message>
         <location filename="../src/common/setting.cpp" line="24"/>
         <source>Basic</source>
-        <translation type="unfinished"></translation>
+        <translation>Grundlæggende</translation>
     </message>
     <message>
         <location filename="../src/common/setting.cpp" line="25"/>
         <source>Audio Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Lydkilde</translation>
     </message>
     <message>
         <location filename="../src/common/setting.cpp" line="26"/>
         <source>Internal</source>
-        <translation type="unfinished"></translation>
+        <translation>intern</translation>
     </message>
     <message>
         <location filename="../src/common/setting.cpp" line="27"/>
         <source>Microphone</source>
-        <translation type="unfinished"></translation>
+        <translation>Mikrofon</translation>
     </message>
 </context>
 <context>
@@ -357,7 +357,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="943"/>
         <source>Save note</source>
-        <translation type="unfinished"></translation>
+        <translation>Gem note</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="944"/>
@@ -387,12 +387,12 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="968"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Fortryd</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="969"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>Omgør</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
@@ -456,7 +456,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1958"/>
         <source>Privacy Policy</source>
-        <translation type="unfinished"></translation>
+        <translation>Privatlivspolitik</translation>
     </message>
 </context>
 <context>
@@ -464,7 +464,7 @@
     <message>
         <location filename="../src/importolddata/upgradeview.cpp" line="35"/>
         <source>Importing notes from the old version, please wait...</source>
-        <translation type="unfinished"></translation>
+        <translation>Importerer noter fra den gamle version, vent venligst...</translation>
     </message>
 </context>
 <context>
@@ -490,17 +490,17 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="872"/>
         <source>The voice conversion failed due to the poor network connection, please have a check</source>
-        <translation type="unfinished"></translation>
+        <translation>Stemmeomdanningen mislykkedes på grund af dårlig netværksforbindelse, kontroller venligst</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Konvertering fra stemme til tekst fik timeout, prøv igen</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
         <source>Voice to text conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Konvertering fra stemme til tekst mislykkedes</translation>
     </message>
 </context>
 <context>
@@ -546,7 +546,7 @@ Alle noterne i den vil blive slettet</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="127"/>
         <source>Are you sure you want to delete the selected %1 notes?</source>
-        <translation type="unfinished"></translation>
+        <translation>Er du sikker på, at du vil slette de valgte %1 noter?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="129"/>
@@ -576,12 +576,12 @@ Alle noterne i den vil blive slettet</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="146"/>
         <source>Save failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke gemme</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="150"/>
         <source>You do not have permission to save files there</source>
-        <translation type="unfinished"></translation>
+        <translation>Du har ikke tilladelse til at gemme filer der</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="154"/>
@@ -591,7 +591,7 @@ Alle noterne i den vil blive slettet</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det indsatte indhold er for langt og kan få programmet til at fryse. Det er ikke indsat.</translation>
     </message>
 </context>
 <context>
@@ -620,62 +620,62 @@ Alle noterne i den vil blive slettet</translation>
     <message>
         <location filename="../src/common/jscontent.cpp" line="129"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrifttype</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="130"/>
         <source>Font size</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriftstørrelse</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="131"/>
         <source>Font color</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriftfarve</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="132"/>
         <source>Text highlight color</source>
-        <translation type="unfinished"></translation>
+        <translation>Fremhævningsfarve</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="133"/>
         <source>Bold</source>
-        <translation type="unfinished"></translation>
+        <translation>Fed</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="134"/>
         <source>Italic</source>
-        <translation type="unfinished"></translation>
+        <translation>Kursiv</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="135"/>
         <source>Underline</source>
-        <translation type="unfinished"></translation>
+        <translation>Understreget</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="136"/>
         <source>Strikethrough</source>
-        <translation type="unfinished"></translation>
+        <translation>Gennemstreget</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="137"/>
         <source>Bullets</source>
-        <translation type="unfinished"></translation>
+        <translation>Punktopstilling</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="138"/>
         <source>Numbering</source>
-        <translation type="unfinished"></translation>
+        <translation>Nummerering</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="139"/>
         <source>More colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Flere farver</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="140"/>
         <source>Recent</source>
-        <translation type="unfinished"></translation>
+        <translation>Seneste</translation>
     </message>
 </context>
 </TS>

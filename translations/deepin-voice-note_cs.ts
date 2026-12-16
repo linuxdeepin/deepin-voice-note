@@ -276,17 +276,17 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
-        <translation type="unfinished"></translation>
+        <translation>Před použitím nainstalujte 'UOS AI' z obchodu s aplikacemi</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Nebylo zjištěno žádné zvukové vstupní zařízení. Zkontrolujte ho a zkuste to znovu</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Nebylo zjištěno žádné zvukové výstupní zařízení. Zkontrolujte ho a zkuste to znovu</translation>
     </message>
 </context>
 <context>
@@ -495,7 +495,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Vypršel časový limit převodu řeči na text, zkuste to znovu</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
@@ -591,7 +591,7 @@ Veškeré poznámky v něm budou smazány</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vložený obsah je příliš dlouhý a může způsobit zamrznutí aplikace. Nebyl vložen.</translation>
     </message>
 </context>
 <context>

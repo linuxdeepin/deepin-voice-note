@@ -47,7 +47,7 @@
     <message>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="198"/>
         <source>%1 notes selected</source>
-        <translation type="unfinished"></translation>
+        <translation>%1개 메모 선택됨</translation>
     </message>
 </context>
 <context>
@@ -55,7 +55,7 @@
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="202"/>
         <source>Move Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>메모 이동</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="229"/>
@@ -89,14 +89,14 @@
         <location filename="../src/dialog/folderselectdialog.cpp" line="365"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="379"/>
         <source>Move %1 notes (%2, ...) to:</source>
-        <translation type="unfinished"></translation>
+        <translation>%1개 메모(%2, ...) 이동 위치:</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="366"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="369"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="377"/>
         <source>Move the note &quot;%1&quot; to:</source>
-        <translation type="unfinished"></translation>
+        <translation>메모 "%1" 이동 위치:</translation>
     </message>
 </context>
 <context>
@@ -117,7 +117,7 @@
     <message>
         <location filename="../src/views/middleviewdelegate.cpp" line="427"/>
         <source>Sticky Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>고정된 메모</translation>
     </message>
 </context>
 <context>
@@ -170,22 +170,22 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="289"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>보기</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="295"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>다른 이름으로 저장</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="321"/>
         <source>Text to Speech</source>
-        <translation type="unfinished"></translation>
+        <translation>텍스트 음성 변환</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="322"/>
         <source>Speech to Text</source>
-        <translation type="unfinished"></translation>
+        <translation>음성 텍스트 변환</translation>
     </message>
 </context>
 <context>
@@ -211,7 +211,7 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="180"/>
         <source>Save as HTML</source>
-        <translation type="unfinished"></translation>
+        <translation>HTML로 저장</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="181"/>
@@ -225,7 +225,7 @@
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="344"/>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="346"/>
         <source>Save note</source>
-        <translation type="unfinished"></translation>
+        <translation>메모 저장</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="225"/>
@@ -237,7 +237,7 @@
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="321"/>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="330"/>
         <source>Move</source>
-        <translation type="unfinished"></translation>
+        <translation>이동</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="228"/>
@@ -263,12 +263,12 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1270"/>
         <source>Unstick</source>
-        <translation type="unfinished"></translation>
+        <translation>고정 해제</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1272"/>
         <source>Sticky on Top</source>
-        <translation type="unfinished"></translation>
+        <translation>상위에 고정</translation>
     </message>
 </context>
 <context>
@@ -276,17 +276,17 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
-        <translation type="unfinished"></translation>
+        <translation>사용하기 전에 앱 스토어에서 'UOS AI'를 설치하세요</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오 입력 장치를 찾을 수 없습니다. 확인 후 다시 시도하세요</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오 출력 장치를 찾을 수 없습니다. 확인 후 다시 시도하세요</translation>
     </message>
 </context>
 <context>
@@ -294,22 +294,22 @@
     <message>
         <location filename="../src/common/setting.cpp" line="24"/>
         <source>Basic</source>
-        <translation type="unfinished"></translation>
+        <translation>기본</translation>
     </message>
     <message>
         <location filename="../src/common/setting.cpp" line="25"/>
         <source>Audio Source</source>
-        <translation type="unfinished"></translation>
+        <translation>오디오 소스</translation>
     </message>
     <message>
         <location filename="../src/common/setting.cpp" line="26"/>
         <source>Internal</source>
-        <translation type="unfinished"></translation>
+        <translation>내부</translation>
     </message>
     <message>
         <location filename="../src/common/setting.cpp" line="27"/>
         <source>Microphone</source>
-        <translation type="unfinished"></translation>
+        <translation>마이크</translation>
     </message>
 </context>
 <context>
@@ -357,7 +357,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="943"/>
         <source>Save note</source>
-        <translation type="unfinished"></translation>
+        <translation>메모 저장</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="944"/>
@@ -387,12 +387,12 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="968"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>되돌리기</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="969"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>재실행</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
@@ -456,7 +456,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1958"/>
         <source>Privacy Policy</source>
-        <translation type="unfinished"></translation>
+        <translation>개인 정보 처리 방침</translation>
     </message>
 </context>
 <context>
@@ -490,17 +490,17 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="872"/>
         <source>The voice conversion failed due to the poor network connection, please have a check</source>
-        <translation type="unfinished"></translation>
+        <translation>네트워크 연결이 좋지 않아 음성 변환에 실패했습니다. 확인해 주세요</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>음성-텍스트 변환 시간이 초과되었습니다. 다시 시도하세요</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
         <source>Voice to text conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>음성-텍스트 변환에 실패했습니다</translation>
     </message>
 </context>
 <context>
@@ -546,7 +546,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="127"/>
         <source>Are you sure you want to delete the selected %1 notes?</source>
-        <translation type="unfinished"></translation>
+        <translation>선택한 %1개 메모를 삭제하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="129"/>
@@ -576,12 +576,12 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="146"/>
         <source>Save failed</source>
-        <translation type="unfinished"></translation>
+        <translation>저장 실패</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="150"/>
         <source>You do not have permission to save files there</source>
-        <translation type="unfinished"></translation>
+        <translation>해당 위치에 파일을 저장할 권한이 없습니다</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="154"/>
@@ -591,7 +591,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>붙여넣은 내용이 너무 길어 앱이 멈출 수 있습니다. 붙여넣지 않았습니다.</translation>
     </message>
 </context>
 <context>
@@ -620,62 +620,62 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/common/jscontent.cpp" line="129"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>글꼴</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="130"/>
         <source>Font size</source>
-        <translation type="unfinished"></translation>
+        <translation>글꼴 크기</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="131"/>
         <source>Font color</source>
-        <translation type="unfinished"></translation>
+        <translation>글꼴 색상</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="132"/>
         <source>Text highlight color</source>
-        <translation type="unfinished"></translation>
+        <translation>텍스트 강조 색상</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="133"/>
         <source>Bold</source>
-        <translation type="unfinished"></translation>
+        <translation>굵게</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="134"/>
         <source>Italic</source>
-        <translation type="unfinished"></translation>
+        <translation>기울임꼴</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="135"/>
         <source>Underline</source>
-        <translation type="unfinished"></translation>
+        <translation>밑줄</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="136"/>
         <source>Strikethrough</source>
-        <translation type="unfinished"></translation>
+        <translation>취소선</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="137"/>
         <source>Bullets</source>
-        <translation type="unfinished"></translation>
+        <translation>글머리 기호</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="138"/>
         <source>Numbering</source>
-        <translation type="unfinished"></translation>
+        <translation>번호 매기기</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="139"/>
         <source>More colors</source>
-        <translation type="unfinished"></translation>
+        <translation>더 많은 색상</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="140"/>
         <source>Recent</source>
-        <translation type="unfinished"></translation>
+        <translation>최근 사용한 파일</translation>
     </message>
 </context>
 </TS>

@@ -9,17 +9,17 @@
         <location filename="../src/main.cpp" line="110"/>
         <location filename="../src/views/vnotemainwindow.cpp" line="603"/>
         <source>Voice Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlasové poznámky</translation>
     </message>
     <message>
         <location filename="../src/main.cpp" line="111"/>
         <source>Voice Notes is a lightweight memo tool to make text notes and voice recordings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlasové poznámky sú ľahký nástroj na poznámky na vytváranie textových poznámok a hlasových nahrávok.</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="604"/>
         <source>Recordings not saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Nahrávky neboli uložené</translation>
     </message>
 </context>
 <context>
@@ -27,19 +27,19 @@
     <message>
         <location filename="../src/db/vnotefolderoper.cpp" line="230"/>
         <source>Notebook</source>
-        <translation type="unfinished"></translation>
+        <translation>Zápisník</translation>
     </message>
     <message>
         <location filename="../src/db/vnoteitemoper.cpp" line="217"/>
         <location filename="../src/db/vnoteitemoper.cpp" line="260"/>
         <source>Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Text</translation>
     </message>
     <message>
         <location filename="../src/db/vnoteitemoper.cpp" line="280"/>
         <location filename="../src/importolddata/olddbvisistors.cpp" line="139"/>
         <source>Voice</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlas</translation>
     </message>
 </context>
 <context>
@@ -47,7 +47,7 @@
     <message>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="198"/>
         <source>%1 notes selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybraté poznámky: %1</translation>
     </message>
 </context>
 <context>
@@ -55,19 +55,19 @@
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="202"/>
         <source>Move Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Presunúť poznámky</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="229"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Zrušiť</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="230"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Potvrdiť</translation>
     </message>
 </context>
 <context>
@@ -75,12 +75,12 @@
     <message>
         <location filename="../src/views/homepage.cpp" line="32"/>
         <source>Create Notebook</source>
-        <translation type="unfinished"></translation>
+        <translation>Vytvoriť zápisník</translation>
     </message>
     <message>
         <location filename="../src/views/homepage.cpp" line="44"/>
         <source>Create a notebook to start recording voice and making notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Vytvorte zápisník a začnite nahrávať hlas a robiť si poznámky</translation>
     </message>
 </context>
 <context>
@@ -89,14 +89,14 @@
         <location filename="../src/dialog/folderselectdialog.cpp" line="365"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="379"/>
         <source>Move %1 notes (%2, ...) to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Presunúť %1 poznámok (%2, ...) do:</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="366"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="369"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="377"/>
         <source>Move the note &quot;%1&quot; to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Presunúť poznámku "%1" do:</translation>
     </message>
 </context>
 <context>
@@ -104,12 +104,12 @@
     <message>
         <location filename="../src/views/middleview.cpp" line="291"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložiť</translation>
     </message>
     <message>
         <location filename="../src/views/middleview.cpp" line="1046"/>
         <source>No search results</source>
-        <translation type="unfinished"></translation>
+        <translation>Žiadne výsledky vyhľadávania</translation>
     </message>
 </context>
 <context>
@@ -117,7 +117,7 @@
     <message>
         <location filename="../src/views/middleviewdelegate.cpp" line="427"/>
         <source>Sticky Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Pripnuté poznámky</translation>
     </message>
 </context>
 <context>
@@ -125,67 +125,67 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="261"/>
         <source>Save as MP3</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložiť ako MP3</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="262"/>
         <source>Voice to Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlas na text</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="263"/>
         <location filename="../src/common/actionmanager.cpp" line="290"/>
         <location filename="../src/common/actionmanager.cpp" line="316"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Vymazať</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="264"/>
         <location filename="../src/common/actionmanager.cpp" line="291"/>
         <location filename="../src/common/actionmanager.cpp" line="317"/>
         <source>Select all</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybrať všetko</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="265"/>
         <location filename="../src/common/actionmanager.cpp" line="292"/>
         <location filename="../src/common/actionmanager.cpp" line="318"/>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopírovať</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="266"/>
         <location filename="../src/common/actionmanager.cpp" line="293"/>
         <location filename="../src/common/actionmanager.cpp" line="319"/>
         <source>Cut</source>
-        <translation type="unfinished"></translation>
+        <translation>Vystrihnúť</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="267"/>
         <location filename="../src/common/actionmanager.cpp" line="294"/>
         <location filename="../src/common/actionmanager.cpp" line="320"/>
         <source>Paste</source>
-        <translation type="unfinished"></translation>
+        <translation>Prilepiť</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="289"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobraziť</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="295"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložiť ako</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="321"/>
         <source>Text to Speech</source>
-        <translation type="unfinished"></translation>
+        <translation>Text na reč</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="322"/>
         <source>Speech to Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Reč na text</translation>
     </message>
 </context>
 <context>
@@ -193,17 +193,17 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="205"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Premenovať</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="206"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Vymazať</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="207"/>
         <source>New note</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová poznámka</translation>
     </message>
 </context>
 <context>
@@ -211,12 +211,12 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="180"/>
         <source>Save as HTML</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložiť ako HTML</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="181"/>
         <source>Save as TXT</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložiť ako TXT</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="185"/>
@@ -225,26 +225,26 @@
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="344"/>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="346"/>
         <source>Save note</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložiť poznámku</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="225"/>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Premenovať</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="227"/>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="321"/>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="330"/>
         <source>Move</source>
-        <translation type="unfinished"></translation>
+        <translation>Presunúť</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="228"/>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="323"/>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="329"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Vymazať</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="230"/>
@@ -253,22 +253,22 @@
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="351"/>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="353"/>
         <source>Save voice recording</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložiť hlasovú nahrávku</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="231"/>
         <source>New note</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová poznámka</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1270"/>
         <source>Unstick</source>
-        <translation type="unfinished"></translation>
+        <translation>Odpojiť</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1272"/>
         <source>Sticky on Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Pripnúť navrch</translation>
     </message>
 </context>
 <context>
@@ -276,17 +276,17 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
-        <translation type="unfinished"></translation>
+        <translation>Pred použitím nainštalujte 'UOS AI' z obchodu s aplikáciami</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Nebolo zistené žiadne vstupné zvukové zariadenie. Skontrolujte ho a skúste to znova</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Nebolo zistené žiadne výstupné zvukové zariadenie. Skontrolujte ho a skúste to znova</translation>
     </message>
 </context>
 <context>
@@ -294,22 +294,22 @@
     <message>
         <location filename="../src/common/setting.cpp" line="24"/>
         <source>Basic</source>
-        <translation type="unfinished"></translation>
+        <translation>Základné</translation>
     </message>
     <message>
         <location filename="../src/common/setting.cpp" line="25"/>
         <source>Audio Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Zdroj zvuku</translation>
     </message>
     <message>
         <location filename="../src/common/setting.cpp" line="26"/>
         <source>Internal</source>
-        <translation type="unfinished"></translation>
+        <translation>Interný</translation>
     </message>
     <message>
         <location filename="../src/common/setting.cpp" line="27"/>
         <source>Microphone</source>
-        <translation type="unfinished"></translation>
+        <translation>Mikrofón</translation>
     </message>
 </context>
 <context>
@@ -317,97 +317,97 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="914"/>
         <source>New notebook</source>
-        <translation type="unfinished"></translation>
+        <translation>Nový zápisník</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="915"/>
         <source>Rename notebook</source>
-        <translation type="unfinished"></translation>
+        <translation>Premenovať zápisník</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="916"/>
         <source>Delete notebook</source>
-        <translation type="unfinished"></translation>
+        <translation>Odstrániť zápisník</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="938"/>
         <source>New note</source>
-        <translation type="unfinished"></translation>
+        <translation>Nová poznámka</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="939"/>
         <source>Rename note</source>
-        <translation type="unfinished"></translation>
+        <translation>Premenovať poznámku</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="940"/>
         <source>Delete note</source>
-        <translation type="unfinished"></translation>
+        <translation>Odstrániť poznámku</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="941"/>
         <source>Play/Pause</source>
-        <translation type="unfinished"></translation>
+        <translation>Prehrať/Pozastaviť</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="942"/>
         <source>Record voice</source>
-        <translation type="unfinished"></translation>
+        <translation>Nahrať hlas</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="943"/>
         <source>Save note</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložiť poznámku</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="944"/>
         <source>Save recordings</source>
-        <translation type="unfinished"></translation>
+        <translation>Uložiť nahrávky</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="964"/>
         <source>Select all</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybrať všetko</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="965"/>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopírovať</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="966"/>
         <source>Cut</source>
-        <translation type="unfinished"></translation>
+        <translation>Vystrihnúť</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="967"/>
         <source>Paste</source>
-        <translation type="unfinished"></translation>
+        <translation>Prilepiť</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="968"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Späť</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="969"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>Obnoviť</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Vymazať</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="993"/>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>Pomoc</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="994"/>
         <source>Display shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Zobraziť skratky</translation>
     </message>
 </context>
 <context>
@@ -415,22 +415,22 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="920"/>
         <source>Notebooks</source>
-        <translation type="unfinished"></translation>
+        <translation>Zápisníky</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="948"/>
         <source>Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Poznámky</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="974"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>Upraviť</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="998"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavenia</translation>
     </message>
 </context>
 <context>
@@ -438,7 +438,7 @@
     <message>
         <location filename="../src/views/splashview.cpp" line="30"/>
         <source>Loading...</source>
-        <translation type="unfinished"></translation>
+        <translation>Načítava sa...</translation>
     </message>
 </context>
 <context>
@@ -446,17 +446,17 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="350"/>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyhľadať</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1957"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Nastavenia</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1958"/>
         <source>Privacy Policy</source>
-        <translation type="unfinished"></translation>
+        <translation>Zásady ochrany osobných údajov</translation>
     </message>
 </context>
 <context>
@@ -464,7 +464,7 @@
     <message>
         <location filename="../src/importolddata/upgradeview.cpp" line="35"/>
         <source>Importing notes from the old version, please wait...</source>
-        <translation type="unfinished"></translation>
+        <translation>Importujú sa poznámky zo staršej verzie, čakajte prosím...</translation>
     </message>
 </context>
 <context>
@@ -472,17 +472,17 @@
     <message>
         <location filename="../src/common/utils.cpp" line="41"/>
         <source>1 min ago</source>
-        <translation type="unfinished"></translation>
+        <translation>pred 1 min</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="43"/>
         <source>%1 mins ago</source>
-        <translation type="unfinished"></translation>
+        <translation>pred %1 min</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="49"/>
         <source>Yesterday</source>
-        <translation type="unfinished"></translation>
+        <translation>Včera</translation>
     </message>
 </context>
 <context>
@@ -490,17 +490,17 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="872"/>
         <source>The voice conversion failed due to the poor network connection, please have a check</source>
-        <translation type="unfinished"></translation>
+        <translation>Prevod hlasu zlyhal kvôli slabému sieťovému pripojeniu, skontrolujte to</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Časový limit prevodu hlasu na text vypršal, skúste to znova</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
         <source>Voice to text conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Prevod hlasu na text zlyhal</translation>
     </message>
 </context>
 <context>
@@ -508,7 +508,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="451"/>
         <source>Create Notebook</source>
-        <translation type="unfinished"></translation>
+        <translation>Vytvoriť zápisník</translation>
     </message>
 </context>
 <context>
@@ -517,80 +517,81 @@
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="37"/>
         <source>OK</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="116"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Zrušiť</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="117"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished"></translation>
+        <translation>Potvrdiť</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="120"/>
         <source>Are you sure you want to delete this notebook?
 All notes in it will be deleted</source>
-        <translation type="unfinished"></translation>
+        <translation>Naozaj chcete odstrániť tento zápisník?
+Všetky poznámky v ňom budú odstránené</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="123"/>
         <source>Do you want to stop the current recording?</source>
-        <translation type="unfinished"></translation>
+        <translation>Chcete zastaviť aktuálne nahrávanie?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="127"/>
         <source>Are you sure you want to delete the selected %1 notes?</source>
-        <translation type="unfinished"></translation>
+        <translation>Naozaj chcete odstrániť vybrané %1 poznámky?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="129"/>
         <source>Are you sure you want to delete this note?</source>
-        <translation type="unfinished"></translation>
+        <translation>Naozaj chcete odstrániť túto poznámku?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="133"/>
         <source>Cannot convert this voice note, as notes over 20 minutes are not supported at present.</source>
-        <translation type="unfinished"></translation>
+        <translation>Túto hlasovú poznámku nie je možné previesť, pretože poznámky nad 20 minút momentálne nie sú podporované.</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="137"/>
         <source>Converting a voice note now. Do you want to stop it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Práve sa prevádza hlasová poznámka. Chcete to zastaviť?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="140"/>
         <source>The low input volume may result in bad recordings. Do you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Nízka vstupná hlasitosť môže viesť k zlým nahrávkam. Chcete pokračovať?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="143"/>
         <source>The clipped recordings and converted text will not be pasted. Do you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Vystrihnuté nahrávky a prevádzaný text nebudú vložené. Chcete pokračovať?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="146"/>
         <source>Save failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Uloženie zlyhalo</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="150"/>
         <source>You do not have permission to save files there</source>
-        <translation type="unfinished"></translation>
+        <translation>Nemáte oprávnenie ukladať tam súbory</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="154"/>
         <source>The voice note has been deleted</source>
-        <translation type="unfinished"></translation>
+        <translation>Hlasová poznámka bola odstránená</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vložený obsah je príliš dlhý a môže spôsobiť zamrznutie aplikácie. Nebol vložený.</translation>
     </message>
 </context>
 <context>
@@ -598,12 +599,12 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1765"/>
         <source>Your audio recording device does not work.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vaše zariadenie na nahrávanie zvuku nefunguje.</translation>
     </message>
     <message>
         <location filename="../src/views/vnoterecordbar.cpp" line="241"/>
         <source>No recording device detected</source>
-        <translation type="unfinished"></translation>
+        <translation>Nebolo zistené žiadne nahrávacie zariadenie</translation>
     </message>
 </context>
 <context>
@@ -611,7 +612,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1706"/>
         <source>Converting voice to text</source>
-        <translation type="unfinished"></translation>
+        <translation>Prevod hlasu na text</translation>
     </message>
 </context>
 <context>
@@ -619,62 +620,62 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/common/jscontent.cpp" line="129"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>Písmo</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="130"/>
         <source>Font size</source>
-        <translation type="unfinished"></translation>
+        <translation>Veľkosť písma</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="131"/>
         <source>Font color</source>
-        <translation type="unfinished"></translation>
+        <translation>Farba písma</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="132"/>
         <source>Text highlight color</source>
-        <translation type="unfinished"></translation>
+        <translation>Farba zvýraznenia textu</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="133"/>
         <source>Bold</source>
-        <translation type="unfinished"></translation>
+        <translation>Tučné</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="134"/>
         <source>Italic</source>
-        <translation type="unfinished"></translation>
+        <translation>Kurzíva</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="135"/>
         <source>Underline</source>
-        <translation type="unfinished"></translation>
+        <translation>Podčiarknuté</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="136"/>
         <source>Strikethrough</source>
-        <translation type="unfinished"></translation>
+        <translation>Prečiarknuté</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="137"/>
         <source>Bullets</source>
-        <translation type="unfinished"></translation>
+        <translation>Odrážky</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="138"/>
         <source>Numbering</source>
-        <translation type="unfinished"></translation>
+        <translation>Číslovanie</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="139"/>
         <source>More colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Viac farieb</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="140"/>
         <source>Recent</source>
-        <translation type="unfinished"></translation>
+        <translation>Nedávne</translation>
     </message>
 </context>
 </TS>

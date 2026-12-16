@@ -14,12 +14,12 @@
     <message>
         <location filename="../src/main.cpp" line="111"/>
         <source>Voice Notes is a lightweight memo tool to make text notes and voice recordings.</source>
-        <translation type="unfinished">Голосовые заметки — это лёгкий инструмент для создания текстовых заметок и голосовых записей.</translation>
+        <translation>Голосовые Заметки - это легковесное средство для создания текстовых заметок и записи голоса.</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="604"/>
         <source>Recordings not saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Записи не сохранены</translation>
     </message>
 </context>
 <context>
@@ -47,7 +47,7 @@
     <message>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="198"/>
         <source>%1 notes selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Выбрано заметок: %1</translation>
     </message>
 </context>
 <context>
@@ -55,19 +55,19 @@
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="202"/>
         <source>Move Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Переместить заметки</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="229"/>
         <source>Cancel</source>
         <comment>button</comment>
-        <translation type="unfinished">Отмена</translation>
+        <translation>Отмена</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="230"/>
         <source>Confirm</source>
         <comment>button</comment>
-        <translation type="unfinished">Подтвердить</translation>
+        <translation>Подтвердить</translation>
     </message>
 </context>
 <context>
@@ -75,12 +75,12 @@
     <message>
         <location filename="../src/views/homepage.cpp" line="32"/>
         <source>Create Notebook</source>
-        <translation type="unfinished">Создать блокнот</translation>
+        <translation>Создать блокнот</translation>
     </message>
     <message>
         <location filename="../src/views/homepage.cpp" line="44"/>
         <source>Create a notebook to start recording voice and making notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Создайте записную книжку, чтобы начать записывать голос и делать заметки</translation>
     </message>
 </context>
 <context>
@@ -89,14 +89,14 @@
         <location filename="../src/dialog/folderselectdialog.cpp" line="365"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="379"/>
         <source>Move %1 notes (%2, ...) to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Переместить заметки %1 (%2, ...) в:</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="366"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="369"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="377"/>
         <source>Move the note &quot;%1&quot; to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Переместить заметку "%1" в:</translation>
     </message>
 </context>
 <context>
@@ -104,12 +104,12 @@
     <message>
         <location filename="../src/views/middleview.cpp" line="291"/>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранить</translation>
     </message>
     <message>
         <location filename="../src/views/middleview.cpp" line="1046"/>
         <source>No search results</source>
-        <translation type="unfinished">Результаты поиска отсутствуют</translation>
+        <translation>Ничего не найдено</translation>
     </message>
 </context>
 <context>
@@ -117,7 +117,7 @@
     <message>
         <location filename="../src/views/middleviewdelegate.cpp" line="427"/>
         <source>Sticky Notes</source>
-        <translation type="unfinished">Заметки-стикеры</translation>
+        <translation>Заметки-стикеры</translation>
     </message>
 </context>
 <context>
@@ -263,7 +263,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1270"/>
         <source>Unstick</source>
-        <translation type="unfinished"></translation>
+        <translation>Открепить</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1272"/>
@@ -438,7 +438,7 @@
     <message>
         <location filename="../src/views/splashview.cpp" line="30"/>
         <source>Loading...</source>
-        <translation type="unfinished"></translation>
+        <translation>Загрузка...</translation>
     </message>
 </context>
 <context>
@@ -446,17 +446,17 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="350"/>
         <source>Search</source>
-        <translation type="unfinished">Поиск</translation>
+        <translation>Поиск</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1957"/>
         <source>Settings</source>
-        <translation type="unfinished">Настройки</translation>
+        <translation>Настройки</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1958"/>
         <source>Privacy Policy</source>
-        <translation type="unfinished">Политика конфиденциальности</translation>
+        <translation>Политика конфиденциальности</translation>
     </message>
 </context>
 <context>
@@ -490,17 +490,17 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="872"/>
         <source>The voice conversion failed due to the poor network connection, please have a check</source>
-        <translation type="unfinished">Не удалось выполнить преобразование голоса из-за плохого сетевого соединения, пожалуйста, проверьте</translation>
+        <translation>Не удалось выполнить преобразование голоса из-за плохого сетевого соединения, пожалуйста, проверьте</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Время преобразования речи в текст истекло, повторите попытку</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
         <source>Voice to text conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось преобразовать речь в текст</translation>
     </message>
 </context>
 <context>
@@ -508,7 +508,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="451"/>
         <source>Create Notebook</source>
-        <translation type="unfinished">Создать блокнот</translation>
+        <translation>Создать блокнот</translation>
     </message>
 </context>
 <context>
@@ -553,7 +553,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Вставленное содержимое слишком велико и может привести к зависанию приложения. Оно не было вставлено.</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="129"/>
@@ -598,12 +598,12 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1765"/>
         <source>Your audio recording device does not work.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ваше устройство записи звука не работает.</translation>
     </message>
     <message>
         <location filename="../src/views/vnoterecordbar.cpp" line="241"/>
         <source>No recording device detected</source>
-        <translation type="unfinished">Устройство записи не обнаружено</translation>
+        <translation>Устройство записи не обнаружено</translation>
     </message>
 </context>
 <context>
@@ -611,7 +611,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1706"/>
         <source>Converting voice to text</source>
-        <translation type="unfinished">Преобразование голоса в текст</translation>
+        <translation>Преобразование голоса в текст</translation>
     </message>
 </context>
 <context>

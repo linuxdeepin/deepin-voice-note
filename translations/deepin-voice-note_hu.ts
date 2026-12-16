@@ -89,7 +89,7 @@
         <location filename="../src/dialog/folderselectdialog.cpp" line="365"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="379"/>
         <source>Move %1 notes (%2, ...) to:</source>
-        <translation>A %1 megjegyzés (% 2, ...) áthelyezése ide:</translation>
+        <translation>A %1 megjegyzés (%2, ...) áthelyezése ide:</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="366"/>
@@ -276,17 +276,17 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
-        <translation type="unfinished"></translation>
+        <translation>Használat előtt telepítse a 'UOS AI'-t az Alkalmazásboltból</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Nem észlelhető audio bemeneti eszköz. Ellenőrizze, és próbálja újra</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Nem észlelhető audio kimeneti eszköz. Ellenőrizze, és próbálja újra</translation>
     </message>
 </context>
 <context>
@@ -495,7 +495,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>A beszéd szöveggé alakítása időtúllépés miatt megszakadt, próbálja újra</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
@@ -591,7 +591,7 @@ Az összes jegyzet törlődik</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>A beillesztett tartalom túl hosszú, és az alkalmazás lefagyását okozhatja. Nem lett beillesztve.</translation>
     </message>
 </context>
 <context>

@@ -33,7 +33,7 @@
         <location filename="../src/db/vnoteitemoper.cpp" line="217"/>
         <location filename="../src/db/vnoteitemoper.cpp" line="260"/>
         <source>Text</source>
-        <translation>テキスト&lt;br&gt;</translation>
+        <translation>テキスト</translation>
     </message>
     <message>
         <location filename="../src/db/vnoteitemoper.cpp" line="280"/>
@@ -495,7 +495,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>音声からテキストへの変換がタイムアウトしました。もう一度お試しください</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
@@ -591,7 +591,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>貼り付けた内容が長すぎるため、アプリがフリーズする可能性があります。貼り付けられませんでした。</translation>
     </message>
 </context>
 <context>

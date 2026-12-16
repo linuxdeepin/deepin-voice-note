@@ -89,14 +89,14 @@
         <location filename="../src/dialog/folderselectdialog.cpp" line="365"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="379"/>
         <source>Move %1 notes (%2, ...) to:</source>
-        <translation>སྤོ་བ%1གི་དབྱངས་རྟགས(%2, ...)ནས</translation>
+        <translation>ཟིན་དེབ་ %1 (%2, ...) སྤོ་བ།</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="366"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="369"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="377"/>
         <source>Move the note &quot;%1&quot; to:</source>
-        <translation>ཟིན་དེབ་%1 ་་་་་སྤོ་བ།</translation>
+        <translation>ཟིན་དེབ་ "%1" སྤོ་བ།</translation>
     </message>
 </context>
 <context>
@@ -276,17 +276,17 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
-        <translation type="unfinished"></translation>
+        <translation>བེད་སྤྱོད་སྔོན་ཉེར་སྤྱོད་ཚོང་ཁང་ནས་ 'UOS AI' སྒྲིག་འཛུགས་བྱེད་རོགས།</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>སྒྲ་འཇུག་སྒྲིག་ཆ་མ་རྙེད། ཞིབ་བཤེར་བྱས་ཏེ་བསྐྱར་ཚོད་བྱེད་རོགས།</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>སྒྲ་ཐོན་སྒྲིག་ཆ་མ་རྙེད། ཞིབ་བཤེར་བྱས་ཏེ་བསྐྱར་ཚོད་བྱེད་རོགས།</translation>
     </message>
 </context>
 <context>
@@ -495,7 +495,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>སྐད་སྒྲ་ནས་ཡིག་རྐྱང་དུ་བསྒྱུར་བར་དུས་ཚོད་བརྒལ་སོང་། བསྐྱར་ཚོད་བྱེད་རོགས།</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
@@ -591,7 +591,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>སྦྱར་ཟིན་པའི་ནང་དོན་རིང་དྲགས་པས་ཉེར་སྤྱོད་འཁྱགས་འགག་བྱུང་སྲིད། ད་དུང་སྦྱར་མ་བྱས།</translation>
     </message>
 </context>
 <context>
