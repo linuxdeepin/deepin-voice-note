@@ -276,17 +276,17 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
-        <translation type="unfinished"></translation>
+        <translation>يرجى تثبيت 'UOS AI' من متجر التطبيقات قبل الاستخدام</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يتم اكتشاف جهاز إدخال صوتي. يرجى التحقق والمحاولة مرة أخرى</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>لم يتم اكتشاف جهاز إخراج صوتي. يرجى التحقق والمحاولة مرة أخرى</translation>
     </message>
 </context>
 <context>
@@ -495,7 +495,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>انتهت مهلة تحويل الصوت إلى نص، يرجى المحاولة مرة أخرى</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
@@ -546,7 +546,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="127"/>
         <source>Are you sure you want to delete the selected %1 notes?</source>
-        <translation>هل أنت متأكد من رغبتك في حذف الملاحظة (الملاحظتين / الملاحظات) المحددة 1% ؟</translation>
+        <translation>هل أنت متأكد من رغبتك في حذف %1 من الملاحظات المحددة؟</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="129"/>
@@ -591,7 +591,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>المحتوى الملصق طويل جدًا وقد يتسبب في تجمد التطبيق. لم يتم لصقه.</translation>
     </message>
 </context>
 <context>

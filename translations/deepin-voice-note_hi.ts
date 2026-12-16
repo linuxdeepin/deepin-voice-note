@@ -276,17 +276,17 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
-        <translation type="unfinished"></translation>
+        <translation>उपयोग से पहले ऐप स्टोर से 'UOS AI' इंस्टॉल करें</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई ऑडियो इनपुट डिवाइस नहीं मिला। कृपया जाँच करें और फिर से प्रयास करें</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>कोई ऑडियो आउटपुट डिवाइस नहीं मिला। कृपया जाँच करें और फिर से प्रयास करें</translation>
     </message>
 </context>
 <context>
@@ -387,12 +387,12 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="968"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>पूर्ववत करें</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="969"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>पुनः करें</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
@@ -495,7 +495,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>वाणी से टेक्स्ट रूपांतरण का समय समाप्त हो गया, कृपया फिर से प्रयास करें</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
@@ -591,7 +591,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>चिपकाया गया कंटेंट बहुत लंबा है और इससे ऐप अटक सकता है। इसे नहीं चिपकाया गया है।</translation>
     </message>
 </context>
 <context>
@@ -620,7 +620,7 @@ All notes in it will be deleted</source>
     <message>
         <location filename="../src/common/jscontent.cpp" line="129"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>मुद्रलिपि</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="130"/>

@@ -14,12 +14,12 @@
     <message>
         <location filename="../src/main.cpp" line="111"/>
         <source>Voice Notes is a lightweight memo tool to make text notes and voice recordings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Glasovne bilješke lagan su alat za izradu tekstualnih bilješki i glasovnih snimaka.</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="604"/>
         <source>Recordings not saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Snimke nisu spremljene</translation>
     </message>
 </context>
 <context>
@@ -47,7 +47,7 @@
     <message>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="198"/>
         <source>%1 notes selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Odabrano bilješki: %1</translation>
     </message>
 </context>
 <context>
@@ -55,7 +55,7 @@
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="202"/>
         <source>Move Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Premjesti bilješke</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="229"/>
@@ -89,14 +89,14 @@
         <location filename="../src/dialog/folderselectdialog.cpp" line="365"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="379"/>
         <source>Move %1 notes (%2, ...) to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Premjesti %1 bilješki (%2, ...) u:</translation>
     </message>
     <message>
         <location filename="../src/dialog/folderselectdialog.cpp" line="366"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="369"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="377"/>
         <source>Move the note &quot;%1&quot; to:</source>
-        <translation type="unfinished"></translation>
+        <translation>Premjesti bilješku "%1" u:</translation>
     </message>
 </context>
 <context>
@@ -117,7 +117,7 @@
     <message>
         <location filename="../src/views/middleviewdelegate.cpp" line="427"/>
         <source>Sticky Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Prikvačene bilješke</translation>
     </message>
 </context>
 <context>
@@ -170,12 +170,12 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="289"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>Pogled</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="295"/>
         <source>Save as</source>
-        <translation type="unfinished"></translation>
+        <translation>Spremi kao</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="321"/>
@@ -211,7 +211,7 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="180"/>
         <source>Save as HTML</source>
-        <translation type="unfinished"></translation>
+        <translation>Spremi kao HTML</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="181"/>
@@ -225,7 +225,7 @@
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="344"/>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="346"/>
         <source>Save note</source>
-        <translation type="unfinished"></translation>
+        <translation>Spremi bilješku</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="225"/>
@@ -237,7 +237,7 @@
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="321"/>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="330"/>
         <source>Move</source>
-        <translation type="unfinished"></translation>
+        <translation>Premjesti</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="228"/>
@@ -263,12 +263,12 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1270"/>
         <source>Unstick</source>
-        <translation type="unfinished"></translation>
+        <translation>Otkvači</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1272"/>
         <source>Sticky on Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Prikvači na vrh</translation>
     </message>
 </context>
 <context>
@@ -276,17 +276,17 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
-        <translation type="unfinished"></translation>
+        <translation>Prije korištenja instalirajte 'UOS AI' iz trgovine aplikacija</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Nije otkriven ulazni audio uređaj. Provjerite i pokušajte ponovno</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Nije otkriven izlazni audio uređaj. Provjerite i pokušajte ponovno</translation>
     </message>
 </context>
 <context>
@@ -304,7 +304,7 @@
     <message>
         <location filename="../src/common/setting.cpp" line="26"/>
         <source>Internal</source>
-        <translation type="unfinished"></translation>
+        <translation>Interni</translation>
     </message>
     <message>
         <location filename="../src/common/setting.cpp" line="27"/>
@@ -357,7 +357,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="943"/>
         <source>Save note</source>
-        <translation type="unfinished"></translation>
+        <translation>Spremi bilješku</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="944"/>
@@ -387,12 +387,12 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="968"/>
         <source>Undo</source>
-        <translation type="unfinished"></translation>
+        <translation>Poništi</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="969"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>Ponovi</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
@@ -456,7 +456,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1958"/>
         <source>Privacy Policy</source>
-        <translation type="unfinished"></translation>
+        <translation>Pravila privatnosti</translation>
     </message>
 </context>
 <context>
@@ -472,12 +472,12 @@
     <message>
         <location filename="../src/common/utils.cpp" line="41"/>
         <source>1 min ago</source>
-        <translation type="unfinished"></translation>
+        <translation>Prije 1 min</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="43"/>
         <source>%1 mins ago</source>
-        <translation type="unfinished"></translation>
+        <translation>Prije %1 min</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="49"/>
@@ -490,17 +490,17 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="872"/>
         <source>The voice conversion failed due to the poor network connection, please have a check</source>
-        <translation type="unfinished"></translation>
+        <translation>Pretvorba glasa nije uspjela zbog loše mrežne veze, provjerite</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Pretvorba glasa u tekst je istekla, pokušajte ponovno</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
         <source>Voice to text conversion failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Pretvorba glasa u tekst nije uspjela</translation>
     </message>
 </context>
 <context>
@@ -546,7 +546,7 @@ Sve će bilješke biti izbrisane</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="127"/>
         <source>Are you sure you want to delete the selected %1 notes?</source>
-        <translation type="unfinished"></translation>
+        <translation>Jeste li sigurni da želite izbrisati odabranih %1 bilješki?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="129"/>
@@ -556,32 +556,32 @@ Sve će bilješke biti izbrisane</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="133"/>
         <source>Cannot convert this voice note, as notes over 20 minutes are not supported at present.</source>
-        <translation type="unfinished"></translation>
+        <translation>Nije moguće pretvoriti ovu glasovnu bilješku jer bilješke dulje od 20 minuta trenutno nisu podržane.</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="137"/>
         <source>Converting a voice note now. Do you want to stop it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Glasovna bilješka se upravo pretvara. Želite li zaustaviti pretvorbu?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="140"/>
         <source>The low input volume may result in bad recordings. Do you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Nizak ulazni volumen može rezultirati lošim snimkama. Želite li nastaviti?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="143"/>
         <source>The clipped recordings and converted text will not be pasted. Do you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Izrezane snimke i pretvoreni tekst neće se moći zalijepiti. Želite li nastaviti?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="146"/>
         <source>Save failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Spremanje nije uspjelo</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="150"/>
         <source>You do not have permission to save files there</source>
-        <translation type="unfinished"></translation>
+        <translation>Nemate dopuštenje za spremanje datoteka na tom mjestu</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="154"/>
@@ -591,7 +591,7 @@ Sve će bilješke biti izbrisane</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zalijepljeni sadržaj je predugačak i može uzrokovati zamrzavanje aplikacije. Nije zalijepljen.</translation>
     </message>
 </context>
 <context>
@@ -620,62 +620,62 @@ Sve će bilješke biti izbrisane</translation>
     <message>
         <location filename="../src/common/jscontent.cpp" line="129"/>
         <source>Font</source>
-        <translation type="unfinished"></translation>
+        <translation>Font</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="130"/>
         <source>Font size</source>
-        <translation type="unfinished"></translation>
+        <translation>Veličina fonta</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="131"/>
         <source>Font color</source>
-        <translation type="unfinished"></translation>
+        <translation>Boja pisma</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="132"/>
         <source>Text highlight color</source>
-        <translation type="unfinished"></translation>
+        <translation>Boja isticanja teksta</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="133"/>
         <source>Bold</source>
-        <translation type="unfinished"></translation>
+        <translation>Podebljano</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="134"/>
         <source>Italic</source>
-        <translation type="unfinished"></translation>
+        <translation>Iskošeno</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="135"/>
         <source>Underline</source>
-        <translation type="unfinished"></translation>
+        <translation>Podcrtano</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="136"/>
         <source>Strikethrough</source>
-        <translation type="unfinished"></translation>
+        <translation>Precrtano</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="137"/>
         <source>Bullets</source>
-        <translation type="unfinished"></translation>
+        <translation>Grafičke oznake</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="138"/>
         <source>Numbering</source>
-        <translation type="unfinished"></translation>
+        <translation>Numeriranje</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="139"/>
         <source>More colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Više boja</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="140"/>
         <source>Recent</source>
-        <translation type="unfinished"></translation>
+        <translation>Nedavno</translation>
     </message>
 </context>
 </TS>
