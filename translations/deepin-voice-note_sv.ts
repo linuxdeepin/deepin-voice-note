@@ -17,7 +17,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="604"/>
         <source>Recordings not saved</source>
-        <translation>Inspelningar sparas inte</translation>
+        <translation>Inspelningarna har inte sparats</translation>
     </message>
 </context>
 <context>
@@ -278,12 +278,12 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="222"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation>Ingen ljudingång hittades. Kontrollera ljudenheten och försök igen</translation>
+        <translation>Ingen ljudingångsenhet hittades. Kontrollera ljudenheten och försök igen</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="224"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation>Ingen ljudutgång hittades. Kontrollera ljudenheten och försök igen</translation>
+        <translation>Ingen ljudutgångsenhet hittades. Kontrollera ljudenheten och försök igen</translation>
     </message>
 </context>
 <context>
@@ -461,7 +461,7 @@
     <message>
         <location filename="../src/importolddata/upgradeview.cpp" line="35"/>
         <source>Importing notes from the old version, please wait...</source>
-        <translation>Importerar anteckningar från den gamla versionen, vänta...</translation>
+        <translation>Importerar anteckningar från den gamla versionen, vänta…</translation>
     </message>
 </context>
 <context>
@@ -469,12 +469,12 @@
     <message>
         <location filename="../src/common/utils.cpp" line="41"/>
         <source>1 min ago</source>
-        <translation>1 min sedan</translation>
+        <translation>För 1 min sedan</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="43"/>
         <source>%1 mins ago</source>
-        <translation>%1 minuter sedan</translation>
+        <translation>För %1 minuter sedan</translation>
     </message>
     <message>
         <location filename="../src/common/utils.cpp" line="49"/>
@@ -558,7 +558,7 @@ Alla anteckningar i den kommer att raderas</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="140"/>
         <source>The low input volume may result in bad recordings. Do you want to continue?</source>
-        <translation>Den låga inspelningsvolymen kan ge dåliga inspelningar. Vill du fortsätta?</translation>
+        <translation>Den låga ljudnivån kan försämra inspelningarna. Vill du fortsätta?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="143"/>
@@ -612,7 +612,7 @@ Alla anteckningar i den kommer att raderas</translation>
     <message>
         <location filename="../src/common/jscontent.cpp" line="126"/>
         <source>Font</source>
-        <translation>Typsnitt</translation>
+        <translation>Teckensnitt</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="127"/>
@@ -632,7 +632,7 @@ Alla anteckningar i den kommer att raderas</translation>
     <message>
         <location filename="../src/common/jscontent.cpp" line="130"/>
         <source>Bold</source>
-        <translation>Fet</translation>
+        <translation>Fetstil</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="131"/>
