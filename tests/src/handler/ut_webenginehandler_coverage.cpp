@@ -128,10 +128,10 @@ TEST(WebEngineHandlerCoverageUT, ConstructorLambda_RecoderStateChange)
     ASSERT_EQ(spy.count(), 1);
     EXPECT_TRUE(spy.takeFirst().at(0).toBool());
 
-    // Paused -> enable=true
+    // Paused -> enable=false (commit 078559b7: only Idle enables, was != Recording)
     emit VoiceRecoderHandler::instance()->recoderStateChange(VoiceRecoderHandler::Paused);
     ASSERT_EQ(spy.count(), 1);
-    EXPECT_TRUE(spy.takeFirst().at(0).toBool());
+    EXPECT_FALSE(spy.takeFirst().at(0).toBool());
 }
 
 // ===========================================================================
