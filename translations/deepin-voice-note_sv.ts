@@ -93,7 +93,7 @@
         <location filename="../src/dialog/folderselectdialog.cpp" line="369"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="377"/>
         <source>Move the note &quot;%1&quot; to:</source>
-        <translation>Flytta anteckningen &quot;%1&quot; till:</translation>
+        <translation>Flytta anteckningen ”%1” till:</translation>
     </message>
 </context>
 <context>
@@ -349,7 +349,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="938"/>
         <source>Record voice</source>
-        <translation>Spela in</translation>
+        <translation>Spela in röst</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="939"/>
@@ -487,7 +487,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="872"/>
         <source>The voice conversion failed due to the poor network connection, please have a check</source>
-        <translation>Talomvandlingen misslyckades på grund av en dålig nätverksanslutning. Kontrollera anslutningen och försök igen</translation>
+        <translation>Tal-till-text-konverteringen misslyckades på grund av problem med nätverksanslutningen. Kontrollera anslutningen</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
