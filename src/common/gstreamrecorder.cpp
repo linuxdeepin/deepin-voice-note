@@ -1,5 +1,5 @@
 // Copyright (C) 2019-2026 ~ 2019 UnionTech Software Technology Co.,Ltd.
-// SPDX-FileCopyrightText: 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2023-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -57,6 +57,8 @@ bool GstreamRecorder::createPipe()
     GstElement *audioSrc = nullptr; //声音采集设备
     GstElement *audioResample = nullptr; //重采样
     GstElement *audioConvert = nullptr; //格式转换
+    GstElement *audioMonoFilter = nullptr;
+    GstElement *audioUpConvert = nullptr;
     GstElement *audioQueue = nullptr; //数据缓存
     GstElement *audioEncoder = nullptr; //编码器
     GstElement *audioOutput = nullptr; //输出文件
@@ -97,6 +99,23 @@ bool GstreamRecorder::createPipe()
             qCritical() << "audioConvert make error";
             break;
         }
+        audioMonoFilter = gst_element_factory_make("capsfilter", "audioMonoFilter");
+        if (audioMonoFilter == nullptr) {
+            qCritical() << "audioMonoFilter make error";
+            break;
+        }
+        GstCaps *monoCaps = gst_caps_from_string("audio/x-raw,channels=1");
+        if (monoCaps == nullptr) {
+            qCritical() << "audioMonoFilter caps make error";
+            break;
+        }
+        g_object_set(reinterpret_cast<gpointer *>(audioMonoFilter), "caps", monoCaps, nullptr);
+        gst_caps_unref(monoCaps);
+        audioUpConvert = gst_element_factory_make("audioconvert", "audioUpConvert");
+        if (audioUpConvert == nullptr) {
+            qCritical() << "audioUpConvert make error";
+            break;
+        }
         audioQueue = gst_element_factory_make("queue", "audioqueue");
         if (audioQueue == nullptr) {
             qCritical() << "audioQueue make error";
@@ -131,11 +150,11 @@ bool GstreamRecorder::createPipe()
 
         gst_bin_add_many(reinterpret_cast<GstBin *>(m_pipeline), audioSrc,
                          /*audiowebrtcdsp,audiowebrtcechoprobe,*/
-                         audioResample, audioConvert, audioQueue,
+                         audioResample, audioConvert, audioMonoFilter, audioUpConvert, audioQueue,
                          audioEncoder, audioOutput, nullptr);
         if (!gst_element_link_many(audioSrc,
                                    /*audiowebrtcdsp,audiowebrtcechoprobe,*/
-                                   audioResample, audioConvert,
+                                   audioResample, audioConvert, audioMonoFilter, audioUpConvert,
                                    audioQueue, audioEncoder,
                                    audioOutput, nullptr)) {
             objectUnref(m_pipeline);
@@ -149,6 +168,8 @@ bool GstreamRecorder::createPipe()
         objectUnref(audioSrc);
         objectUnref(audioResample);
         objectUnref(audioConvert);
+        objectUnref(audioMonoFilter);
+        objectUnref(audioUpConvert);
         objectUnref(audioQueue);
         objectUnref(audioEncoder);
         objectUnref(audioOutput);
