@@ -487,7 +487,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="872"/>
         <source>The voice conversion failed due to the poor network connection, please have a check</source>
-        <translation>Tal-till-text-konverteringen misslyckades på grund av problem med nätverksanslutningen. Kontrollera anslutningen</translation>
+        <translation>Det gick inte att omvandla talet till text på grund av en dålig nätverksanslutning. Kontrollera anslutningen.</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
