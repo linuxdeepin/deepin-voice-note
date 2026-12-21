@@ -3,14 +3,14 @@
     <name>AppMain</name>
     <message>
         <location filename="../src/common/vlcpalyer.cpp" line="43"/>
-        <location filename="../src/main.cpp" line="86"/>
-        <location filename="../src/main.cpp" line="87"/>
+        <location filename="../src/main.cpp" line="109"/>
+        <location filename="../src/main.cpp" line="110"/>
         <location filename="../src/views/vnotemainwindow.cpp" line="603"/>
         <source>Voice Notes</source>
         <translation>Notas de Voz</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="88"/>
+        <location filename="../src/main.cpp" line="111"/>
         <source>Voice Notes is a lightweight memo tool to make text notes and voice recordings.</source>
         <translation>Notas de Voz é uma ferramenta para anotações, para criar notas de texto e gravações de voz.</translation>
     </message>
@@ -28,12 +28,13 @@
         <translation>Bloco de notas</translation>
     </message>
     <message>
-        <location filename="../src/db/vnoteitemoper.cpp" line="213"/>
+        <location filename="../src/db/vnoteitemoper.cpp" line="217"/>
+        <location filename="../src/db/vnoteitemoper.cpp" line="260"/>
         <source>Text</source>
         <translation>Texto</translation>
     </message>
     <message>
-        <location filename="../src/db/vnoteitemoper.cpp" line="228"/>
+        <location filename="../src/db/vnoteitemoper.cpp" line="280"/>
         <location filename="../src/importolddata/olddbvisistors.cpp" line="139"/>
         <source>Voice</source>
         <translation>Voz</translation>
@@ -72,7 +73,7 @@
     <message>
         <location filename="../src/views/homepage.cpp" line="32"/>
         <source>Create Notebook</source>
-        <translation>Criar bloco de notas</translation>
+        <translation>Criar Bloco de Notas</translation>
     </message>
     <message>
         <location filename="../src/views/homepage.cpp" line="44"/>
@@ -104,7 +105,7 @@
         <translation>Salvar</translation>
     </message>
     <message>
-        <location filename="../src/views/middleview.cpp" line="1045"/>
+        <location filename="../src/views/middleview.cpp" line="1046"/>
         <source>No search results</source>
         <translation>Nenhum resultado encontrado</translation>
     </message>
@@ -112,9 +113,9 @@
 <context>
     <name>MiddleViewDelegate</name>
     <message>
-        <location filename="../src/views/middleviewdelegate.cpp" line="438"/>
+        <location filename="../src/views/middleviewdelegate.cpp" line="427"/>
         <source>Sticky Notes</source>
-        <translation>Notas rápidas</translation>
+        <translation>Notas Adesivas</translation>
     </message>
 </context>
 <context>
@@ -258,12 +259,12 @@
         <translation>Nova nota</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1262"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1270"/>
         <source>Unstick</source>
         <translation>Descolar</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1264"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1272"/>
         <source>Sticky on Top</source>
         <translation>Fixar no topo</translation>
     </message>
@@ -271,17 +272,17 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="220"/>
+        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
         <translation>Instale o ‘UOS AI’ na Loja de Aplicativos antes de usar</translation>
     </message>
     <message>
-        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="222"/>
+        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
         <translation>Nenhum dispositivo de entrada de áudio detectado. Verifique e tente novamente</translation>
     </message>
     <message>
-        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="224"/>
+        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
         <translation>Nenhum dispositivo de saída de áudio detectado. Verifique e tente novamente</translation>
     </message>
@@ -312,97 +313,97 @@
 <context>
     <name>Shortcuts</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="910"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="914"/>
         <source>New notebook</source>
         <translation>Novo bloco de notas</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="911"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="915"/>
         <source>Rename notebook</source>
         <translation>Renomear bloco de notas</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="912"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="916"/>
         <source>Delete notebook</source>
         <translation>Excluir bloco de notas</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="934"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="938"/>
         <source>New note</source>
         <translation>Nova nota</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="935"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="939"/>
         <source>Rename note</source>
         <translation>Renomear nota</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="936"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="940"/>
         <source>Delete note</source>
         <translation>Excluir nota</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="937"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="941"/>
         <source>Play/Pause</source>
         <translation>Reproduzir / Pausar</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="938"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="942"/>
         <source>Record voice</source>
         <translation>Gravar voz</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="939"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="943"/>
         <source>Save note</source>
         <translation>Salvar nota</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="940"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="944"/>
         <source>Save recordings</source>
         <translation>Salvar gravações</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="960"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="964"/>
         <source>Select all</source>
         <translation>Selecionar tudo</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="961"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="965"/>
         <source>Copy</source>
         <translation>Copiar</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="962"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="966"/>
         <source>Cut</source>
         <translation>Recortar</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="963"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="967"/>
         <source>Paste</source>
         <translation>Colar</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="964"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="968"/>
         <source>Undo</source>
         <translation>Desfazer</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="965"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="969"/>
         <source>Redo</source>
         <translation>Refazer</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="966"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
         <source>Delete</source>
         <translation>Excluir</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="989"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="993"/>
         <source>Help</source>
         <translation>Ajuda</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="990"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="994"/>
         <source>Display shortcuts</source>
         <translation>Exibir atalhos</translation>
     </message>
@@ -410,22 +411,22 @@
 <context>
     <name>ShortcutsGroups</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="916"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="920"/>
         <source>Notebooks</source>
         <translation>Blocos de notas</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="944"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="948"/>
         <source>Notes</source>
         <translation>Notas</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="974"/>
         <source>Edit</source>
         <translation>Editar</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="994"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="998"/>
         <source>Settings</source>
         <translation>Configurações</translation>
     </message>
@@ -446,12 +447,12 @@
         <translation>Pesquisar</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1948"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1957"/>
         <source>Settings</source>
         <translation>Configurações</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1949"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1958"/>
         <source>Privacy Policy</source>
         <translation>Política de Privacidade</translation>
     </message>
@@ -491,6 +492,11 @@
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
+        <source>Voice to text conversion timed out, please try again</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
         <source>Voice to text conversion failed</source>
         <translation>Falha na conversão de voz para texto</translation>
     </message>
@@ -500,7 +506,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="451"/>
         <source>Create Notebook</source>
-        <translation>Criar bloco de notas</translation>
+        <translation>Criar Bloco de Notas</translation>
     </message>
 </context>
 <context>
@@ -580,16 +586,21 @@ Todas as notas nele contidas serão excluídas</translation>
         <source>The voice note has been deleted</source>
         <translation>A nota de voz foi excluída</translation>
     </message>
+    <message>
+        <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
+        <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
+        <translation>O conteúdo copiado é muito longo e pode fazer o aplicativo travar. Por isso, não foi colado.</translation>
+    </message>
 </context>
 <context>
     <name>VNoteRecordBar</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1757"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1765"/>
         <source>Your audio recording device does not work.</source>
         <translation>O dispositivo de gravação de áudio não funciona.</translation>
     </message>
     <message>
-        <location filename="../src/views/vnoterecordbar.cpp" line="242"/>
+        <location filename="../src/views/vnoterecordbar.cpp" line="241"/>
         <source>No recording device detected</source>
         <translation>Nenhum dispositivo de gravação detectado</translation>
     </message>
@@ -597,7 +608,7 @@ Todas as notas nele contidas serão excluídas</translation>
 <context>
     <name>VoiceNoteItem</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1698"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1706"/>
         <source>Converting voice to text</source>
         <translation>Convertendo a voz para texto</translation>
     </message>
@@ -605,62 +616,62 @@ Todas as notas nele contidas serão excluídas</translation>
 <context>
     <name>web</name>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="126"/>
+        <location filename="../src/common/jscontent.cpp" line="129"/>
         <source>Font</source>
         <translation>Fonte</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="127"/>
+        <location filename="../src/common/jscontent.cpp" line="130"/>
         <source>Font size</source>
         <translation>Tamanho da fonte</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="128"/>
+        <location filename="../src/common/jscontent.cpp" line="131"/>
         <source>Font color</source>
         <translation>Cor da fonte</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="129"/>
+        <location filename="../src/common/jscontent.cpp" line="132"/>
         <source>Text highlight color</source>
         <translation>Cor de destaque do texto</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="130"/>
+        <location filename="../src/common/jscontent.cpp" line="133"/>
         <source>Bold</source>
         <translation>Negrito</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="131"/>
+        <location filename="../src/common/jscontent.cpp" line="134"/>
         <source>Italic</source>
         <translation>Itálico</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="132"/>
+        <location filename="../src/common/jscontent.cpp" line="135"/>
         <source>Underline</source>
         <translation>Sublinhado</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="133"/>
+        <location filename="../src/common/jscontent.cpp" line="136"/>
         <source>Strikethrough</source>
         <translation>Tachado</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="134"/>
+        <location filename="../src/common/jscontent.cpp" line="137"/>
         <source>Bullets</source>
         <translation>Marcadores</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="135"/>
+        <location filename="../src/common/jscontent.cpp" line="138"/>
         <source>Numbering</source>
         <translation>Numeração</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="136"/>
+        <location filename="../src/common/jscontent.cpp" line="139"/>
         <source>More colors</source>
         <translation>Mais cores</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="137"/>
+        <location filename="../src/common/jscontent.cpp" line="140"/>
         <source>Recent</source>
         <translation>Recente</translation>
     </message>
