@@ -493,7 +493,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation type="unfinished"/>
+        <translation>Upłynął czas oczekiwania konwersji głosu na tekst, spróbuj ponownie</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
