@@ -1,18 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="bo">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="bo">
 <context>
     <name>AppMain</name>
     <message>
         <location filename="../src/common/vlcpalyer.cpp" line="43"/>
-        <location filename="../src/main.cpp" line="86"/>
-        <location filename="../src/main.cpp" line="87"/>
+        <location filename="../src/main.cpp" line="109"/>
+        <location filename="../src/main.cpp" line="110"/>
         <location filename="../src/views/vnotemainwindow.cpp" line="603"/>
         <source>Voice Notes</source>
         <translation>སྒྲའི་ཟིན་དེབ།</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="88"/>
+        <location filename="../src/main.cpp" line="111"/>
         <source>Voice Notes is a lightweight memo tool to make text notes and voice recordings.</source>
         <translation>སྒྲའི་ཟིན་དེབ་ནི་ཡི་གེའི་ཟིན་ཐོ་དང་སྒྲ་ཕབ་ཟིན་ཐོ་མཁོ་འདོན་བྱེད་པའི་ཐོ་འགོད་ཡོ་བྱད་ཆུང་གྲས་ཤིག་རེད།</translation>
     </message>
@@ -30,12 +28,13 @@
         <translation>ཟིན་དེབ།</translation>
     </message>
     <message>
-        <location filename="../src/db/vnoteitemoper.cpp" line="213"/>
+        <location filename="../src/db/vnoteitemoper.cpp" line="217"/>
+        <location filename="../src/db/vnoteitemoper.cpp" line="260"/>
         <source>Text</source>
         <translation>ཡིག་ཆ། </translation>
     </message>
     <message>
-        <location filename="../src/db/vnoteitemoper.cpp" line="228"/>
+        <location filename="../src/db/vnoteitemoper.cpp" line="280"/>
         <location filename="../src/importolddata/olddbvisistors.cpp" line="139"/>
         <source>Voice</source>
         <translation>སྒྲ།</translation>
@@ -106,7 +105,7 @@
         <translation>ཉར་བ།</translation>
     </message>
     <message>
-        <location filename="../src/views/middleview.cpp" line="1045"/>
+        <location filename="../src/views/middleview.cpp" line="1046"/>
         <source>No search results</source>
         <translation>འཚོལ་ཞིབ་བྱས་འབྲས་མེད།</translation>
     </message>
@@ -114,7 +113,7 @@
 <context>
     <name>MiddleViewDelegate</name>
     <message>
-        <location filename="../src/views/middleviewdelegate.cpp" line="438"/>
+        <location filename="../src/views/middleviewdelegate.cpp" line="427"/>
         <source>Sticky Notes</source>
         <translation>སྟེང་དུ་བཞག་ཟིན།</translation>
     </message>
@@ -260,12 +259,12 @@
         <translation>འབྲི་དེབ་གསར་བཟོ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1262"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1270"/>
         <source>Unstick</source>
         <translation>སྟེང་དུ་མི་འཇོག </translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1264"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1272"/>
         <source>Sticky on Top</source>
         <translation>སྟེང་དུ་འཇོག </translation>
     </message>
@@ -273,19 +272,19 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="220"/>
+        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
-        <translation type="unfinished"></translation>
+        <translation>གཞི་རྒྱུན་གྱི &apos;UOS AI&apos; འཕྲོད་ལྟར་གནང་བའི་སྐད་རིག་གི་མེ་ཤོག་རིགས་སྤེ་ལོན་པར་བྱ་རོགས།</translation>
     </message>
     <message>
-        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="222"/>
+        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>ཨུ་ཤོག་གི་དོ་དོ་དུས་མི་ལྟ་བུ་འདུག་པ་མེད། ཁོ་ནས་ཉི་མོ་དང་ལེགས་པར་བྱ་རོགས།</translation>
     </message>
     <message>
-        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="224"/>
+        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation type="unfinished"></translation>
+        <translation>ཨུ་ཤོག་གི་ཉི་མོ་མི་ལྟ་བུ་འདུག་པ་མེད། ཁོ་ནས་ཉི་མོ་དང་ལེགས་པར་བྱ་རོགས།</translation>
     </message>
 </context>
 <context>
@@ -314,97 +313,97 @@
 <context>
     <name>Shortcuts</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="910"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="914"/>
         <source>New notebook</source>
         <translation>ཟིན་ཐོ་གསར་སྐྲུན།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="911"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="915"/>
         <source>Rename notebook</source>
         <translation>ཟིན་དེབ་ཀྱི་མིང་བསྐྱར་དུ་བཏགས་པ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="912"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="916"/>
         <source>Delete notebook</source>
         <translation>ཟིན་ཐོ་སུབ་པ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="934"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="938"/>
         <source>New note</source>
         <translation>འབྲི་དེབ་གསར་སྐྲུན།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="935"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="939"/>
         <source>Rename note</source>
         <translation>ཟིན་ཐོའི་མིང་བསྐྱར་དུ་བཏགས་པ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="936"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="940"/>
         <source>Delete note</source>
         <translation>ཟིན་ཐོ་སུབ་པ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="937"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="941"/>
         <source>Play/Pause</source>
         <translation>གཏོང་བ།/སྐབས་སྡོད</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="938"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="942"/>
         <source>Record voice</source>
         <translation>སྒྲ་འཇུག</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="939"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="943"/>
         <source>Save note</source>
         <translation>ཟིན་བྲིས་ཉར་ཚགས།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="940"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="944"/>
         <source>Save recordings</source>
         <translation>སྒྲ་ཉར་བ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="960"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="964"/>
         <source>Select all</source>
         <translation>ཡོངས་འདེམས།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="961"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="965"/>
         <source>Copy</source>
         <translation>པར་སློག</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="962"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="966"/>
         <source>Cut</source>
         <translation>དྲས་གཏུབ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="963"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="967"/>
         <source>Paste</source>
         <translation>སྦྱར་བ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="964"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="968"/>
         <source>Undo</source>
         <translation>ཕྱིར་འཐེན།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="965"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="969"/>
         <source>Redo</source>
         <translation>བསྐྱར་བཟོ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="966"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
         <source>Delete</source>
         <translation>སུབ་པ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="989"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="993"/>
         <source>Help</source>
         <translation>རོགས་རམ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="990"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="994"/>
         <source>Display shortcuts</source>
         <translation>མྱུར་མཐེབ་མངོན་པ།</translation>
     </message>
@@ -412,22 +411,22 @@
 <context>
     <name>ShortcutsGroups</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="916"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="920"/>
         <source>Notebooks</source>
         <translation>ཟིན་བྲིས་དེབ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="944"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="948"/>
         <source>Notes</source>
         <translation>འབྲི་དེབ།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="974"/>
         <source>Edit</source>
         <translation>རྩོམ་སྒྲིག</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="994"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="998"/>
         <source>Settings</source>
         <translation>སྒྲིག་འགོད།</translation>
     </message>
@@ -448,12 +447,12 @@
         <translation>འཚོལ་ཞིབ། </translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1948"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1957"/>
         <source>Settings</source>
         <translation>སྒྲིག་འགོད།</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1949"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1958"/>
         <source>Privacy Policy</source>
         <translation>གསང་དོན་སྲིད་ཇུས།</translation>
     </message>
@@ -493,6 +492,11 @@
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
+        <source>Voice to text conversion timed out, please try again</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
         <source>Voice to text conversion failed</source>
         <translation>སྒྲ་ཡི་གེར་སྒྱུར་མི་ཐུབ།</translation>
     </message>
@@ -582,16 +586,21 @@ All notes in it will be deleted</source>
         <source>The voice note has been deleted</source>
         <translation>སྒྲའི་ཟིན་ཐོ་འདི་སུབ་ཚར།</translation>
     </message>
+    <message>
+        <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
+        <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>VNoteRecordBar</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1757"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1765"/>
         <source>Your audio recording device does not work.</source>
         <translation>ཁྱེད་ཀྱི་སྒྲ་འཇུག་སྒིག་ཆས་སྐྱོན་ཡོད་པས། སྒྲ་འཇུག་ཐབས་མེད། </translation>
     </message>
     <message>
-        <location filename="../src/views/vnoterecordbar.cpp" line="242"/>
+        <location filename="../src/views/vnoterecordbar.cpp" line="241"/>
         <source>No recording device detected</source>
         <translation>སྒྲ་འཇུག་སྒྲིག་ཆས་བཤེར་འཇལ་མི་ཐུབ།</translation>
     </message>
@@ -599,7 +608,7 @@ All notes in it will be deleted</source>
 <context>
     <name>VoiceNoteItem</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1698"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1706"/>
         <source>Converting voice to text</source>
         <translation>ཡི་གེར་སྒྱུར་བཞིན་ཡོད།</translation>
     </message>
@@ -607,62 +616,62 @@ All notes in it will be deleted</source>
 <context>
     <name>web</name>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="126"/>
+        <location filename="../src/common/jscontent.cpp" line="129"/>
         <source>Font</source>
         <translation>ཡིག་གཟུགས།</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="127"/>
+        <location filename="../src/common/jscontent.cpp" line="130"/>
         <source>Font size</source>
         <translation>ཡིག་གཟུགས་ཆེ་ཆུང་།</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="128"/>
+        <location filename="../src/common/jscontent.cpp" line="131"/>
         <source>Font color</source>
         <translation>ཡི་གེའི་ཚོས་གཞི།</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="129"/>
+        <location filename="../src/common/jscontent.cpp" line="132"/>
         <source>Text highlight color</source>
         <translation>རྒྱབ་ལྗོངས་ཚོས་གཞི།</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="130"/>
+        <location filename="../src/common/jscontent.cpp" line="133"/>
         <source>Bold</source>
         <translation>སྦོམ་དུ་གཏོང་བ།</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="131"/>
+        <location filename="../src/common/jscontent.cpp" line="134"/>
         <source>Italic</source>
         <translation>གསེག་པ།</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="132"/>
+        <location filename="../src/common/jscontent.cpp" line="135"/>
         <source>Underline</source>
         <translation>འོག་ཐིག</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="133"/>
+        <location filename="../src/common/jscontent.cpp" line="136"/>
         <source>Strikethrough</source>
         <translation>བསུབ་ཐིག</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="134"/>
+        <location filename="../src/common/jscontent.cpp" line="137"/>
         <source>Bullets</source>
         <translation>གོ་རིམ་མེད་པའི་རེའུ་མིག</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="135"/>
+        <location filename="../src/common/jscontent.cpp" line="138"/>
         <source>Numbering</source>
         <translation>གོ་རིམ་ལྡན་པའི་རེའུ་མིག</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="136"/>
+        <location filename="../src/common/jscontent.cpp" line="139"/>
         <source>More colors</source>
         <translation>དེ་བས་མང་བའི་ཚོས་གཞི།</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="137"/>
+        <location filename="../src/common/jscontent.cpp" line="140"/>
         <source>Recent</source>
         <translation>ཉེ་དུས་བེད་སྤྱོད་བྱས་པ།</translation>
     </message>
