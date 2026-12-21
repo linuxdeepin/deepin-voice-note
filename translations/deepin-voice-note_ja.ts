@@ -3,14 +3,14 @@
     <name>AppMain</name>
     <message>
         <location filename="../src/common/vlcpalyer.cpp" line="43"/>
-        <location filename="../src/main.cpp" line="86"/>
-        <location filename="../src/main.cpp" line="87"/>
+        <location filename="../src/main.cpp" line="109"/>
+        <location filename="../src/main.cpp" line="110"/>
         <location filename="../src/views/vnotemainwindow.cpp" line="603"/>
         <source>Voice Notes</source>
         <translation>ボイスノート</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="88"/>
+        <location filename="../src/main.cpp" line="111"/>
         <source>Voice Notes is a lightweight memo tool to make text notes and voice recordings.</source>
         <translation>ボイスノートは、テキストノートと音声録音ができる軽量なメモツールです。</translation>
     </message>
@@ -28,12 +28,13 @@
         <translation>ノートブック</translation>
     </message>
     <message>
-        <location filename="../src/db/vnoteitemoper.cpp" line="213"/>
+        <location filename="../src/db/vnoteitemoper.cpp" line="217"/>
+        <location filename="../src/db/vnoteitemoper.cpp" line="260"/>
         <source>Text</source>
         <translation>テキスト&lt;br&gt;</translation>
     </message>
     <message>
-        <location filename="../src/db/vnoteitemoper.cpp" line="228"/>
+        <location filename="../src/db/vnoteitemoper.cpp" line="280"/>
         <location filename="../src/importolddata/olddbvisistors.cpp" line="139"/>
         <source>Voice</source>
         <translation>音声</translation>
@@ -104,7 +105,7 @@
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../src/views/middleview.cpp" line="1045"/>
+        <location filename="../src/views/middleview.cpp" line="1046"/>
         <source>No search results</source>
         <translation>検索結果はありません</translation>
     </message>
@@ -112,7 +113,7 @@
 <context>
     <name>MiddleViewDelegate</name>
     <message>
-        <location filename="../src/views/middleviewdelegate.cpp" line="438"/>
+        <location filename="../src/views/middleviewdelegate.cpp" line="427"/>
         <source>Sticky Notes</source>
         <translation>固定したノート</translation>
     </message>
@@ -258,12 +259,12 @@
         <translation>新しいノート</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1262"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1270"/>
         <source>Unstick</source>
         <translation>固定解除</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1264"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1272"/>
         <source>Sticky on Top</source>
         <translation>上部に固定</translation>
     </message>
@@ -271,17 +272,17 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="220"/>
+        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
         <translation>この機能を利用するには、&quot;UOS AI&quot;をアプリストアからインストールしてください。</translation>
     </message>
     <message>
-        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="222"/>
+        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
         <translation>オーディオ入力デバイスが見つかりません。確認してもう一度お試しください。</translation>
     </message>
     <message>
-        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="224"/>
+        <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
         <translation>オーディオ出力デバイスが見つかりません。確認してもう一度お試しください。</translation>
     </message>
@@ -312,97 +313,97 @@
 <context>
     <name>Shortcuts</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="910"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="914"/>
         <source>New notebook</source>
         <translation>新しいノートブック</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="911"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="915"/>
         <source>Rename notebook</source>
         <translation>ノートブックの名前を変更</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="912"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="916"/>
         <source>Delete notebook</source>
         <translation>ノートブックを削除</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="934"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="938"/>
         <source>New note</source>
         <translation>新しいノート</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="935"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="939"/>
         <source>Rename note</source>
         <translation>ノートの名前を変更</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="936"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="940"/>
         <source>Delete note</source>
         <translation>ノートを削除</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="937"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="941"/>
         <source>Play/Pause</source>
         <translation>再生/一時停止</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="938"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="942"/>
         <source>Record voice</source>
         <translation>音声を録音</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="939"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="943"/>
         <source>Save note</source>
         <translation>ノートを保存</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="940"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="944"/>
         <source>Save recordings</source>
         <translation>録音を保存</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="960"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="964"/>
         <source>Select all</source>
         <translation>すべて選択</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="961"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="965"/>
         <source>Copy</source>
         <translation>コピー</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="962"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="966"/>
         <source>Cut</source>
         <translation>切り取り</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="963"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="967"/>
         <source>Paste</source>
         <translation>貼り付け</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="964"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="968"/>
         <source>Undo</source>
         <translation>元に戻す</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="965"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="969"/>
         <source>Redo</source>
         <translation>やり直す</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="966"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
         <source>Delete</source>
         <translation>削除</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="989"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="993"/>
         <source>Help</source>
         <translation>ヘルプ</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="990"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="994"/>
         <source>Display shortcuts</source>
         <translation>ショートカットを表示</translation>
     </message>
@@ -410,22 +411,22 @@
 <context>
     <name>ShortcutsGroups</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="916"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="920"/>
         <source>Notebooks</source>
         <translation>ノートブック</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="944"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="948"/>
         <source>Notes</source>
         <translation>ノート</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="970"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="974"/>
         <source>Edit</source>
         <translation>編集</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="994"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="998"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
@@ -446,12 +447,12 @@
         <translation>検索</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1948"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1957"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1949"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1958"/>
         <source>Privacy Policy</source>
         <translation>プライバシーポリシー</translation>
     </message>
@@ -491,6 +492,11 @@
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
+        <source>Voice to text conversion timed out, please try again</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
         <source>Voice to text conversion failed</source>
         <translation>音声文字変換に失敗しました</translation>
     </message>
@@ -580,16 +586,21 @@ All notes in it will be deleted</source>
         <source>The voice note has been deleted</source>
         <translation>ボイスノートが削除されました</translation>
     </message>
+    <message>
+        <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
+        <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>VNoteRecordBar</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1757"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1765"/>
         <source>Your audio recording device does not work.</source>
         <translation>録音デバイスが動作していません。</translation>
     </message>
     <message>
-        <location filename="../src/views/vnoterecordbar.cpp" line="242"/>
+        <location filename="../src/views/vnoterecordbar.cpp" line="241"/>
         <source>No recording device detected</source>
         <translation>録音デバイスが検出されませんでした</translation>
     </message>
@@ -597,7 +608,7 @@ All notes in it will be deleted</source>
 <context>
     <name>VoiceNoteItem</name>
     <message>
-        <location filename="../src/views/vnotemainwindow.cpp" line="1698"/>
+        <location filename="../src/views/vnotemainwindow.cpp" line="1706"/>
         <source>Converting voice to text</source>
         <translation>音声からテキストに変換しています</translation>
     </message>
@@ -605,62 +616,62 @@ All notes in it will be deleted</source>
 <context>
     <name>web</name>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="126"/>
+        <location filename="../src/common/jscontent.cpp" line="129"/>
         <source>Font</source>
         <translation>フォント</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="127"/>
+        <location filename="../src/common/jscontent.cpp" line="130"/>
         <source>Font size</source>
         <translation>フォントサイズ</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="128"/>
+        <location filename="../src/common/jscontent.cpp" line="131"/>
         <source>Font color</source>
         <translation>フォントの色</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="129"/>
+        <location filename="../src/common/jscontent.cpp" line="132"/>
         <source>Text highlight color</source>
         <translation>文字のハイライトの色</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="130"/>
+        <location filename="../src/common/jscontent.cpp" line="133"/>
         <source>Bold</source>
         <translation>太字</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="131"/>
+        <location filename="../src/common/jscontent.cpp" line="134"/>
         <source>Italic</source>
         <translation>斜体</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="132"/>
+        <location filename="../src/common/jscontent.cpp" line="135"/>
         <source>Underline</source>
         <translation>下線</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="133"/>
+        <location filename="../src/common/jscontent.cpp" line="136"/>
         <source>Strikethrough</source>
         <translation>取り消し線</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="134"/>
+        <location filename="../src/common/jscontent.cpp" line="137"/>
         <source>Bullets</source>
         <translation>箇条書き</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="135"/>
+        <location filename="../src/common/jscontent.cpp" line="138"/>
         <source>Numbering</source>
         <translation>段落番号</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="136"/>
+        <location filename="../src/common/jscontent.cpp" line="139"/>
         <source>More colors</source>
         <translation>色をさらに表示</translation>
     </message>
     <message>
-        <location filename="../src/common/jscontent.cpp" line="137"/>
+        <location filename="../src/common/jscontent.cpp" line="140"/>
         <source>Recent</source>
         <translation>最近</translation>
     </message>
