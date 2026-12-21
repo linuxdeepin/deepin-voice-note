@@ -213,7 +213,7 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="181"/>
         <source>Save as TXT</source>
-        <translation>Spara som textfil</translation>
+        <translation>Spara som TXT</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="185"/>
@@ -349,7 +349,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="938"/>
         <source>Record voice</source>
-        <translation>Spela in röst</translation>
+        <translation>Spela in en röstanteckning</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="939"/>
@@ -563,7 +563,7 @@ Alla anteckningar i den kommer att raderas</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="143"/>
         <source>The clipped recordings and converted text will not be pasted. Do you want to continue?</source>
-        <translation>De klippta inspelningarna och den konverterade texten kommer inte att klistras in. Vill du fortsätta?</translation>
+        <translation>De urklippta inspelningarna och den konverterade texten klistras inte in. Vill du fortsätta?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="146"/>
