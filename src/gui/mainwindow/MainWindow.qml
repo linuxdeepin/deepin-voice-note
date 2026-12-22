@@ -875,8 +875,8 @@ Item {
                         // 退出搜索时，只有当前记事本有笔记时才显示富文本编辑器
                         webEngineView.webVisible = (itemListView.model.count > 0);
                         webEngineView.noSearchResult = false;
-                        webEngineView.titleBar.isSearching = false;
                         VNoteMainManager.clearSearch();
+                        webEngineView.titleBar.isSearching = false;
                         // 退出搜索时清空输入框
                         search.text = "";
                         if (needHideSearch)
@@ -929,8 +929,8 @@ Item {
                             // 清空搜索文本时，只有当前记事本有笔记时才显示富文本编辑器
                             webEngineView.webVisible = (itemListView.model.count > 0);
                             webEngineView.noSearchResult = false;
-                            webEngineView.titleBar.isSearching = false;
                             VNoteMainManager.clearSearch();
+                            webEngineView.titleBar.isSearching = false;
                         }
                     }
 
