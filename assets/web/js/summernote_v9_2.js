@@ -2965,24 +2965,29 @@
             var styleInfo = this.fromNode($cont);
             // document.queryCommandState for toggle state
             // [workaround] prevent Firefox nsresult: "0x80004005 (NS_ERROR_FAILURE)"
-            // [workaround] 对下划线和删除线，先检查DOM中是否存在格式标签，作为按钮状态的权威依据
-            var hasUnderline = false;
-            var hasStrikethrough = false;
-            var node = rng.sc;
-            var checkNode = node.nodeType === 3 ? node.parentNode : node;
+            // [workaround] 对下划线/删除线，先检查DOM中是否存在格式标签，作为按钮状态的权威依据；
+            //   粗体/斜体始终以 queryCommandState 为准，不做 DOM 覆盖。
+            //   祖先遍历遇 .note-editable 终止。
+            var formatTagMap = {
+                'U': 'underline',
+                'STRIKE': 'strikethrough', 'S': 'strikethrough'
+            };
+            var domState = { underline: false, strikethrough: false };
+            var checkNode = rng.sc.nodeType === 3 ? rng.sc.parentNode : rng.sc;
             while (checkNode && checkNode.nodeType === 1) {
-                if (checkNode.tagName === 'U') hasUnderline = true;
-                if (checkNode.tagName === 'STRIKE' || checkNode.tagName === 'S') hasStrikethrough = true;
+                var mapped = formatTagMap[checkNode.tagName];
+                if (mapped) domState[mapped] = true;
+                if ($$1(checkNode).hasClass('note-editable')) break;
                 checkNode = checkNode.parentNode;
             }
             try {
                 styleInfo = $$1.extend(styleInfo, {
                     'font-bold': document.queryCommandState('bold') ? 'bold' : 'normal',
                     'font-italic': document.queryCommandState('italic') ? 'italic' : 'normal',
-                    'font-underline': hasUnderline ? 'underline' : (document.queryCommandState('underline') ? 'underline' : 'normal'),
+                    'font-underline': domState.underline ? 'underline' : (document.queryCommandState('underline') ? 'underline' : 'normal'),
                     'font-subscript': document.queryCommandState('subscript') ? 'subscript' : 'normal',
                     'font-superscript': document.queryCommandState('superscript') ? 'superscript' : 'normal',
-                    'font-strikethrough': hasStrikethrough ? 'strikethrough' : (document.queryCommandState('strikethrough') ? 'strikethrough' : 'normal'),
+                    'font-strikethrough': domState.strikethrough ? 'strikethrough' : (document.queryCommandState('strikethrough') ? 'strikethrough' : 'normal'),
                     'font-family': document.queryCommandValue('fontname') || styleInfo['font-family']
                 });
             }
@@ -4002,9 +4007,6 @@
                             if (range.collapsed) {
                                 var wantOff = false;
                                 try { wantOff = document.queryCommandState(sCmd); } catch (e) {}
-                                var otherCmd = sCmd === 'underline' ? 'strikethrough' : 'underline';
-                                var otherState = false;
-                                try { otherState = document.queryCommandState(otherCmd); } catch (e) {}
 
                                 if (wantOff) {
                                     // toggle OFF: 查找光标是否在格式标签内
@@ -4024,6 +4026,9 @@
                                         // 光标在格式标签内，移动光标到标签外
                                         var parent = formatEl.parentNode;
                                         var fIdx = Array.prototype.indexOf.call(parent.childNodes, formatEl);
+                                        // 保存 bold/italic 状态，防止选区重置后浏览器状态漂移
+                                        var savedBold = false, savedItalic = false;
+                                        try { savedBold = document.queryCommandState('bold'); savedItalic = document.queryCommandState('italic'); } catch (e) {}
                                         if (formatEl.textContent.trim() === '') {
                                             $(formatEl).remove();
                                             try {
@@ -4042,10 +4047,32 @@
                                                 sel.addRange(nr);
                                             } catch (e) {}
                                         } else {
-                                            var anchor = document.createTextNode('​');
-                                            var ns = formatEl.nextSibling;
-                                            if (ns) parent.insertBefore(anchor, ns);
-                                            else parent.appendChild(anchor);
+                                            // 沿光标祖先链查找 formatEl 内实际包含光标的格式元素
+                                            var innerFormatTags = ["U", "STRIKE", "S", "B", "STRONG", "I", "EM"];
+                                            var innerEl = null;
+                                            var ancestor = container.nodeType === 3 ? container.parentNode : container;
+                                            while (ancestor && ancestor !== formatEl) {
+                                                if (ancestor.nodeType === 1 && innerFormatTags.indexOf(ancestor.tagName) !== -1) {
+                                                    innerEl = ancestor;
+                                                    break;
+                                                }
+                                                ancestor = ancestor.parentNode;
+                                            }
+                                            if (innerEl) {
+                                                // 有内层格式：移出 formatEl（将子节点提升到 parent），保留内层格式
+                                                while (formatEl.firstChild) {
+                                                    parent.insertBefore(formatEl.firstChild, formatEl);
+                                                }
+                                                parent.removeChild(formatEl);
+                                                var anchor = document.createTextNode('\u200b');
+                                                innerEl.appendChild(anchor);
+                                            } else {
+                                                // 无内层格式：不拆 formatEl，锚点插到 formatEl 之后（基线语义）
+                                                var anchor = document.createTextNode('\u200b');
+                                                var ns = formatEl.nextSibling;
+                                                if (ns) parent.insertBefore(anchor, ns);
+                                                else parent.appendChild(anchor);
+                                            }
                                             try {
                                                 var nr = document.createRange();
                                                 nr.setStart(anchor, 1);
@@ -4054,16 +4081,15 @@
                                                 sel.addRange(nr);
                                             } catch (e) {}
                                         }
+                                        // 选区重置后恢复 bold/italic 状态，防止漂移
+                                        try {
+                                            if (savedBold === false && document.queryCommandState('bold')) document.execCommand('bold', false);
+                                            if (savedItalic === false && document.queryCommandState('italic')) document.execCommand('italic', false);
+                                        } catch (e) {}
+                                    } else {
+                                        // 浏览器 typing state 为 on 但 DOM 无格式标签，需调用 execCommand 关闭
+                                        document.execCommand(sCmd, false);
                                     }
-                                    // 重新同步内部状态：先清除当前，再恢复另一个
-                                    try {
-                                        var curState = document.queryCommandState(sCmd);
-                                        if (curState) document.execCommand(sCmd, false);
-                                    } catch (e) {}
-                                    try {
-                                        var curOther = document.queryCommandState(otherCmd);
-                                        if (curOther !== otherState) document.execCommand(otherCmd, false);
-                                    } catch (e) {}
                                 } else {
                                     document.execCommand(sCmd, false);
                                 }
