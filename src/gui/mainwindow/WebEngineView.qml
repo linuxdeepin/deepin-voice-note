@@ -568,7 +568,7 @@ Item {
             multipleChoicesLoader.visible = true;
             multipleChoicesLoader.item.visible = true;
             multipleChoicesLoader.item.selectSize = choices;
-            multipleChoicesLoader.item.setOperationEnabled(!rootItem.isVoiceToText, !rootItem.isVoiceToText);
+            multipleChoicesLoader.item.setOperationEnabled(!rootItem.isVoiceToText && !titleBar.isSearching, !rootItem.isVoiceToText);
         } else {
             multipleChoicesLoader.visible = false;
             webVisible = true;
@@ -1359,7 +1359,7 @@ Item {
         }
         onVoiceToTextStateChanged: isConverting => {
             if (multipleChoicesLoader.active && multipleChoicesLoader.item) {
-                multipleChoicesLoader.item.setOperationEnabled(!isConverting, !isConverting);
+                multipleChoicesLoader.item.setOperationEnabled(!isConverting && !titleBar.isSearching, !isConverting);
             }
         }
     }
