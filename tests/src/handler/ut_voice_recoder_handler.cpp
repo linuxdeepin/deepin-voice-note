@@ -72,6 +72,7 @@ static bool stub_audioWatcher_enable_false(AudioWatcher::AudioMode) { return fal
 static bool stub_audioWatcher_enable_true(AudioWatcher::AudioMode) { return true; }
 static QString stub_audioWatcher_name_valid(AudioWatcher::AudioMode) { return "plughw:CARD=ut"; }
 static QString stub_audioWatcher_name_empty(AudioWatcher::AudioMode) { return QString(); }
+static QString stub_pactl_rnnoise_source() { return QStringLiteral("effect_output.rnnoise"); }
 
 static void pumpEvents(int ms)
 {
@@ -143,6 +144,16 @@ TEST(VoiceRecoderHandlerUT, BUG376597_recognizeDeviceByNameFallback)
         stub.set(ADDR(AudioWatcher, getDeviceEnable), stub_audioWatcher_enable_true);
         EXPECT_TRUE(r->isRecordDeviceEnabled());
     }
+}
+
+TEST(VoiceRecoderHandlerUT, useSystemNoiseSuppressionSourceFromPactl)
+{
+    auto *r = VoiceRecoderHandler::instance();
+    r->m_currentMode = AudioWatcher::Micphone;
+
+    Stub sourceStub;
+    sourceStub.set(ADDR(VoiceRecoderHandler, tryGetMicNameFromPactl), stub_pactl_rnnoise_source);
+    EXPECT_EQ(QStringLiteral("effect_output.rnnoise"), r->getDefaultMicDeviceName());
 }
 
 // BUG 309299: 控制中心开启/关闭噪音抑制开关后录音无效果。修复（9b3dad02）：

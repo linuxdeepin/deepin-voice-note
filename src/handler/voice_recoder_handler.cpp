@@ -16,6 +16,11 @@
 #endif
 #include <QDebug>
 
+namespace {
+const QString kRnnoiseOutputSourceName = QStringLiteral("effect_output.rnnoise");
+const QString kEchoCancelSourceName = QStringLiteral("echo-cancel-source");
+} // namespace
+
 VoiceRecoderHandler::VoiceRecoderHandler() {
     qCInfo(voiceNoteLog) << "VoiceRecoderHandler constructor called";
 #ifndef USE_QT5
@@ -233,8 +238,13 @@ QString VoiceRecoderHandler::getDefaultMicDeviceName() const
     // 只有当m_currentMode是麦克风模式时，才尝试使用pactl获取默认音源
     if (static_cast<AudioWatcher::AudioMode>(m_currentMode) == AudioWatcher::Micphone) {
         defaultName = tryGetMicNameFromPactl();
-        if (defaultName == "echo-cancel-source") {
-            // 如果pactl获取到有效且非降噪字段，则使用它
+        if (defaultName == kRnnoiseOutputSourceName) {
+            qCInfo(voiceNoteLog) << "Using RNNoise output source:" << defaultName;
+            qCInfo(voiceNoteLog) << "Default mic device name retrieval finished";
+            return defaultName;
+        }
+
+        if (defaultName == kEchoCancelSourceName) {
             qCInfo(voiceNoteLog) << "Default mic device name retrieval finished";
             return defaultName;
         }
