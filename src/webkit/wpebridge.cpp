@@ -23,6 +23,7 @@
 #include <QMimeData>
 #include <QMouseEvent>
 #include <QPointer>
+#include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QTimer>
@@ -257,6 +258,33 @@ void WpeBridge::findText(QObject *view, const QString &text)
     }
     wpe->runJavaScript(QStringLiteral("window.find(%1, false, false, true, false, true, false);")
                                .arg(jsQuote(text)));
+}
+
+// QML 统一 evaluate 入口：走 WebChannel transport（自带 webView 有效性守卫），
+// 结果经 QJSEngine 转换后回传 QML 回调；视图未注册或 transport 未挂接时静默丢弃。
+void WpeBridge::evaluate(QObject *view, const QString &script, const QJSValue &callback)
+{
+    ViewData *data = viewData(view);
+    if (!data || !data->transport) {
+        return;
+    }
+    if (!callback.isCallable()) {
+        data->transport->evaluateScriptWithCallback(script, std::function<void(const QVariant &)>());
+        return;
+    }
+    // 回调可能晚于 QML 视图/引擎销毁触发，弱引用引擎避免悬空调用
+    QPointer<QQmlEngine> engine(qmlEngine(view));
+    data->transport->evaluateScriptWithCallback(script, [engine, callback](const QVariant &result) {
+        if (!engine) {
+            return;
+        }
+        QJSValue cb = callback;
+        if (cb.isCallable()) {
+            QJSValueList args;
+            args.append(engine->toScriptValue(result));
+            cb.call(args);
+        }
+    });
 }
 
 bool WpeBridge::eventFilter(QObject *watched, QEvent *event)

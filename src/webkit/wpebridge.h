@@ -15,6 +15,7 @@
 #include <QColor>
 #include <QPoint>
 #include <QVariantMap>
+#include <QJSValue>
 
 namespace WpeContextMenu {
 // 与 WebEngineContextMenuData::EditFlags 的语义对齐（QML 里按位判断：
@@ -63,6 +64,11 @@ public:
     // 7 撤销 / 8 重做 / 9 全选 / 10 删除 / 11 粘贴并匹配样式）。
     Q_INVOKABLE void triggerWebAction(QObject *view, int action);
     Q_INVOKABLE void findText(QObject *view, const QString &text);
+    // 统一 evaluate 入口：webView 未就绪前 QML 侧把脚本暂存在
+    // WpeWebEngineView 的队列里，就绪后经本入口走 WebChannel transport
+    // 执行（transport 自带 webView 有效性守卫，避开 WPEQtView::
+    // runJavaScript 对未创建 webView 的断言路径）。
+    Q_INVOKABLE void evaluate(QObject *view, const QString &script, const QJSValue &callback);
 
 Q_SIGNALS:
     // 右键上下文：request 为 JS 对象的 QVariantMap 镜像
