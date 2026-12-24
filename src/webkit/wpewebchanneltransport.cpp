@@ -348,7 +348,11 @@ void WpeWebChannelTransport::evaluateScriptWithCallback(
     const QString &script, const std::function<void(const QVariant &)> &callback)
 {
     const WpeSymbols &sym = wpeSymbols();
-    if (!sym.ok || !isAttached() || !sym.finishEvaluateJavascript || !sym.jscValueToJson) {
+    // WPE 迁移: WebKitWebView 析构(weak pointer 置空 m_webView)与 evaluate_javascript
+    // 调用存在 TOCTOU 竞态, 局部缓存 webView 句柄并判空, 避免把 NULL 传给 WPE 库
+    // 触发 WEBKIT_IS_WEB_VIEW(webView) 断言(此前 stderr 反复出现该断言)。
+    void *const wv = m_webView;
+    if (!sym.ok || !wv || !sym.finishEvaluateJavascript || !sym.jscValueToJson) {
         if (callback) {
             callback(QVariant());
         }
@@ -361,7 +365,7 @@ void WpeWebChannelTransport::evaluateScriptWithCallback(
     auto *pending = new PendingEval { QPointer<WpeWebChannelTransport>(this), id };
     const QByteArray utf8 = script.toUtf8();
     // length 必须传实际字节数（WPE 2.54 实现不处理 -1）
-    sym.evaluateJavascript(m_webView, utf8.constData(), utf8.size(),
+    sym.evaluateJavascript(wv, utf8.constData(), utf8.size(),
                            nullptr, "vn-wpe", nullptr,
                            reinterpret_cast<void *>(evaluateReadyCallback), pending);
 }
@@ -369,12 +373,13 @@ void WpeWebChannelTransport::evaluateScriptWithCallback(
 void WpeWebChannelTransport::evaluateScript(const QString &script)
 {
     const WpeSymbols &sym = wpeSymbols();
-    if (!sym.ok || !isAttached()) {
+    void *const wv = m_webView;
+    if (!sym.ok || !wv) {
         return;
     }
     // fire-and-forget：结果无需回传（页面回告走 postMessage）
     const QByteArray utf8 = script.toUtf8();
-    sym.evaluateJavascript(m_webView, utf8.constData(), utf8.size(),
+    sym.evaluateJavascript(wv, utf8.constData(), utf8.size(),
                            nullptr, "vn-wpe", nullptr, nullptr, nullptr);
 }
 
