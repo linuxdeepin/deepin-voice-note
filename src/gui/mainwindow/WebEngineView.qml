@@ -170,7 +170,7 @@ Item {
         // 工具栏是应用 chrome，不参与正文缩放。若 QtWebEngine 仍触发
         // 整页 zoom，将本次 factor 转给 Tiptap 正文缩放并立即复位 WebEngine。
         var safeFactor = Math.max(0.1, Math.min(10.0, factor));
-        tiptapView.runJavaScript(
+        tiptapView.runJs(
             "window.__dvnTiptapApplyNativeZoomFactor"
             + "&& window.__dvnTiptapApplyNativeZoomFactor(" + safeFactor + ");");
         tiptapView.dvnResettingNativeZoom = true;
@@ -185,7 +185,7 @@ Item {
     function clearTiptapInsertionSelection() {
         var tiptapView = tiptapLoader.item ? tiptapLoader.item.editor : null;
         if (tiptapView) {
-            tiptapView.runJavaScript(
+            tiptapView.runJs(
                 "window.__dvnTiptapClearInsertionSelection"
                 + "&& window.__dvnTiptapClearInsertionSelection();");
         }
@@ -218,7 +218,7 @@ Item {
 
         var safeX = toJsInt(x);
         var safeY = toJsInt(y);
-        tiptapView.runJavaScript(
+        tiptapView.runJs(
             "(function(){return !!(window.__dvnTiptapCaptureInsertionPointFromClient"
             + "&& window.__dvnTiptapCaptureInsertionPointFromClient("
             + safeX + "," + safeY + "));})()",
@@ -251,7 +251,7 @@ Item {
             return;
         }
 
-        webView.runJavaScript(
+        webView.runJs(
             "if(typeof setMenuPosition === 'function') setMenuPosition("
             + safeX + ", " + safeY + ", "
             + safeW + ", " + safeH + ");");
@@ -275,11 +275,11 @@ Item {
 
         var webAction = Number(action);
         if (webAction === 7) {
-            tiptapView.runJavaScript("window.__dvnTiptapUndo && window.__dvnTiptapUndo()");
+            tiptapView.runJs("window.__dvnTiptapUndo && window.__dvnTiptapUndo()");
             return;
         }
         if (webAction === 8) {
-            tiptapView.runJavaScript("window.__dvnTiptapRedo && window.__dvnTiptapRedo()");
+            tiptapView.runJs("window.__dvnTiptapRedo && window.__dvnTiptapRedo()");
             return;
         }
         if (webAction === 5) {
@@ -289,7 +289,7 @@ Item {
             var transcriptCopyScript = preferContextTranscript
                     ? "window.__dvnTiptapGetContextTranscriptCopyText ? window.__dvnTiptapGetContextTranscriptCopyText() : ''"
                     : "window.__dvnTiptapGetShortcutTranscriptCopyText ? window.__dvnTiptapGetShortcutTranscriptCopyText() : ''";
-            tiptapView.runJavaScript(
+            tiptapView.runJs(
                 transcriptCopyScript,
                 function(text) {
                     if (typeof text === "string" && text.length > 0) {
@@ -330,7 +330,7 @@ Item {
         if (TiptapChannel.tiptapEnabled && tiptapLoader.item) {
             var tiptapView = tiptapLoader.item.editor;
             tiptapView.forceActiveFocus();
-            tiptapView.runJavaScript(
+            tiptapView.runJs(
                 "if(window.__dvnTiptapEditor){window.__dvnTiptapEditor.commands.focus();"
                 + "window.__dvnTiptapEditor.chain().selectAll().run();}");
         } else {
@@ -376,7 +376,7 @@ Item {
                 + "window.__dvnTiptapSetResourceButtonsEnabled("
                 + (voiceEnabled ? "true" : "false") + ","
                 + (imageEnabled ? "true" : "false") + ");";
-        tiptapView.runJavaScript(script);
+        tiptapView.runJs(script);
     }
 
     onRecordingAvailableChanged: scheduleTiptapResourceButtonsSync()
@@ -400,7 +400,7 @@ Item {
         if (TiptapChannel.tiptapEnabled) {
             if (tiptapLoader.item) {
                 tiptapLoader.item.editor.forceActiveFocus();
-                tiptapLoader.item.editor.runJavaScript("window._dvnTiptapFocus && window._dvnTiptapFocus()");
+                tiptapLoader.item.editor.runJs("window._dvnTiptapFocus && window._dvnTiptapFocus()");
             }
         } else {
             webView.forceActiveFocus();
@@ -466,7 +466,7 @@ Item {
                      "  if (!rect) return null;\n" +
                      "  return { type: kind, json: info, x: Math.round(rect.left), y: Math.round(rect.bottom), flags: flags };\n" +
                      "})()";
-            webView.runJavaScript(js, function(result) {
+            webView.runJs(js, function(result) {
                 if (!result) {
                     // 回退：弹出文本菜单于编辑区中心
                     ActionManager.resetCtxMenu(ActionManager.TxtCtxMenu, true);
@@ -552,7 +552,7 @@ Item {
             return;
         }
         
-        webView.runJavaScript("hasVoice()", function(result) {
+        webView.runJs("hasVoice()", function(result) {
             callback(result);
         });
     }
@@ -757,7 +757,7 @@ Item {
                         DTK.sendMessage(webView, message, "icon_warning", 4000, msgId);
                     }
                     onRequesetCallJsSynchronous: func => {
-                        webView.runJavaScript(func, function (result) {
+                        webView.runJs(func, function (result) {
                             onCallJsResult(result);
                         });
                     }
@@ -859,7 +859,7 @@ Item {
                                 Qt.callLater(function() { tiptapWebView.dvnResettingNativeZoom = false; });
                             }
                             tiptapWebView.forceActiveFocus();
-                            tiptapWebView.runJavaScript("window._dvnTiptapFocus && window._dvnTiptapFocus()");
+                            tiptapWebView.runJs("window._dvnTiptapFocus && window._dvnTiptapFocus()");
                             handler.onThemeChanged();
                             rootItem.scheduleTiptapResourceButtonsSync();
                         }
@@ -884,8 +884,8 @@ Item {
                         // QtWebEngine 在 Tiptap 空白正文处给出的 editFlags 不稳定；
                         // 粘贴可用性最终还会结合宿主查询到的系统剪贴板状态。
                         var nativeEditFlags = Number(req.editFlags);
-                        tiptapWebView.runJavaScript("window.__dvnTiptapContextMenuRequestId=" + requestId + ";");
-                        tiptapWebView.runJavaScript(
+                        tiptapWebView.runJs("window.__dvnTiptapContextMenuRequestId=" + requestId + ";");
+                        tiptapWebView.runJs(
                             "(function(){"
                             + "if(window.__dvnTiptapContextMenuRequestId!==" + requestId + ")return JSON.stringify({suppress:true});"
                             + "function flags(canSelectAll,canCopy,canCut,canPaste,canDelete){return {canSelectAll:!!canSelectAll,canCopy:!!canCopy,canCut:!!canCut,canPaste:!!canPaste,canDelete:!!canDelete,canSpeech:!!canCopy};}"
@@ -1147,7 +1147,7 @@ Item {
                 txtMenuToolbarTimer.stop();
                 // 菜单关闭不隐藏工具栏，仅解除 Summernote 定位锁定（b80965d 原始行为）
                 if (!TiptapChannel.tiptapEnabled) {
-                    webView.runJavaScript(
+                    webView.runJs(
                         "if(typeof restoreAirPopoverTooltipPlacement === 'function') restoreAirPopoverTooltipPlacement();");
                 }
             }
@@ -1285,7 +1285,7 @@ Item {
             if (TiptapChannel.tiptapEnabled) {
                 TiptapChannel.requestEditorContent();
             } else {
-                webView.runJavaScript("getHtml()", function (result) {
+                webView.runJs("getHtml()", function (result) {
                     VNoteMainManager.updateNoteWithResultForNote(requestNoteId, result);
                 });
             }
@@ -1371,20 +1371,20 @@ Item {
             if (TiptapChannel.tiptapEnabled && tiptapLoader.item && tiptapLoader.item.editor) {
                 var tiptapView = tiptapLoader.item.editor;
                 tiptapView.forceActiveFocus();
-                tiptapView.runJavaScript(
+                tiptapView.runJs(
                     "if(window.__dvnTiptapSelectContextAll)window.__dvnTiptapSelectContextAll();" +
                     "else if(window.__dvnTiptapEditor)window.__dvnTiptapEditor.chain().selectAll().run();");
             }
         }
         onCallJsDeleteSelection: {
             if (TiptapChannel.tiptapEnabled && tiptapLoader.item && tiptapLoader.item.editor) {
-                tiptapLoader.item.editor.runJavaScript(
+                tiptapLoader.item.editor.runJs(
                     "if(window.__dvnTiptapEditor)window.__dvnTiptapEditor.chain().deleteSelection().run()");
             }
         }
         onCallJsFocusEditor: {
             if (TiptapChannel.tiptapEnabled && tiptapLoader.item && tiptapLoader.item.editor) {
-                tiptapLoader.item.editor.runJavaScript(
+                tiptapLoader.item.editor.runJs(
                     "if(window.__dvnTiptapEditor)window.__dvnTiptapEditor.commands.focus()");
             }
         }

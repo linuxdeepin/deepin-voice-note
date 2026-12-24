@@ -51,4 +51,35 @@ WPEView {
     function findText(text) {
         WpeBridge.findText(root, text)
     }
+
+    // WPE 视图的底层 webView 异步创建、页面异步加载：就绪前 QML 直接调
+    // WPEQtView::runJavaScript 会命中其内部对 NULL webView 的
+    // WEBKIT_IS_WEB_VIEW 断言并丢失脚本。这里提供 runJs：页面首次
+    // 加载成功(LoadSucceededStatus)前暂存队列，之后经 WpeBridge.evaluate
+    // （WebChannel transport 通道，自带 webView 有效性守卫）执行。
+    // 注意 QML 函数无法覆盖 C++ slot，因此用独立名字 runJs，
+    // 由调用方显式改调本函数。
+    property bool webViewReady: false
+    property var pendingJs: []
+
+    onLoadingChanged: function(loadRequest) {
+        if (!root.webViewReady && loadRequest
+                && loadRequest.status === WPEView.LoadSucceededStatus) {
+            root.webViewReady = true
+            var pend = root.pendingJs
+            root.pendingJs = []
+            for (var i = 0; i < pend.length; ++i) {
+                WpeBridge.evaluate(root, pend[i].s, pend[i].c)
+            }
+        }
+    }
+
+    function runJs(script, callback) {
+        var cb = callback === undefined ? undefined : callback
+        if (root.webViewReady) {
+            WpeBridge.evaluate(root, script, cb)
+            return
+        }
+        root.pendingJs.push({ s: script, c: cb })
+    }
 }
