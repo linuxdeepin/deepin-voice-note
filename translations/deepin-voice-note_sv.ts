@@ -279,12 +279,12 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation>Ingen ljudingångsenhet hittades. Kontrollera ljudenheten och försök igen</translation>
+        <translation>Ingen ljudingång hittades. Kontrollera ljudenheten och försök igen</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation>Ingen ljudutgångsenhet hittades. Kontrollera ljudenheten och försök igen</translation>
+        <translation>Ingen ljudutgång hittades. Kontrollera ljudenheten och försök igen</translation>
     </message>
 </context>
 <context>
@@ -462,7 +462,7 @@
     <message>
         <location filename="../src/importolddata/upgradeview.cpp" line="35"/>
         <source>Importing notes from the old version, please wait...</source>
-        <translation>Importerar anteckningar från den gamla versionen. Vänta…</translation>
+        <translation>Importerar anteckningar från den gamla versionen. Vänta …</translation>
     </message>
 </context>
 <context>
