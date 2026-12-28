@@ -462,7 +462,7 @@
     <message>
         <location filename="../src/importolddata/upgradeview.cpp" line="35"/>
         <source>Importing notes from the old version, please wait...</source>
-        <translation>Importerar anteckningar från den gamla versionen, vänta…</translation>
+        <translation>Importerar anteckningar från den gamla versionen. Vänta…</translation>
     </message>
 </context>
 <context>
@@ -498,7 +498,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
         <source>Voice to text conversion failed</source>
-        <translation>Det gick inte att konvertera tal till text</translation>
+        <translation>Det gick inte att omvandla tal till text</translation>
     </message>
 </context>
 <context>
@@ -539,7 +539,7 @@ Alla anteckningar i den kommer att raderas</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="123"/>
         <source>Do you want to stop the current recording?</source>
-        <translation>Vill du avbryta den pågående inspelningen?</translation>
+        <translation>Vill du stoppa den pågående inspelningen?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="127"/>
@@ -554,17 +554,17 @@ Alla anteckningar i den kommer att raderas</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="133"/>
         <source>Cannot convert this voice note, as notes over 20 minutes are not supported at present.</source>
-        <translation>Det går inte att konvertera den här röstanteckningen. Anteckningar som är längre än 20 minuter stöds för närvarande inte.</translation>
+        <translation>Det går inte att omvandla den här röstanteckningen till text. Anteckningar som är längre än 20 minuter stöds för närvarande inte.</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="137"/>
         <source>Converting a voice note now. Do you want to stop it?</source>
-        <translation>En röstanteckning konverteras. Vill du avbryta?</translation>
+        <translation>En röstanteckning omvandlas till text. Vill du stoppa omvandlingen?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="140"/>
         <source>The low input volume may result in bad recordings. Do you want to continue?</source>
-        <translation>Den låga ljudnivån kan försämra inspelningarna. Vill du fortsätta?</translation>
+        <translation>Den låga ljudnivån på ingången kan försämra inspelningarna. Vill du fortsätta?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="143"/>
@@ -610,7 +610,7 @@ Alla anteckningar i den kommer att raderas</translation>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="1706"/>
         <source>Converting voice to text</source>
-        <translation>Konverterar tal till text</translation>
+        <translation>Omvandlar tal till text</translation>
     </message>
 </context>
 <context>
