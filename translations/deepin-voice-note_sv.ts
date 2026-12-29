@@ -350,7 +350,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="942"/>
         <source>Record voice</source>
-        <translation>Spela in en röstanteckning</translation>
+        <translation>Spela in röst</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="943"/>
