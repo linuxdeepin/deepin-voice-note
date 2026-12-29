@@ -128,10 +128,11 @@ TEST(WebEngineHandlerCoverageUT, ConstructorLambda_RecoderStateChange)
     ASSERT_EQ(spy.count(), 1);
     EXPECT_TRUE(spy.takeFirst().at(0).toBool());
 
-    // Paused -> enable=true
+    // Paused -> enable=false（录音暂停与录音中一样禁用播放按钮，仅空闲态恢复，
+    // 见 web_engine_handler.cpp 中 recoderStateChange lambda 的注释）。
     emit VoiceRecoderHandler::instance()->recoderStateChange(VoiceRecoderHandler::Paused);
     ASSERT_EQ(spy.count(), 1);
-    EXPECT_TRUE(spy.takeFirst().at(0).toBool());
+    EXPECT_FALSE(spy.takeFirst().at(0).toBool());
 }
 
 // ===========================================================================
