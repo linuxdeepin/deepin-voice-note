@@ -178,12 +178,12 @@
     <message>
         <location filename="../src/common/actionmanager.cpp" line="321"/>
         <source>Text to Speech</source>
-        <translation>Text till tal</translation>
+        <translation>Talsyntes</translation>
     </message>
     <message>
         <location filename="../src/common/actionmanager.cpp" line="322"/>
         <source>Speech to Text</source>
-        <translation>Tal till text</translation>
+        <translation>Taligenkänning</translation>
     </message>
 </context>
 <context>
@@ -559,7 +559,7 @@ Alla anteckningar i den kommer att raderas</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="137"/>
         <source>Converting a voice note now. Do you want to stop it?</source>
-        <translation>En röstanteckning omvandlas till text. Vill du stoppa omvandlingen?</translation>
+        <translation>En röstanteckning omvandlas till text. Vill du avbryta?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="140"/>
