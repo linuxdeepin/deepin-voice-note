@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="pt">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="pt">
 <context>
     <name>AppMain</name>
     <message>
@@ -276,17 +274,17 @@
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="244"/>
         <source>Please install &apos;UOS AI&apos; from the App Store before using</source>
-        <translation>Instale o ‘UOS AI’ na Loja de Aplicativos antes de usar</translation>
+        <translation>Por favor, instale a aplicação &apos;UOS AI&apos; da App Store antes de a utilizar</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="246"/>
         <source>No audio input device detected. Please check and try again</source>
-        <translation>Nenhum dispositivo de entrada de áudio detectado. Verifique e tente novamente</translation>
+        <translation>Não foi detetado nenhum dispositivo de entrada de áudio. Por favor, verifique e tente novamente</translation>
     </message>
     <message>
         <location filename="../src/common/vtextspeechandtrmanager.cpp" line="248"/>
         <source>No audio output device detected. Please check and try again</source>
-        <translation>Nenhum dispositivo de saída de áudio detectado. Verifique e tente novamente</translation>
+        <translation>Não foi detetado nenhum dispositivo de saída de áudio. Verifique e tente novamente</translation>
     </message>
 </context>
 <context>
@@ -495,7 +493,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation>A conversão de voz em texto excedeu o tempo limite, tente novamente</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
@@ -591,7 +589,7 @@ Todas as notas nele incluídas serão eliminadas</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
         <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation>O conteúdo colado é demasiado longo e pode bloquear a aplicação. Não foi colado.</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
