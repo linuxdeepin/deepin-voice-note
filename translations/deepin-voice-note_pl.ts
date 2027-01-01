@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="pl">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="pl">
 <context>
     <name>AppMain</name>
     <message>
@@ -14,7 +12,7 @@
     <message>
         <location filename="../src/main.cpp" line="111"/>
         <source>Voice Notes is a lightweight memo tool to make text notes and voice recordings.</source>
-        <translation>Notatki głosowe to lekkie narzędzie do tworzenia notatek tekstowych i nagrań głosowych</translation>
+        <translation>Notatki głosowe to lekkie narzędzie do pisania notatek i nagrywania głosu.</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="604"/>
@@ -30,16 +28,16 @@
         <translation>Notatnik</translation>
     </message>
     <message>
-        <location filename="../src/db/vnoteitemoper.cpp" line="280"/>
-        <location filename="../src/importolddata/olddbvisistors.cpp" line="139"/>
-        <source>Voice</source>
-        <translation>Głos</translation>
-    </message>
-    <message>
         <location filename="../src/db/vnoteitemoper.cpp" line="217"/>
         <location filename="../src/db/vnoteitemoper.cpp" line="260"/>
         <source>Text</source>
         <translation>Tekst</translation>
+    </message>
+    <message>
+        <location filename="../src/db/vnoteitemoper.cpp" line="280"/>
+        <location filename="../src/importolddata/olddbvisistors.cpp" line="139"/>
+        <source>Voice</source>
+        <translation>Głos</translation>
     </message>
 </context>
 <context>
@@ -47,7 +45,7 @@
     <message>
         <location filename="../src/widgets/vnotemultiplechoiceoptionwidget.cpp" line="198"/>
         <source>%1 notes selected</source>
-        <translation>Wybrano %1 notatek</translation>
+        <translation>Zaznaczono %1 notatek</translation>
     </message>
 </context>
 <context>
@@ -80,7 +78,7 @@
     <message>
         <location filename="../src/views/homepage.cpp" line="44"/>
         <source>Create a notebook to start recording voice and making notes</source>
-        <translation>Utwórz notatnik, aby rozpocząć nagrywanie głosu i tworzenie notatek</translation>
+        <translation>Utwórz notatnik, aby rozpocząć nagrywanie głosu i robienie notatek</translation>
     </message>
 </context>
 <context>
@@ -96,7 +94,7 @@
         <location filename="../src/dialog/folderselectdialog.cpp" line="369"/>
         <location filename="../src/dialog/folderselectdialog.cpp" line="377"/>
         <source>Move the note &quot;%1&quot; to:</source>
-        <translation>Przenieś notatkę "%1" do:</translation>
+        <translation>Przenieś notatkę &quot;%1&quot; do:</translation>
     </message>
 </context>
 <context>
@@ -117,7 +115,7 @@
     <message>
         <location filename="../src/views/middleviewdelegate.cpp" line="427"/>
         <source>Sticky Notes</source>
-        <translation>Przyczepione notatki</translation>
+        <translation>Przypięte notatki</translation>
     </message>
 </context>
 <context>
@@ -347,7 +345,7 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="941"/>
         <source>Play/Pause</source>
-        <translation>Odtwórz/Pauza</translation>
+        <translation>Odtwórz/Wstrzymaj</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="942"/>
@@ -490,17 +488,17 @@
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="872"/>
         <source>The voice conversion failed due to the poor network connection, please have a check</source>
-        <translation>Nie udało się skonwertować głosu z powodu słabego połączenia sieciowego. Sprawdź swoje połączenie.</translation>
+        <translation>Konwersja głosu nie powiodła się z powodu słabego połączenia sieciowego. proszę je sprawdzić.</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="876"/>
         <source>Voice to text conversion timed out, please try again</source>
-        <translation>Konwersja mowy na tekst przekroczyła limit czasu, spróbuj ponownie</translation>
+        <translation>Upłynął czas oczekiwania konwersji głosu na tekst, spróbuj ponownie</translation>
     </message>
     <message>
         <location filename="../src/views/vnotemainwindow.cpp" line="880"/>
         <source>Voice to text conversion failed</source>
-        <translation>Konwersja mowy na tekst nie powiodła się</translation>
+        <translation>Nie udało się skonwertować głosu</translation>
     </message>
 </context>
 <context>
@@ -520,6 +518,18 @@
         <translation>OK</translation>
     </message>
     <message>
+        <location filename="../src/dialog/vnotemessagedialog.cpp" line="116"/>
+        <source>Cancel</source>
+        <comment>button</comment>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <location filename="../src/dialog/vnotemessagedialog.cpp" line="117"/>
+        <source>Confirm</source>
+        <comment>button</comment>
+        <translation>Potwierdź</translation>
+    </message>
+    <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="120"/>
         <source>Are you sure you want to delete this notebook?
 All notes in it will be deleted</source>
@@ -530,6 +540,16 @@ Wszystkie zawarte w nim notatki zostaną usunięte</translation>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="123"/>
         <source>Do you want to stop the current recording?</source>
         <translation>Czy chcesz zatrzymać bieżące nagrywanie?</translation>
+    </message>
+    <message>
+        <location filename="../src/dialog/vnotemessagedialog.cpp" line="127"/>
+        <source>Are you sure you want to delete the selected %1 notes?</source>
+        <translation>Czy na pewno chcesz usunąć %1 notatek?</translation>
+    </message>
+    <message>
+        <location filename="../src/dialog/vnotemessagedialog.cpp" line="129"/>
+        <source>Are you sure you want to delete this note?</source>
+        <translation>Czy na pewno chcesz usunąć tę notatkę?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="133"/>
@@ -549,34 +569,7 @@ Wszystkie zawarte w nim notatki zostaną usunięte</translation>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="143"/>
         <source>The clipped recordings and converted text will not be pasted. Do you want to continue?</source>
-        <translation>Przycięte nagrania i przekonwertowany tekst nie zostaną wklejone. Czy chcesz kontynuować?</translation>
-    </message>
-    <message>
-        <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
-        <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
-        <translation>Wklejona zawartość jest zbyt długa i może spowodować zawieszenie aplikacji. Nie została wklejona.</translation>
-    </message>
-    <message>
-        <location filename="../src/dialog/vnotemessagedialog.cpp" line="129"/>
-        <source>Are you sure you want to delete this note?</source>
-        <translation>Czy na pewno chcesz usunąć tę notatkę?</translation>
-    </message>
-    <message>
-        <location filename="../src/dialog/vnotemessagedialog.cpp" line="127"/>
-        <source>Are you sure you want to delete the selected %1 notes?</source>
-        <translation>Czy na pewno chcesz usunąć %1 notatek?</translation>
-    </message>
-    <message>
-        <location filename="../src/dialog/vnotemessagedialog.cpp" line="116"/>
-        <source>Cancel</source>
-        <comment>button</comment>
-        <translation>Anuluj</translation>
-    </message>
-    <message>
-        <location filename="../src/dialog/vnotemessagedialog.cpp" line="117"/>
-        <source>Confirm</source>
-        <comment>button</comment>
-        <translation>Potwierdź</translation>
+        <translation>Wycięte nagrania i przekonwertowany tekst nie zostaną wklejone. Czy chcesz kontynuować?</translation>
     </message>
     <message>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="146"/>
@@ -592,6 +585,11 @@ Wszystkie zawarte w nim notatki zostaną usunięte</translation>
         <location filename="../src/dialog/vnotemessagedialog.cpp" line="154"/>
         <source>The voice note has been deleted</source>
         <translation>Notatka głosowa została usunięta</translation>
+    </message>
+    <message>
+        <location filename="../src/dialog/vnotemessagedialog.cpp" line="159"/>
+        <source>The pasted content is too long and may cause the application to freeze. It has not been pasted.</source>
+        <translation>Zawartość, którą próbujesz wkleić, jest za duża i może doprowadzić do zawieszenia aplikacji. Operacja została przerwana.</translation>
     </message>
 </context>
 <context>
@@ -635,7 +633,7 @@ Wszystkie zawarte w nim notatki zostaną usunięte</translation>
     <message>
         <location filename="../src/common/jscontent.cpp" line="132"/>
         <source>Text highlight color</source>
-        <translation>Kolor wyróżnionego tekstu</translation>
+        <translation>Kolor wyróżnienia tekstu</translation>
     </message>
     <message>
         <location filename="../src/common/jscontent.cpp" line="133"/>
